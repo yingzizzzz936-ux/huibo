@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="760" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="760" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="712" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="692" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">临 江 邮 电 局</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">包裹催领及异常声响备案单</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="88" y="236" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">收件人：周梦回（钟楼街梦回钟表铺）</text>
+<text x="88" y="283" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">包裹件：旧铜钟机芯一盒（重四斤八两）</text>
+<text x="88" y="330" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">暂存处：本局邮件寄存柜　零肆号柜</text>
+<text x="88" y="377" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="88" y="424" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">备案附记（九月三十日值班员手写）：</text>
+<text x="88" y="471" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">傍晚时分，局门口那座绿皮铜钟没上发条，</text>
+<text x="88" y="518" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">竟自己当啷响了一声。</text>
+<text x="88" y="565" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">挂钟所指时刻为「戌初后四十七分」。</text>
+<text x="88" y="612" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">有个穿深色褂子的男人，把包裹搁在门口，</text>
+<text x="88" y="659" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">没进门就走进了雨里。</text><g transform="translate(780,652) rotate(-9)" opacity="0.84"><rect x="-45.0" y="-45.0" width="90" height="90" rx="6" fill="none" stroke="#b0281e" stroke-width="5"/><rect x="-39.0" y="-39.0" width="78" height="78" rx="3" fill="none" stroke="#b0281e" stroke-width="1.5"/><text x="20.7" y="-10.8" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">临</text><text x="20.7" y="30.599999999999998" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">江</text><text x="-20.7" y="-10.8" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">邮</text><text x="-20.7" y="30.599999999999998" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">电</text></g></svg>

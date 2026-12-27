@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <radialGradient id="g" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f8e6ae"/><stop offset=".45" stop-color="#cda154"/><stop offset=".82" stop-color="#80551f"/><stop offset="1" stop-color="#3d260c"/></radialGradient>
+    <radialGradient id="c" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d8b46d"/><stop offset="1" stop-color="#7b5522"/></radialGradient>
+  </defs>
+  <circle cx="250" cy="250" r="210" fill="url(#g)" stroke="#4b3012" stroke-width="8"/>
+  <circle cx="250" cy="250" r="184" fill="none" stroke="#5e3d17" stroke-width="3" opacity=".7"/>
+  <circle cx="250" cy="250" r="132" fill="url(#c)" stroke="#4b3012" stroke-width="5"/>
+  <g fill="none" stroke="#4b3012" stroke-width="14" stroke-linecap="round">
+    <path d="M250 128 V152 M250 348 V372 M128 250 H152 M348 250 H372 M164 164 L181 181 M319 319 L336 336 M336 164 L319 181 M181 319 L164 336"/>
+  </g>
+  <text x="250" y="255" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="88" font-weight="700" fill="#3b2410">止</text>
+  <text x="250" y="380" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="26" letter-spacing="8" fill="#f0d596">沈氏铜牌</text>
+  <path d="M250 455 v -20" stroke="#4b3012" stroke-width="10"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="700" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="652" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="632" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">修 理 存 根 · 夹 页</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">梦回钟表铺 · 内用留底</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="100" y="240" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">原配后盖黄铜挂锁，钥匙已失。</text>
+<text x="100" y="296" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">开锁之码：四位数字。</text>
+<text x="100" y="352" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">码即客户生年，用公历四位数。</text>
+<text x="100" y="408" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="100" y="464" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">客户生辰：甲午年。</text>
+<text x="100" y="520" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">今日为其廿六周岁生辰，</text>
+<text x="100" y="576" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="31" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">万不可按虚岁推算。</text><text x="100" y="612" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="25" fill="#6a5234" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">店规注：生年算法 —— 当年公历减去周岁岁数。</text><g transform="translate(790,585) rotate(-9)" opacity="0.84"><rect x="-48.0" y="-48.0" width="96" height="96" rx="6" fill="none" stroke="#b0281e" stroke-width="5"/><rect x="-42.0" y="-42.0" width="84" height="84" rx="3" fill="none" stroke="#b0281e" stroke-width="1.5"/><text x="22.080000000000002" y="-11.52" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">周</text><text x="22.080000000000002" y="32.64" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">记</text><text x="-22.080000000000002" y="-11.52" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">修</text><text x="-22.080000000000002" y="32.64" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">钟</text></g></svg>

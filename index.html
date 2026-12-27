@@ -1,0 +1,3370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>回拨 · 第十三声 — 四章完整版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --gold:#c9a15a; --gold2:#e2bd74; --cream:#f2e6cf; --ink:#0b0806;
+    --panel:rgba(18,12,8,.95); --line:rgba(201,161,90,.42);
+    --serif:'Noto Serif SC','Noto Serif CJK SC','Songti SC',serif;
+    --sans:'Noto Sans SC','Noto Sans CJK SC','PingFang SC',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050403;color:var(--cream);font-family:var(--sans)}
+  button{font:inherit}
+  #app{position:fixed;inset:0;overflow:hidden;background:#050403}
+  .hidden{display:none !important}
+
+  #titleScreen{position:absolute;inset:0;z-index:100;overflow:hidden;background:#050403}
+  #titleBg{position:absolute;inset:0;background:url('assets/cover_clean.jpg') center/cover no-repeat;filter:saturate(.94) contrast(1.02)}
+  #titleVig{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 22%,rgba(0,0,0,.58) 100%),linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.68))}
+  .title-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:20px;text-shadow:0 8px 38px rgba(0,0,0,.9)}
+  .title-kicker{font-family:var(--serif);font-size:clamp(11px,1.25vw,20px);letter-spacing:.42em;color:#d9b978;margin-bottom:1.4vh}
+  .title-main{font-family:var(--serif);font-weight:900;font-size:clamp(72px,12vw,176px);letter-spacing:.2em;line-height:1;color:#f4e7ce;padding-left:.2em}
+  .title-sub{font-family:var(--serif);font-size:clamp(20px,2.4vw,38px);letter-spacing:.55em;color:#e1c48d;margin-top:1.8vh;padding-left:.3em}
+  .title-rule{width:min(420px,56vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2.4vh 0 1.8vh}
+  .title-tag{font-family:var(--serif);font-size:clamp(13px,1.35vw,20px);letter-spacing:.3em;color:#d8c4a2}
+  .title-actions{position:absolute;left:0;right:0;bottom:max(30px,5.5vh);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5}
+  .title-start{border:1px solid rgba(226,189,116,.75);background:rgba(12,8,5,.55);backdrop-filter:blur(8px);color:#f3e3c5;font-family:var(--serif);font-size:clamp(16px,1.6vw,22px);letter-spacing:.55em;padding:13px 36px 13px 44px;border-radius:2px;cursor:pointer;transition:.25s;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  .title-start:hover{background:rgba(201,161,90,.22);border-color:#f0d79f}
+  .title-start.secondary{font-size:15px;letter-spacing:.35em;padding:10px 26px;border-color:rgba(201,161,90,.45)}
+  .title-mini{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center;font-family:var(--serif);font-size:12px;letter-spacing:.25em;color:#bfa77f}
+  .title-mini button{border:0;background:none;color:#c8b18b;cursor:pointer;font-family:var(--serif);font-size:12px;letter-spacing:.25em;padding:4px 2px;border-bottom:1px solid transparent}
+  .title-mini button:hover{color:#f0d79f;border-bottom-color:rgba(201,161,90,.55)}
+  #titleProgress{color:#9f8c6f}
+
+  #prologue{position:absolute;inset:0;z-index:75;display:none;overflow:hidden;background:#050403}
+  #prologue.show{display:block}
+  #proBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.9);transition:opacity .5s}
+  #proShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,2,1,.88),rgba(3,2,1,.35) 55%,rgba(3,2,1,.55)),linear-gradient(180deg,rgba(0,0,0,.4),transparent 45%,rgba(0,0,0,.8))}
+  #proPortrait{position:absolute;right:5vw;bottom:-2vh;height:78vh;width:auto;display:none;filter:sepia(.22) saturate(.8) drop-shadow(0 20px 45px rgba(0,0,0,.75));z-index:2}
+  #proPanel{position:absolute;left:6vw;right:6vw;bottom:12vh;max-width:780px;z-index:3}
+  .pro-step{font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:#bfa77f;margin-bottom:14px}
+  .pro-title{font-family:var(--serif);font-size:clamp(32px,5vw,70px);letter-spacing:.12em;color:#f1dfc0;margin:0 0 16px;line-height:1.35;text-shadow:0 6px 30px #000}
+  .pro-text{font-family:var(--serif);font-size:clamp(15px,1.5vw,22px);line-height:2;color:#e5d4b8;margin:0;text-shadow:0 3px 18px #000;max-width:700px}
+  .pro-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .pro-btn{border:1px solid rgba(201,161,90,.6);background:rgba(12,8,5,.62);color:#f0e0c5;font-family:var(--serif);font-size:15px;letter-spacing:.35em;padding:12px 28px;cursor:pointer;border-radius:2px;backdrop-filter:blur(6px)}
+  .pro-btn.primary{background:linear-gradient(180deg,#e2bd74,#b8873d);color:#1b1108;border-color:#f0d79f;font-weight:700}
+  .pro-btn.ghost{opacity:.75}
+
+  #hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 28px;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.95);transition:opacity .2s}
+  #hud.hidden{display:none}
+  .hud-left{pointer-events:none;min-width:0}
+  #locLine{font-family:var(--serif);font-size:clamp(11px,1.05vw,17px);letter-spacing:.35em;color:#d9b978;white-space:nowrap}
+  #dateLine{font-family:var(--serif);font-size:clamp(18px,2vw,32px);letter-spacing:.08em;margin-top:3px;color:#f1e4ce;white-space:nowrap}
+  #clockSub{font-family:var(--serif);font-size:12px;letter-spacing:.22em;color:#bfab8c;margin-top:3px}
+  .hud-right{display:flex;gap:8px;align-items:center;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+  .hud-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,161,90,.4);background:rgba(10,7,5,.58);backdrop-filter:blur(8px);color:#ecdfc9;font-family:var(--serif);font-size:clamp(12px,1vw,15px);letter-spacing:.12em;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .hud-btn:hover{background:rgba(201,161,90,.2);border-color:rgba(226,189,116,.8)}
+  .hud-btn img{width:17px;height:17px;opacity:.9}
+  .hud-btn.icon-only{padding:9px 11px}
+  .hud-btn.accent{border-color:rgba(226,189,116,.75);color:#f5e4c4;box-shadow:0 0 22px rgba(201,161,90,.15)}
+  .hud-btn .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d79a4d;margin-left:2px;box-shadow:0 0 8px #d79a4d}
+  .hud-btn:disabled{opacity:.35;cursor:default}
+
+  #stage{position:absolute;inset:0;z-index:1;overflow:hidden;background:#050403;scrollbar-width:none}
+  #stage::-webkit-scrollbar{display:none}
+  #world{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:max(100vw,177.7778vh);overflow:hidden;background:#050403}
+  #bg,#weather,#vignette,#hotspots,#chars{position:absolute;inset:0}
+  #bg{background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0;transition:filter .4s}
+  .bg-shop1980{background-image:url('assets/scene_01_shop1980.jpg')}
+  .bg-shop-noon{background-image:url('assets/scene_01_shop1980.jpg');filter:brightness(.6) contrast(1.06) sepia(.24)}
+  .bg-funeral{background-image:url('assets/scene_19_funeral_hall.jpg')}
+  .bg-oldliang{background-image:url('assets/scene_08_oldliang_shop.jpg')}
+  .bg-tower2250{background-image:url('assets/scene_06_tower2250.jpg')}
+  .bg-tower2334{background-image:url('assets/scene_07_tower2334.jpg')}
+  .bg-apartment{background-image:url('assets/scene_09_apartment.jpg')}
+  .bg-apt-empty{background-image:url('assets/scene_09_apartment.jpg');filter:brightness(.62) saturate(.65) contrast(1.12)}
+  .bg-towertop{background-image:url('assets/scene_10_towertop.jpg')}
+  .bg-towerext2026{background-image:url('assets/scene_05_tower_ext_2026.jpg')}
+  .bg-street1980{background-image:url('assets/scene_12_street1980.jpg')}
+  .bg-postoffice{background-image:url('assets/scene_11_postoffice.jpg')}
+  .bg-towergate{background-image:url('assets/scene_18_towergate.jpg')}
+  .bg-workshop1937{background-image:url('assets/scene_17_workshop1937.jpg')}
+  .bg-vault{background-image:url('assets/scene_16_vault.jpg')}
+  .bg-photoshop{background-image:url('assets/scene_14_photoshop.jpg')}
+  .bg-darkroom{background-image:url('assets/scene_13_darkroom.jpg');filter:brightness(.92)}
+  .bg-archive{background-image:url('assets/scene_15_archive.jpg')}
+  #weather{background-size:cover;background-position:center;pointer-events:none;z-index:1}
+  #weather.rain{background-image:url('assets/vfx_rain.png');opacity:.58;animation:rainShift 7s linear infinite}
+  #weather.dust{background-image:url('assets/vfx_dust.png');opacity:.66;animation:dustDrift 11s ease-in-out infinite alternate}
+  @keyframes rainShift{0%{background-position:0 0}100%{background-position:-90px 160px}}
+  @keyframes dustDrift{0%{background-position:0 0;opacity:.48}100%{background-position:36px -28px;opacity:.8}}
+  #vignette{z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 46%,transparent 38%,rgba(0,0,0,.48) 100%),linear-gradient(180deg,rgba(0,0,0,.20),transparent 22%,transparent 70%,rgba(0,0,0,.46))}
+  #chars{z-index:3;pointer-events:none}
+  .char{position:absolute;width:auto;pointer-events:none;cursor:pointer;user-select:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));transition:filter .25s;transform-origin:50% 100%}
+  .char:hover{filter:brightness(1.12) drop-shadow(0 0 22px rgba(238,205,145,.35)) drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+  .npc-chip{position:absolute;pointer-events:auto;cursor:pointer;z-index:30;border:1px solid rgba(226,189,116,.65);background:rgba(18,11,6,.78);backdrop-filter:blur(4px);color:#f3dcb2;font-family:var(--serif);font-size:12px;letter-spacing:.14em;padding:4px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.55);transform:translateX(-10%);transition:.2s;white-space:nowrap}
+  .npc-chip:hover{background:rgba(90,60,24,.88);border-color:#f3d797}
+  .npc-chip:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e2bd74;margin-right:6px;vertical-align:middle}
+  #hotspots{z-index:5;pointer-events:none}
+  .hot-img{position:absolute;height:auto;pointer-events:auto;cursor:pointer;border:1px solid rgba(201,161,90,.38);box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.45);transform-origin:50% 50%;transition:filter .25s,box-shadow .25s;background:#1b130d}
+  .hot-img:hover{filter:brightness(1.15) saturate(1.05);box-shadow:0 12px 34px rgba(0,0,0,.65), 0 0 26px rgba(238,205,145,.36)}
+  .hot-prop-wrap > .hot-prop{position:relative;width:100%;height:auto;display:block;pointer-events:none;background:transparent;border:none}filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+  .hot-prop-wrap{position:absolute;pointer-events:auto;cursor:pointer;transition:filter .25s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+  .hot-prop-wrap:hover{filter:brightness(1.12) drop-shadow(0 0 12px rgba(238,205,145,.42))}
+  .hot-prop-wrap:hover .hot-prop{filter:brightness(1.06) drop-shadow(0 10px 14px rgba(0,0,0,.65))}
+  .hot-prop-wrap .prop-tag{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;margin-bottom:0;white-space:nowrap;pointer-events:none;opacity:.92}
+  .decor-img{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+  .hot-baked{position:absolute;pointer-events:auto;cursor:pointer;border-radius:8px;transition:box-shadow .25s,background .25s}
+  .hot-baked:hover{box-shadow:0 0 0 1px rgba(238,205,145,.42), 0 0 22px rgba(238,205,145,.18);background:rgba(238,205,145,.03)}
+  .hot-baked .baked-tag{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:#e6d3a7;background:rgba(14,10,7,.72);border:1px solid rgba(201,161,90,.24);padding:1px 7px;border-radius:3px;white-space:nowrap;opacity:.86;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .hot-area{position:absolute;pointer-events:auto;cursor:pointer;border-radius:10px;transition:box-shadow .25s,background .25s}
+  .hot-area.round{border-radius:50%}
+  .hot-area:hover{box-shadow:0 0 0 1px rgba(238,205,145,.5), 0 0 30px rgba(238,205,145,.25), inset 0 0 28px rgba(238,205,145,.06);background:rgba(238,205,145,.03)}
+  .hot-tag{position:absolute;left:6px;top:-8px;font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:#e6cf9f;background:rgba(14,9,5,.64);border:1px solid rgba(201,161,90,.28);padding:1px 7px;border-radius:3px;white-space:nowrap;opacity:.82;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  #panLeft,#panRight{position:absolute;top:50%;margin-top:-24px;z-index:12;width:44px;height:48px;border:1px solid rgba(201,161,90,.35);background:rgba(8,6,4,.58);backdrop-filter:blur(6px);color:#e6cf9e;font-size:28px;line-height:1;cursor:pointer;border-radius:4px;display:none;align-items:center;justify-content:center;user-select:none}
+  #panLeft{left:8px} #panRight{right:8px}
+
+  #exitBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw;transition:opacity .2s}
+  #exitBar:empty{display:none}
+  #exitBar .exit-label{font-family:var(--serif);font-size:12px;letter-spacing:.22em;color:#a99574;text-shadow:0 2px 10px #000}
+  .exit-btn{border:1px solid rgba(201,161,90,.36);background:rgba(12,8,5,.72);backdrop-filter:blur(6px);color:#e6d4b4;font-family:var(--serif);font-size:13px;letter-spacing:.18em;padding:8px 16px;border-radius:999px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:.2s}
+  .exit-btn:hover{border-color:#e2bd74;color:#fff0d2;background:rgba(60,40,18,.75)}
+  #app.dlg-on #exitBar{opacity:0;pointer-events:none}
+
+  #dialogue{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;padding:0 4vw 3.2vh;pointer-events:none}
+  #dialogue.show{display:block;pointer-events:auto}
+  .dlg-box{position:relative;max-width:1180px;margin:0 auto;min-height:164px;background:rgba(15,10,7,.95);border:1px solid rgba(201,161,90,.46);box-shadow:0 26px 70px rgba(0,0,0,.68);padding:26px 36px 24px 232px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
+  .dlg-box:before{content:"";position:absolute;left:12px;top:12px;width:20px;height:20px;border-left:1px solid rgba(201,161,90,.55);border-top:1px solid rgba(201,161,90,.55)}
+  .dlg-box:after{content:"";position:absolute;right:12px;bottom:12px;width:20px;height:20px;border-right:1px solid rgba(201,161,90,.55);border-bottom:1px solid rgba(201,161,90,.55)}
+  #dlgPortrait{position:absolute;left:18px;bottom:0;height:255px;width:auto;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6)) saturate(.88);z-index:2}
+  #dialogue.narrator .dlg-box{padding-left:36px}
+  #dialogue.narrator #dlgPortrait{display:none}
+  .dlg-name{display:inline-block;align-self:flex-start;font-family:var(--serif);font-size:clamp(15px,1.3vw,20px);letter-spacing:.25em;color:#e6ca94;border-bottom:1px solid rgba(201,161,90,.42);padding-bottom:5px;margin-bottom:8px}
+  .dlg-text{font-family:var(--serif);font-size:clamp(16px,1.45vw,23px);line-height:1.8;color:#f0e5d2;letter-spacing:.02em;margin:0;white-space:pre-wrap}
+  .dlg-next{position:absolute;right:30px;bottom:14px;font-family:var(--serif);font-size:12px;letter-spacing:.25em;color:#b79f7c;opacity:.85}
+
+  #overlay{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:4vh 3vw;background:rgba(3,2,1,.78);backdrop-filter:blur(7px)}
+  #overlay.show{display:flex}
+  #modal{position:relative;width:min(1140px,95vw);max-height:91vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid rgba(201,161,90,.55);box-shadow:0 34px 110px rgba(0,0,0,.82), inset 0 0 100px rgba(201,161,90,.035);padding:34px 38px 32px;scrollbar-width:thin;scrollbar-color:rgba(201,161,90,.45) transparent}
+  #modal::-webkit-scrollbar{width:6px} #modal::-webkit-scrollbar-thumb{background:rgba(201,161,90,.4);border-radius:99px}
+  #modal:before,#modal:after{content:"";position:absolute;width:24px;height:24px;border:1px solid rgba(201,161,90,.55);pointer-events:none}
+  #modal:before{left:10px;top:10px;border-right:0;border-bottom:0}
+  #modal:after{right:10px;bottom:10px;border-left:0;border-top:0}
+  #modalClose{position:absolute;right:14px;top:14px;width:36px;height:36px;border:1px solid rgba(201,161,90,.25);background:rgba(0,0,0,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4}
+  #modalClose img{width:20px;height:20px}
+  #modalClose:hover{background:rgba(201,161,90,.18)}
+  .modal-title{font-family:var(--serif);font-size:clamp(22px,2.3vw,32px);letter-spacing:.3em;color:#e9cf9b;margin:0 0 18px;font-weight:600}
+  .modal p{font-family:var(--serif);font-size:clamp(15px,1.3vw,19px);line-height:1.9;color:#e6d8c0;margin:0 0 10px}
+  .muted{color:#b4a186;font-family:var(--serif);font-size:14px;line-height:1.85}
+  .doc-img{display:block;max-width:100%;max-height:68vh;margin:0 auto 12px;box-shadow:0 18px 45px rgba(0,0,0,.55);object-fit:contain}
+  .caption{font-family:var(--serif);font-size:14px;line-height:1.8;color:#c4ae8f;text-align:center;margin:6px auto 14px;max-width:780px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+  .btn-row.center{justify-content:center}
+  .btn{border:1px solid rgba(201,161,90,.38);background:rgba(0,0,0,.18);color:#eadcc4;border-radius:4px;padding:11px 21px;font-family:var(--serif);font-size:15px;letter-spacing:.18em;cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(201,161,90,.16);border-color:rgba(201,161,90,.8)}
+  .btn.primary{background:linear-gradient(180deg,#e2bd74,#b8873d);color:#1b1108;border-color:#f0d79f;font-weight:700;box-shadow:0 6px 24px rgba(201,161,90,.22)}
+  .btn.ghost{opacity:.75;border-color:rgba(201,161,90,.24)}
+  .btn.small{padding:8px 14px;font-size:13px;letter-spacing:.12em}
+  .btn:disabled{opacity:.4;cursor:default}
+  .shake{animation:shake .32s linear}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .err-text{color:#e08b7b !important}
+  .ok-text{color:#d8c57d !important}
+
+  .clock-grid{display:flex;gap:26px;align-items:flex-start}
+  .clock-grid .doc-img{flex:1;max-height:62vh;margin:0}
+  .clock-copy{flex:1;min-width:0}
+  .watch-grid{display:flex;gap:32px;align-items:center}
+  .watch-face{width:260px;flex:0 0 auto;text-align:center}
+  .watch-face svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
+  .watch-digital{font-family:var(--serif);font-size:18px;letter-spacing:.16em;color:#d9b978;margin-top:6px}
+  .watch-controls{flex:1;min-width:0}
+  .label{font-family:var(--serif);font-size:13px;letter-spacing:.24em;color:#b9a17b;margin-bottom:8px}
+  .seg{display:flex;border:1px solid rgba(201,161,90,.35);border-radius:4px;overflow:hidden;flex-wrap:wrap}
+  .seg button{flex:1;border:0;background:rgba(0,0,0,.12);color:#a99678;font-family:var(--serif);font-size:16px;letter-spacing:.12em;padding:11px 8px;cursor:pointer;min-width:56px}
+  .seg button.active{background:linear-gradient(180deg,#d8b067,#a97935);color:#1b1108;font-weight:700}
+  .step-row{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .step-row .label{width:38px;margin:0;flex:0 0 auto;letter-spacing:0}
+  .step-row button{width:44px;height:42px;border:1px solid rgba(201,161,90,.3);background:rgba(0,0,0,.18);color:#eadcc4;border-radius:4px;cursor:pointer;font-size:16px;flex:0 0 auto}
+  .step-row button:hover{background:rgba(201,161,90,.16)}
+  .step-row .val{width:56px;text-align:center;font-family:var(--serif);font-size:28px;color:#f7ebd5;flex:0 0 auto}
+  .wind-btn{margin-top:20px;width:100%;border:1px solid #f0d79f;background:linear-gradient(180deg,#e2bd74,#b8873d);color:#1c1107;border-radius:4px;padding:14px 0;font-family:var(--serif);font-size:18px;letter-spacing:.5em;font-weight:700;cursor:pointer;box-shadow:0 8px 28px rgba(201,161,90,.2)}
+  .watch-msg{min-height:22px;text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:#d8c4a2;margin-top:8px}
+  .anchor-box{margin-top:14px;border-top:1px solid rgba(201,161,90,.18);padding-top:12px}
+  .anchor-list{display:flex;gap:8px;flex-wrap:wrap}
+  .anchor-chip{border:1px solid rgba(201,161,90,.3);background:rgba(0,0,0,.2);color:#d9c7a8;border-radius:999px;padding:7px 12px;font-size:12px;letter-spacing:.04em;cursor:pointer;font-family:var(--serif)}
+  .anchor-chip:hover{border-color:rgba(201,161,90,.75);color:#f0dfc2}
+  .wind-tag{float:right;font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:#9f8b6e;margin-right:44px}
+
+  .clue-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .clue-tab{padding:8px 16px;border:1px solid rgba(201,161,90,.3);background:rgba(0,0,0,.15);color:#bfa986;border-radius:999px;cursor:pointer;font-family:var(--serif);font-size:13px;letter-spacing:.15em}
+  .clue-tab.active{background:rgba(201,161,90,.2);color:#f5dfb0;border-color:#e2bd74}
+  .clue-layout{display:flex;gap:22px;min-height:420px}
+  .clue-list{width:300px;flex:0 0 auto;max-height:62vh;overflow-y:auto;border-right:1px solid rgba(201,161,90,.16);padding-right:14px}
+  .clue-item{padding:12px 6px;border-bottom:1px solid rgba(201,161,90,.13);cursor:pointer;transition:.2s}
+  .clue-item h3{font-family:var(--serif);font-size:16px;letter-spacing:.12em;color:#d8bd8a;margin:0 0 4px;font-weight:600}
+  .clue-item p{font-family:var(--serif);font-size:12px;line-height:1.65;color:#b8a78e;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .clue-item.active{background:rgba(201,161,90,.10);border-left:2px solid var(--gold);padding-left:10px}
+  .clue-item.active h3{color:#f0d79f}
+  .clue-preview{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(201,161,90,.09),transparent 64%);padding:14px;min-height:340px}
+  .clue-preview img{max-width:100%;max-height:58vh;object-fit:contain;box-shadow:0 16px 38px rgba(0,0,0,.48)}
+  .clue-preview .clue-text{font-family:var(--serif);font-size:16px;line-height:2;color:#e2d4bc;max-width:660px;padding:10px 6px;white-space:pre-wrap;text-align:left;align-self:flex-start;margin:0 auto}
+  .clue-preview .clue-empty{font-family:var(--serif);font-size:14px;color:#8f7d64}
+  .memo-area{width:100%;min-height:380px;background:rgba(244,232,205,.96);color:#2c1f12;border:1px solid #b5975b;padding:22px;font-family:var(--serif);font-size:17px;line-height:2;resize:vertical;outline:none;box-shadow:inset 0 0 40px rgba(140,105,50,.14)}
+
+  .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:8px}
+  .item-card{border:1px solid rgba(201,161,90,.25);background:rgba(0,0,0,.18);padding:14px;border-radius:6px;text-align:center}
+  .item-card img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+  .item-card h4{font-family:var(--serif);font-size:16px;color:#edd5a6;margin:8px 0 6px;letter-spacing:.12em}
+  .item-card p{font-size:13px !important;line-height:1.7 !important;color:#c6b295 !important}
+
+  .lock-row{display:flex;align-items:center;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+  .lock-row .label{width:auto;min-width:64px;margin:0 6px 0 0;flex:0 0 auto;letter-spacing:.1em;text-align:right}
+  .lock-row button{width:40px;height:40px;border:1px solid rgba(201,161,90,.32);background:rgba(0,0,0,.2);border-radius:4px;color:#eadcc4;font-size:14px;cursor:pointer;flex:0 0 auto}
+  .lock-row button:hover{background:rgba(201,161,90,.18);border-color:rgba(201,161,90,.7)}
+  .lock-row .val{min-width:62px;text-align:center;font-family:var(--serif);font-size:26px;color:#f7ebd5}
+  .lock-msg{min-height:24px;text-align:center;font-family:var(--serif);font-size:14px;letter-spacing:.12em;color:#e0c8a0;margin-top:12px}
+  .code-digits{display:flex;gap:10px;justify-content:center;margin:18px 0 6px}
+  .code-digit{width:64px;height:78px;border:1px solid rgba(201,161,90,.45);background:linear-gradient(180deg,#2a1e12,#15100a);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:38px;color:#f3dfb5;border-radius:4px;box-shadow:inset 0 4px 12px rgba(0,0,0,.6)}
+
+  .gear-mesh-wrap{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin:12px 0}
+  .gear-svg-box svg{width:190px;height:190px;transition:transform 2s cubic-bezier(.3,.05,.2,1);transform-origin:50% 50%}
+  .mesh-pick{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .mesh-pick .val{font-family:var(--serif);font-size:34px;color:#f4dfb6}
+
+  .morse-groups{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+  .morse-group{min-width:110px;min-height:64px;border:1px solid rgba(201,161,90,.35);border-radius:5px;background:rgba(0,0,0,.25);padding:10px 14px;text-align:center;font-family:var(--serif);font-size:26px;letter-spacing:4px;color:#f0d89f}
+  .morse-group small{display:block;font-size:11px;color:#9d896a;letter-spacing:1px;margin-bottom:4px}
+  .morse-keypad{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .morse-btn{min-width:120px;padding:20px 26px;font-size:24px !important;letter-spacing:.2em !important;user-select:none}
+
+  .link-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+  .link-cell{width:116px;text-align:center}
+  .link-cell svg{width:100%;height:auto}
+  .link-cell .sub{font-family:var(--serif);font-size:12px;color:#bfab8c;margin:4px 0}
+
+  .dr-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .dr-tray{width:380px;max-width:90vw;aspect-ratio:1.33;border:8px solid #4a3320;border-radius:12px;position:relative;overflow:hidden;background:#9a8d76;box-shadow:0 18px 40px rgba(0,0,0,.6), inset 0 0 30px rgba(0,0,0,.5)}
+  .dr-tray img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:none}
+  .dr-controls{flex:1;min-width:240px}
+  .dr-btn-big{width:100%;padding:24px 10px !important;font-size:20px !important;user-select:none;touch-action:none;background:linear-gradient(180deg,#8a2a1d,#4d140e) !important;color:#ffe9dc !important;border-color:#d66a52 !important}
+  .dr-timer{font-family:var(--serif);font-size:42px;color:#f3d89e;text-align:center;letter-spacing:.06em}
+
+  .tape-box{border:1px solid rgba(201,161,90,.3);background:radial-gradient(circle at 50% 50%,#1e160f,#0c0906);border-radius:8px;padding:20px;margin-bottom:14px}
+  .tape-reels{display:flex;justify-content:space-around;align-items:center;margin:6px auto 16px;max-width:440px}
+  .reel{width:92px;height:92px;border-radius:50%;border:8px solid #8a7350;background:#1a140e;position:relative}
+  .reel:after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#c9a15a}
+  .reel .spoke{position:absolute;left:50%;top:4px;width:4px;height:22px;margin-left:-2px;background:#d6b46b;transform-origin:2px 42px;border-radius:2px}
+  .tape-spin .spoke{animation:spinSpoke 1.2s linear infinite}
+  @keyframes spinSpoke{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .tape-transcript{border-left:3px solid #b88c44;background:rgba(201,161,90,.07);padding:14px 18px;font-family:var(--serif);font-size:16px;line-height:1.95;color:#eadbc2;min-height:120px;white-space:pre-wrap}
+
+  .tower-choices{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-top:18px}
+  .tower-choices .btn{text-align:center;padding:14px 18px}
+  .archive-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .archive-tab{padding:8px 14px;border:1px solid rgba(201,161,90,.3);background:rgba(0,0,0,.2);color:#cdb68f;border-radius:4px;cursor:pointer;font-family:var(--serif);font-size:13px}
+  .archive-tab.active{background:rgba(201,161,90,.22);color:#f5e1b8;border-color:#e2bd74}
+
+  #transition{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;background:#050403 url('assets/vfx_rift.png') center/cover no-repeat;text-align:center}
+  #transition.show{display:flex;animation:fadeIn .28s ease}
+  #transition:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(0,0,0,.18),rgba(0,0,0,.72) 100%),rgba(0,0,0,.34)}
+  #transYear{position:relative;font-family:var(--serif);font-size:clamp(70px,15vw,160px);letter-spacing:.22em;color:#f2e0bd;line-height:1;text-shadow:0 10px 46px #000;padding-left:.22em}
+  #transSub{position:relative;font-family:var(--serif);font-size:clamp(14px,1.5vw,22px);letter-spacing:.45em;color:#d4b983;margin-top:18px;text-shadow:0 4px 20px #000}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  #ending{position:fixed;inset:0;z-index:90;display:none;overflow:hidden;background:#000}
+  #ending.show{display:block;animation:fadeIn .5s ease}
+  #endingBg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.86}
+  #endingShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.10) 32%,rgba(0,0,0,.86) 100%),radial-gradient(circle at 50% 35%,transparent 30%,rgba(0,0,0,.4) 100%)}
+  #endingPanel{position:absolute;left:0;right:0;bottom:0;padding:4vh 6vw 3.5vh;z-index:2;max-height:76vh;overflow-y:auto}
+  .ending-tag{font-family:var(--serif);font-size:12px;letter-spacing:.42em;color:#d4b983;margin-bottom:8px}
+  .ending-title{font-family:var(--serif);font-size:clamp(40px,6.5vw,86px);letter-spacing:.2em;color:#f3e5c8;margin:0 0 10px;text-shadow:0 8px 36px #000;line-height:1.15}
+  .ending-text{font-family:var(--serif);font-size:clamp(14px,1.4vw,20px);line-height:1.95;color:#eadbc2;max-width:880px;text-shadow:0 3px 18px #000;margin:0 0 12px}
+  .ending-text p{margin:0 0 6px}
+  .ending-progress{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 16px;font-family:var(--serif);font-size:12px;letter-spacing:.12em}
+  .ending-pill{border:1px solid rgba(201,161,90,.25);padding:5px 10px;border-radius:999px;color:#7f6f58;background:rgba(0,0,0,.25)}
+  .ending-pill.seen{color:#ecd6ac;border-color:rgba(201,161,90,.7)}
+  .ending-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .ending-actions .btn{background:rgba(12,8,5,.66);backdrop-filter:blur(6px)}
+  .ending-actions .btn.primary{background:linear-gradient(180deg,#e2bd74,#b8873d);color:#1b1108}
+
+  #toast{position:fixed;left:50%;top:14px;bottom:auto;transform:translate(-50%,-6px);z-index:120;background:rgba(15,10,7,.92);border:1px solid rgba(201,161,90,.45);color:#f0dfc2;font-family:var(--serif);font-size:13px;letter-spacing:.12em;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:820px){
+    #toast{top:66px}
+    #app.modal-open #toast{top:8px}
+  }
+
+  @media (max-width:820px){
+    #stage{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+    #world{position:relative;left:0;transform:none;height:100%;width:177.7778vh;min-width:100vw;margin:0}
+    #panLeft,#panRight{display:flex}
+    #exitBar{bottom:10px;gap:6px}
+    .exit-btn{padding:6px 11px;font-size:11px;letter-spacing:.08em}
+    #exitBar .exit-label{display:none}
+    #hud{padding:11px 12px}
+    .hud-right{gap:5px;max-width:64vw}
+    .hud-btn{padding:7px 9px;font-size:11px;gap:4px}
+    .hud-btn img{width:13px;height:13px}
+    .hud-btn.icon-only{padding:7px 8px}
+    #dateLine{font-size:18px}
+    #locLine{font-size:10px}
+    #clockSub{font-size:10px}
+    #dialogue{padding:0 12px 12px}
+    .dlg-box{min-height:132px;padding:16px 18px 22px 126px}
+    #dlgPortrait{height:168px;left:8px}
+    .dlg-name{font-size:14px;margin-bottom:4px}
+    .dlg-text{font-size:16px;line-height:1.7}
+    .dlg-next{font-size:10px;right:16px;bottom:8px}
+    #overlay{padding:2vh 8px}
+    #modal{padding:24px 16px 22px;max-height:92vh;width:98vw}
+    .modal-title{font-size:21px;margin-bottom:12px;letter-spacing:.2em}
+    .clock-grid,.watch-grid{flex-direction:column;gap:16px}
+    .clock-grid .doc-img{max-height:44vh;width:100%}
+    .watch-face{width:190px;margin:0 auto}
+    .watch-controls{width:100%}
+    .step-row button{width:38px;height:36px}
+    .step-row .val{width:46px;font-size:23px}
+    .code-digit{width:52px;height:64px;font-size:30px}
+    .clue-layout{flex-direction:column;gap:12px}
+    .clue-list{width:100%;max-height:none;display:flex;gap:8px;overflow-x:auto;border-right:0;padding-right:0;padding-bottom:6px}
+    .clue-item{min-width:126px;max-width:126px;border:1px solid rgba(201,161,90,.18);padding:9px 10px}
+    .clue-item h3{font-size:14px}
+    .clue-item p{font-size:11px}
+    .clue-preview{min-height:220px;padding:8px}
+    .clue-preview img{max-height:40vh}
+    .memo-area{min-height:260px;font-size:15px}
+    .pro-title{font-size:30px}.pro-text{font-size:15px;line-height:1.9}
+    #proPortrait{height:48vh;right:-8vw;opacity:.65}
+    #proPanel{left:22px;right:22px;bottom:10vh}
+    .ending-title{font-size:40px}
+    .title-main{font-size:78px;letter-spacing:.14em}
+    .title-sub{font-size:19px;letter-spacing:.4em}
+    .title-tag{font-size:12px;letter-spacing:.2em}
+    .title-kicker{font-size:10px;letter-spacing:.2em}
+  }
+  @media (max-height:560px){
+    #hud{padding:8px 14px}
+    #dateLine{font-size:18px}
+    .hud-btn{padding:6px 10px}
+    .dlg-box{min-height:112px;padding:12px 16px 14px 150px}
+    #dlgPortrait{height:150px}
+    .dlg-text{font-size:15px}
+    #panLeft,#panRight{top:46%}
+  }
+
+  /* 钟声牵引 / 强制遣返与怀表蒙雾 */
+  .shock-flash{position:fixed;inset:0;pointer-events:none;z-index:9999;background:radial-gradient(circle at 50% 50%, transparent 30%, rgba(160,22,22,.55) 100%);animation:shockFade 1.2s ease-out forwards}
+  @keyframes shockFade{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+  #app.shock-shake{animation:huboShock .95s ease-out}
+  @keyframes huboShock{0%,100%{transform:translate(0,0)}10%{transform:translate(-9px,5px)}20%{transform:translate(8px,-6px)}30%{transform:translate(-7px,-4px)}40%{transform:translate(6px,6px)}50%{transform:translate(-5px,3px)}65%{transform:translate(4px,-3px)}80%{transform:translate(-2px,1px)}}
+  .watch-fog-layer{position:absolute;left:0;top:0;width:100%;aspect-ratio:1/1;border-radius:50%;pointer-events:none;z-index:4;transition:opacity .45s;background:radial-gradient(circle at 42% 38%, rgba(228,235,230,.88), rgba(178,196,188,.78) 58%, rgba(96,124,108,.62) 100%);box-shadow:inset 0 0 26px rgba(38,72,58,.55), inset 0 0 6px rgba(60,110,80,.6)}
+  .watch-fog-layer.f0{opacity:.96}
+  .watch-fog-layer.f1{opacity:.64}
+  .watch-fog-layer.f2{opacity:.32}
+  #watchBtn.fogged{border-color:rgba(140,198,170,.7);box-shadow:0 0 12px rgba(110,180,150,.38)}
+  .fog-box{margin-top:12px;border:1px solid rgba(140,198,170,.4);border-radius:6px;padding:10px 12px;background:rgba(24,46,40,.35)}
+</style>
+</head>
+<body>
+<div id="app" data-era="1980">
+
+  <div id="titleScreen">
+    <div id="titleBg"></div>
+    <div id="titleVig"></div>
+    <div class="title-content">
+      <div class="title-kicker">一 九 三 七 · 一 九 八 〇 · 一 九 九 七 · 二 〇 二 六</div>
+      <div class="title-main">回 拨</div>
+      <div class="title-sub">第 十 三 声</div>
+      <div class="title-rule"></div>
+      <div class="title-tag">四时校时 · 铜声铁则 · 完整四章</div>
+    </div>
+    <div class="title-actions">
+      <button class="title-start" id="startBtn">开 始 校 时</button>
+      <button class="title-start secondary hidden" id="continueBtn">继 续 校 时</button>
+      <div class="title-mini">
+        <button id="helpBtn">操作说明</button>
+        <button id="posterBtn">角色海报</button>
+        <span id="titleProgress">已见结局 0 / 4</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="prologue">
+    <img id="proBg" src="assets/vfx_rift.png" alt="">
+    <div id="proShade"></div>
+    <img id="proPortrait" src="assets/char_shen.png" alt="">
+    <div id="proPanel">
+      <div class="pro-step" id="proStep">序 · 一九八〇</div>
+      <div class="pro-title" id="proTitle">一只不该出现的钟</div>
+      <p class="pro-text" id="proText"></p>
+      <div class="pro-actions">
+        <button class="pro-btn primary" id="proNext">继 续</button>
+        <button class="pro-btn ghost" id="proSkip">跳过序章</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="locLine">梦回钟表铺</div>
+      <div id="dateLine">1980年9月30日</div>
+      <div id="clockSub">申初 · 14:05</div>
+    </div>
+    <div class="hud-right">
+      <button class="hud-btn hidden" id="watchBtn"><img src="assets/watch.svg" alt=""><span>怀表</span></button>
+      <button class="hud-btn" id="itemBtn"><img src="assets/token.svg" alt=""><span>物件 <b id="itemCount">0</b></span></button>
+      <button class="hud-btn" id="clueBtn"><img src="assets/clue.svg" alt=""><span>线索 <b id="clueCount">0</b></span></button>
+      <button class="hud-btn icon-only" id="resetBtn" aria-label="重置"><img src="assets/reset.svg" alt=""></button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <div id="world">
+      <div id="bg" class="bg-shop1980"></div>
+      <div id="weather" class="dust"></div>
+      <div id="vignette"></div>
+      <div id="chars"></div>
+      <div id="hotspots"></div>
+    </div>
+  </div>
+  <div id="exitBar"></div>
+  <button id="panLeft" aria-label="向左看">‹</button>
+  <button id="panRight" aria-label="向右看">›</button>
+
+  <div id="dialogue">
+    <div class="dlg-box" id="dlgBox">
+      <img id="dlgPortrait" src="" alt="">
+      <div class="dlg-name" id="dlgName"></div>
+      <div class="dlg-text" id="dlgText"></div>
+      <div class="dlg-next">点击继续 ▸</div>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div id="modal">
+      <button id="modalClose" aria-label="关闭"><img src="assets/close.svg" alt=""></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="transition">
+    <div id="transYear">1980</div>
+    <div id="transSub">临 江</div>
+  </div>
+
+  <div id="ending">
+    <div id="endingBg"></div>
+    <div id="endingShade"></div>
+    <div id="endingPanel">
+      <div class="ending-tag" id="endingTag">结局</div>
+      <div class="ending-title" id="endingTitle"></div>
+      <div class="ending-text" id="endingText"></div>
+      <div class="ending-progress" id="endingProgress"></div>
+      <div class="ending-actions">
+        <button class="btn primary" id="endingRestart">重新开始</button>
+        <button class="btn" id="endingContinue">继续探索</button>
+        <button class="btn" id="endingTitleBtn">回到标题</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="preload" hidden><img loading="lazy" src="assets/char_liang26.png" alt=""><img loading="lazy" src="assets/char_liang43.png" alt=""><img loading="lazy" src="assets/char_liang72.png" alt=""><img loading="lazy" src="assets/char_reporter.png" alt=""><img loading="lazy" src="assets/char_shen.png" alt=""><img loading="lazy" src="assets/char_zhou45.png" alt=""><img loading="lazy" src="assets/char_zhou74.png" alt=""><img loading="lazy" src="assets/close.svg" alt=""><img loading="lazy" src="assets/clue.svg" alt=""><img loading="lazy" src="assets/contract.svg" alt=""><img loading="lazy" src="assets/cover_clean.jpg" alt=""><img loading="lazy" src="assets/doc_almanac.svg" alt=""><img loading="lazy" src="assets/doc_blueprint.svg" alt=""><img loading="lazy" src="assets/doc_cal1937.svg" alt=""><img loading="lazy" src="assets/doc_contract_true.svg" alt=""><img loading="lazy" src="assets/doc_darkroom_rules.svg" alt=""><img loading="lazy" src="assets/doc_door_rules.svg" alt=""><img loading="lazy" src="assets/doc_false_contract.svg" alt=""><img loading="lazy" src="assets/doc_film_note.svg" alt=""><img loading="lazy" src="assets/doc_gate_book.svg" alt=""><img loading="lazy" src="assets/doc_gear_rules.svg" alt=""><img loading="lazy" src="assets/doc_guestbook.svg" alt=""><img loading="lazy" src="assets/doc_hours.svg" alt=""><img loading="lazy" src="assets/doc_jiazi.svg" alt=""><img loading="lazy" src="assets/doc_locknote.svg" alt=""><img loading="lazy" src="assets/doc_mirror_plaque.svg" alt=""><img loading="lazy" src="assets/doc_morse_table.svg" alt=""><img loading="lazy" src="assets/doc_photo_receipt.svg" alt=""><img loading="lazy" src="assets/doc_postal_notice.svg" alt=""><img loading="lazy" src="assets/doc_rules_watch.svg" alt=""><img loading="lazy" src="assets/doc_shop_clocks.svg" alt=""><img loading="lazy" src="assets/doc_shopnote_liang.svg" alt=""><img loading="lazy" src="assets/doc_silent_bell.svg" alt=""><img loading="lazy" src="assets/doc_telegram1937.svg" alt=""><img loading="lazy" src="assets/doc_trade_book.svg" alt=""><img loading="lazy" src="assets/doc_vault_poem.svg" alt=""><img loading="lazy" src="assets/prop_window_sample.jpg" alt=""><img loading="lazy" src="assets/doc_xiaoqin_note.svg" alt=""><img loading="lazy" src="assets/ending_daichang.jpg" alt=""><img loading="lazy" src="assets/ending_huanshi.jpg" alt=""><img loading="lazy" src="assets/ending_tingbai.jpg" alt=""><img loading="lazy" src="assets/item_lockerkey.svg" alt=""><img loading="lazy" src="assets/item_oil.svg" alt=""><img loading="lazy" src="assets/item_pin.svg" alt=""><img loading="lazy" src="assets/item_prybar.svg" alt=""><img loading="lazy" src="assets/item_screwdriver.svg" alt=""><img loading="lazy" src="assets/item_wedge.svg" alt=""><img loading="lazy" src="assets/item_wedgewet.svg" alt=""><img loading="lazy" src="assets/poster.jpg" alt=""><img loading="lazy" src="assets/prop_calendar.jpg" alt=""><img loading="lazy" src="assets/prop_clock_open.jpg" alt=""><img loading="lazy" src="assets/prop_developed.jpg" alt=""><img loading="lazy" src="assets/prop_key.jpg" alt=""><img loading="lazy" src="assets/prop_lock.jpg" alt=""><img loading="lazy" src="assets/prop_newspaper.jpg" alt=""><img loading="lazy" src="assets/prop_note.jpg" alt=""><img loading="lazy" src="assets/prop_obituary.jpg" alt=""><img loading="lazy" src="assets/prop_photo.jpg" alt=""><img loading="lazy" src="assets/prop_ticket.jpg" alt=""><img loading="lazy" src="assets/prop_watch.jpg" alt=""><img loading="lazy" src="assets/reset.svg" alt=""><img loading="lazy" src="assets/scene_01_shop1980.jpg" alt=""><img loading="lazy" src="assets/scene_03_funeral2026.jpg" alt=""><img loading="lazy" src="assets/scene_05_tower_ext_2026.jpg" alt=""><img loading="lazy" src="assets/scene_06_tower2250.jpg" alt=""><img loading="lazy" src="assets/scene_07_tower2334.jpg" alt=""><img loading="lazy" src="assets/scene_08_oldliang_shop.jpg" alt=""><img loading="lazy" src="assets/scene_09_apartment.jpg" alt=""><img loading="lazy" src="assets/scene_10_towertop.jpg" alt=""><img loading="lazy" src="assets/scene_11_postoffice.jpg" alt=""><img loading="lazy" src="assets/scene_12_street1980.jpg" alt=""><img loading="lazy" src="assets/scene_13_darkroom.jpg" alt=""><img loading="lazy" src="assets/scene_14_photoshop.jpg" alt=""><img loading="lazy" src="assets/scene_15_archive.jpg" alt=""><img loading="lazy" src="assets/scene_16_vault.jpg" alt=""><img loading="lazy" src="assets/scene_17_workshop1937.jpg" alt=""><img loading="lazy" src="assets/scene_18_towergate.jpg" alt=""><img loading="lazy" src="assets/token.svg" alt=""><img loading="lazy" src="assets/vfx_dust.png" alt=""><img loading="lazy" src="assets/vfx_rain.png" alt=""><img loading="lazy" src="assets/vfx_rift.png" alt=""><img loading="lazy" src="assets/watch.svg" alt=""><img loading="lazy" src="assets/wrench.svg" alt=""><img loading="lazy" src="assets/scene_19_funeral_hall.jpg" alt=""><img loading="lazy" src="assets/ending_yazhong.jpg" alt=""></div>
+<img loading="lazy" src="assets/char_liang26.png" alt=""><img loading="lazy" src="assets/char_liang43.png" alt=""><img loading="lazy" src="assets/char_liang72.png" alt=""><img loading="lazy" src="assets/char_reporter.png" alt=""><img loading="lazy" src="assets/char_shen.png" alt=""><img loading="lazy" src="assets/char_zhou45.png" alt=""><img loading="lazy" src="assets/char_zhou74.png" alt=""><img loading="lazy" src="assets/close.svg" alt=""><img loading="lazy" src="assets/clue.svg" alt=""><img loading="lazy" src="assets/contract.svg" alt=""><img loading="lazy" src="assets/cover_clean.jpg" alt=""><img loading="lazy" src="assets/doc_almanac.svg" alt=""><img loading="lazy" src="assets/doc_blueprint.svg" alt=""><img loading="lazy" src="assets/doc_cal1937.svg" alt=""><img loading="lazy" src="assets/doc_contract_true.svg" alt=""><img loading="lazy" src="assets/doc_darkroom_rules.svg" alt=""><img loading="lazy" src="assets/doc_door_rules.svg" alt=""><img loading="lazy" src="assets/doc_false_contract.svg" alt=""><img loading="lazy" src="assets/doc_film_note.svg" alt=""><img loading="lazy" src="assets/doc_gate_book.svg" alt=""><img loading="lazy" src="assets/doc_gear_rules.svg" alt=""><img loading="lazy" src="assets/doc_guestbook.svg" alt=""><img loading="lazy" src="assets/doc_hours.svg" alt=""><img loading="lazy" src="assets/doc_jiazi.svg" alt=""><img loading="lazy" src="assets/doc_locknote.svg" alt=""><img loading="lazy" src="assets/doc_mirror_plaque.svg" alt=""><img loading="lazy" src="assets/doc_morse_table.svg" alt=""><img loading="lazy" src="assets/doc_photo_receipt.svg" alt=""><img loading="lazy" src="assets/doc_postal_notice.svg" alt=""><img loading="lazy" src="assets/doc_rules_watch.svg" alt=""><img loading="lazy" src="assets/doc_shop_clocks.svg" alt=""><img loading="lazy" src="assets/doc_shopnote_liang.svg" alt=""><img loading="lazy" src="assets/doc_silent_bell.svg" alt=""><img loading="lazy" src="assets/doc_telegram1937.svg" alt=""><img loading="lazy" src="assets/doc_trade_book.svg" alt=""><img loading="lazy" src="assets/doc_vault_poem.svg" alt=""><img loading="lazy" src="assets/prop_window_sample.jpg" alt=""><img loading="lazy" src="assets/doc_xiaoqin_note.svg" alt=""><img loading="lazy" src="assets/ending_daichang.jpg" alt=""><img loading="lazy" src="assets/ending_huanshi.jpg" alt=""><img loading="lazy" src="assets/item_lockerkey.svg" alt=""><img loading="lazy" src="assets/item_oil.svg" alt=""><img loading="lazy" src="assets/item_pin.svg" alt=""><img loading="lazy" src="assets/item_prybar.svg" alt=""><img loading="lazy" src="assets/item_screwdriver.svg" alt=""><img loading="lazy" src="assets/item_wedge.svg" alt=""><img loading="lazy" src="assets/item_wedgewet.svg" alt=""><img loading="lazy" src="assets/poster.jpg" alt=""><img loading="lazy" src="assets/prop_calendar.jpg" alt=""><img loading="lazy" src="assets/prop_clock_open.jpg" alt=""><img loading="lazy" src="assets/prop_developed.jpg" alt=""><img loading="lazy" src="assets/prop_key.jpg" alt=""><img loading="lazy" src="assets/prop_lock.jpg" alt=""><img loading="lazy" src="assets/prop_newspaper.jpg" alt=""><img loading="lazy" src="assets/prop_note.jpg" alt=""><img loading="lazy" src="assets/prop_obituary.jpg" alt=""><img loading="lazy" src="assets/prop_photo.jpg" alt=""><img loading="lazy" src="assets/prop_ticket.jpg" alt=""><img loading="lazy" src="assets/prop_watch.jpg" alt=""><img loading="lazy" src="assets/reset.svg" alt=""><img loading="lazy" src="assets/scene_01_shop1980.jpg" alt=""><img loading="lazy" src="assets/scene_03_funeral2026.jpg" alt=""><img loading="lazy" src="assets/scene_05_tower_ext_2026.jpg" alt=""><img loading="lazy" src="assets/scene_06_tower2250.jpg" alt=""><img loading="lazy" src="assets/scene_07_tower2334.jpg" alt=""><img loading="lazy" src="assets/scene_08_oldliang_shop.jpg" alt=""><img loading="lazy" src="assets/scene_09_apartment.jpg" alt=""><img loading="lazy" src="assets/scene_10_towertop.jpg" alt=""><img loading="lazy" src="assets/scene_11_postoffice.jpg" alt=""><img loading="lazy" src="assets/scene_12_street1980.jpg" alt=""><img loading="lazy" src="assets/scene_13_darkroom.jpg" alt=""><img loading="lazy" src="assets/scene_14_photoshop.jpg" alt=""><img loading="lazy" src="assets/scene_15_archive.jpg" alt=""><img loading="lazy" src="assets/scene_16_vault.jpg" alt=""><img loading="lazy" src="assets/scene_17_workshop1937.jpg" alt=""><img loading="lazy" src="assets/scene_18_towergate.jpg" alt=""><img loading="lazy" src="assets/token.svg" alt=""><img loading="lazy" src="assets/vfx_dust.png" alt=""><img loading="lazy" src="assets/vfx_rain.png" alt=""><img loading="lazy" src="assets/vfx_rift.png" alt=""><img loading="lazy" src="assets/watch.svg" alt=""><img loading="lazy" src="assets/wrench.svg" alt=""><img loading="lazy" src="assets/scene_19_funeral_hall.jpg" alt=""></div>
+</div>
+<script>
+
+(function () {
+  'use strict';
+
+  const A = 'assets/';
+  const $ = (s) => document.querySelector(s);
+  const app = $('#app');
+  const pad = (n) => String(n).padStart(2, '0');
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  /* ===== 物品 ===== */
+  const ITEMS = {
+    token: { name: '沈氏铜牌', icon: 'token.svg', desc: '沈鹤年亲手交的铜牌，边角磨得发亮，正面刻着「止声」。' },
+    wrench: { name: '拆轮扳手', icon: 'wrench.svg', desc: '专为卸钟背轮轴打制的窄口扳手，齿口厚实。' },
+    screwdriver: { name: '小十字起', icon: 'item_screwdriver.svg', desc: '木柄十字螺丝刀，手柄包着旧布防滑。' },
+    prybar: { name: '起钉钳', icon: 'item_prybar.svg', desc: '一头弯爪的开钉钳，钳口被锈迹染成暗红色。' },
+    oil: { name: '桐油壶', icon: 'item_oil.svg', desc: '铁皮壶里还剩小半壶桐油，摇一摇能听见沉沉的水声。' },
+    wedgeDry: { name: '干枣木楔', icon: 'item_wedge.svg', desc: '枣木削成的方楔，硬而脆。干木入钟，怕是一震即裂。' },
+    wedgeWet: { name: '浸油枣木楔', icon: 'item_wedgewet.svg', desc: '吸饱了桐油的枣木楔，颜色深暗，敲上去声音发闷。' },
+    towerKey: { name: '老周的黄铜钥匙', icon: 'prop_key.jpg', desc: '钥匙柄用红布条缠着，黄铜磨得很亮，像是常被摩挲。' },
+    lockerKey: { name: '04号柜钥匙牌', icon: 'item_lockerkey.svg', desc: '一面刻着「邮电 · 04」的铁牌，连着一把小挂锁钥匙。' },
+    pin: { name: '车削铜销', icon: 'item_pin.svg', desc: '在车床上按齿比车好的一枚铜销，还留着细密的刀纹。' }
+  };
+
+  /* ===== 线索与文献（只记录原文、原图，绝不写解谜结论） ===== */
+  const CLUES = {
+    obituary: { title: '讣告', sub: '灵堂供桌上的讣告', img: 'prop_obituary.jpg' },
+    ticket: { title: '维修单', sub: '柜台上的工单 · 下方有一行铅笔字', img: 'prop_ticket.jpg' },
+    note: { title: '沈鹤年手抄页', sub: '钟室配电盘旁的泛黄纸页', img: 'prop_note.jpg' },
+    newspaper: { title: '一九八〇年的旧报纸', sub: '《临江日报》十月一日头版', img: 'prop_newspaper.jpg' },
+    photo: { title: '沈鹤年的旧照片', sub: '照片背面钢笔字：「民国廿六年九月三十，亥初一刻，封契于楼。」', img: 'prop_photo.jpg' },
+    tradeBook: { title: '以旧换新簿', sub: '从长命镜底座取出的纸簿', img: 'doc_trade_book.svg' },
+    xiaoqinNote: { title: '小秦的便条', sub: '夹在换新簿里的一张便笺', img: 'doc_xiaoqin_note.svg' },
+    guestbook: { title: '葬礼礼簿与邻居便笺', sub: '吊唁簿里夹着王秀兰写的字条', img: 'doc_guestbook.svg' },
+    shopnote1997: { title: '梁思粤手记（一九九七）', sub: '老梁保险柜里的手记页，附一只罗马挂钟图', img: 'doc_shopnote_liang.svg' },
+    postalNotice: { title: '包裹催领单', sub: '无人店壁橱里取出的邮电局催领单', img: 'doc_postal_notice.svg' },
+    gateBook: { title: '门禁巡检残页', sub: '邮电局档案柜里发现的一页记录', img: 'doc_gate_book.svg' },
+    oldliangNote: { title: '老梁的讲述', sub: '关于隔壁老周夜里屋里的动静', text: '老梁压低嗓子对我说：\n「隔壁老周，这两年一到天黑就把门闩死。可有两回我路过他家窗根底下，屋里那口早坏透的挂钟，半夜前忽然自己响了一声。」\n「哪一回？我记得清楚，一回是十点四十整——差二十分十一点，电视上报新闻前的广告刚完；另一回……是十一点二十。」' },
+    answering: { title: '答录机里的留言', sub: '思粤照相馆答录机里一名中年男人的声音', text: '答录机磁带转完，一个中年男人的声音响起——那嗓子，分明是我自己的声音，只是老了十几岁：\n「思粤，钥匙我放老地方了。暗房门锁换了新的三位字轮，规矩写在便条上，省得你记混：」\n「头一位，今日底片袋里一共装了几张。」\n「第二位，今晚橱窗里那张合影站着几个人。」\n「末一位，相纸玻璃里多出来的影子。」\n「——周梦回，一九九七年九月三十。」' },
+    developed: { title: '显影出的七号照片', sub: '红灯下洗出的老照片，纸边有铅笔背记', img: 'prop_developed.jpg' },
+    contract: { title: '借命契（正本）', sub: '1937 地下封契室青铜匣中的原契', img: 'doc_contract_true.svg' },
+    falseContract: { title: '借命契抄本', sub: '1937 工坊桌上铜匣里的一页抄纸', img: 'doc_false_contract.svg' },
+    silentBook: { title: '《无声钟考》残页', sub: '1997 档案馆铅盒中的手抄残卷', img: 'doc_silent_bell.svg' },
+    cofferScrap: { title: '烧焦的黄纸残页', sub: '从灵堂供桌铜匣里慌乱中扯下来的半页纸', text: '【半页烧焦的黄纸 · 纸角压着「沈记造钟坊」的淡印】\n\n「……钟收阳寿，须有所抵。铜匣里封的不是骨灰，是当年画押时剪下的一缕发、一撮阳火——封在生人寿数未尽之处……」\n「……若有人当着灵前的面揭开它，钟声便会认得他的手，把碰契的人赶回该去的时辰……」\n「……契上写的是谁的名字，谁就得回来听第十三声……」' },
+    tapeMain: { title: '录音机 · 常速正转', sub: '老周留下的录音原话', text: '【录音机 · 常速正转 · 沙沙底噪里一个苍老男声】\n「……如果你听到这段话，说明你又回来了，小周。」\n「我这一辈子都以为是四十六年前那场火害了我，其实是一九三七年我碰开了工坊那只封契铜匣，把你的八字填进了质栏——寿借给她，质押给我。如今沈鹤年早死了，四十年借期满、子钟也撑不住了，这笔收账的债，要收回到我这个做“质”的人头上。」\n「今天晚上十一点二十，收账的人会进这扇门。别想着拦他，你拦不住的。」\n「要止住第十三声，只有一个法子——在子正前廿六分，回一九八〇年的钟室，把母钟背上的三齿锁退回去。」\n「还有……桌上的铁盒，密码就是你维修单角上用铅笔写的那四个数字。里面的东西，你拿去。」' },
+    tapeSub: { title: '录音机 · 慢速倒转', sub: '倒转时底下叠着的另一层说话声', text: '【把磁带拨到慢速倒转后，正反两层声音错开，底下浮出一截极低的男声——像是从更深的时间缝里渗上来的】\n「……桌上那只铜匣，是假契……别在假契上白费力气……」\n「真契封在一九三七年地下石室的青铜匣里……开匣的偈诗刻在墙上……」\n「还有……若不想让它收走思粤的名字，去找《无声钟考》……木入桐油，先木后锁……」' },
+    lockerLetter: { title: '04号柜里的寄存信', sub: '邮电局 04 号寄存柜里一封未寄出的信', text: '信封上写着「吾儿亲启」四个字，又划去了，改成「后来的我」。\n信纸只有两行：\n「电报纸是我从八〇年发回三七年的，沈鹤年接到后骂了我一通，说我把时序搅乱了。」\n「可我不把电码发回去，三七年的他收不到信，就想不到把锁轮藏在图外。绕了一圈，原来坏事的和补事的都是我。」' },
+    archive2026: { title: '「未发生之卷」摘录', sub: '1997 年档案馆里一册标注为 2026 年的牛皮纸卷宗', text: '卷宗牛皮纸封面上盖着红戳：「二〇二六年 · 丙午年 · 未发生之卷」。\n里面的纸页却像是早已写好多年的：\n「梁思粤，生于一九五四年甲午，落地应劫。借沈氏四十年阳寿续命（自甲午至甲戌一九九四年期满），甲戌之后由钟楼子钟代记。借寿人：梁思粤；受命之质：周梦回。」\n「二〇二六年九月二十八日夜，子钟停摆，原主周梦回阳寿尽。九月三十日巳时设灵。」\n「补鸣者，当于九月三十日夜子正前，以原契收账之名销账。」' },
+    shenWords: { title: '沈鹤年的话', sub: '1937 年钟室工坊里老师傅的叮嘱', text: '沈鹤年摩挲着手里的齿轮对我说：\n「我做了一辈子钟，最怕听见第十三下。十二下是天数，第十三下是人替天补的一下，谁敲，谁就替人收命。」\n「前些日子有人拿一张女娃的生辰八字来换寿，我拒了——那八字写着甲午年，是眼下这年月还没到的命。可你说契已经成了……那就说明，后来的我，还是心软应了这笔跨时的账。」\n「去把台钳边那只车床配好齿，替我车一枚止声的铜销来。齿比铁牌钉在车床挡板上，你自己看。」' },
+
+    /* 文献类（随时可回线索本重读放大） */
+    locknote: { cat: 'doc', title: '锁码便签', sub: '座钟底座夹层里的字条', img: 'doc_locknote.svg' },
+    almanac: { cat: 'doc', title: '干支纪年表', sub: '钟铺台历里夹的干支表', img: 'doc_almanac.svg' },
+    hours: { cat: 'doc', title: '时辰更点则例', sub: '钟楼铜版则例（含十二时辰、五更、生肖、别称）', img: 'doc_hours.svg' },
+    rulesWatch: { cat: 'doc', title: '铜声铁则', sub: '梁思粤交给你的规矩', img: 'doc_rules_watch.svg' },
+    morseTable: { cat: 'doc', title: '电码符号表', sub: '邮电局墙上的数字电码对照表', img: 'doc_morse_table.svg' },
+    doorRules: { cat: 'doc', title: '塔下门禁牌', sub: '钟楼塔下铁门旁钉着的木牌', img: 'doc_door_rules.svg' },
+    blueprint: { cat: 'doc', title: '母钟机括图', sub: '钟室墙上悬挂的总装图纸', img: 'doc_blueprint.svg' },
+    gearRules: { cat: 'doc', title: '车床配齿则例', sub: '1937 工坊车床挡板上的铁牌', img: 'doc_gear_rules.svg' },
+    cal1937: { cat: 'doc', title: '1937 年的日历牌', sub: '工坊墙上撕剩的日历', img: 'doc_cal1937.svg' },
+    shopCloth: { cat: 'doc', title: '旧钟铭牌抄录', sub: '老梁钟表行货架上的四块铭牌', img: 'doc_shop_clocks.svg' },
+    windowSample: { cat: 'doc', title: '橱窗相纸小样', sub: '玻璃罩下压着的一张合影样片 · 玻璃罩面有斜向反光', img: 'prop_window_sample.jpg' },
+    photoReceipt: { cat: 'doc', title: '当日拍摄存根', sub: '思粤照相馆柜面上的存根簿', img: 'doc_photo_receipt.svg' },
+    darkRules: { cat: 'doc', title: '暗房显影守则', sub: '挂在红灯下的木框', img: 'doc_darkroom_rules.svg' },
+    filmNote: { cat: 'doc', title: '底片铅盒标签', sub: '暗房台角黑铁底片盒上的封签', img: 'doc_film_note.svg' },
+    jiazi: { cat: 'doc', title: '六十甲子序表', sub: '档案馆墙上的甲子排列表', img: 'doc_jiazi.svg' },
+    vaultPoem: { cat: 'doc', title: '石壁刻偈', sub: '1937 地下封契室墙上的四句偈诗', img: 'doc_vault_poem.svg' },
+    mirrorPlaque: { cat: 'doc', title: '长命镜座铜牌', sub: '灵堂供桌铜镜底座上的铭文', img: 'doc_mirror_plaque.svg' }
+  };
+
+  /* ===== 怀表可拨锚点（key -> view） ===== */
+  const ANCHORS = {
+    '1980-14:05': { view: 'shop-1980-day', label: '1980 · 14:05', era: 1980 },
+    '2026-10:00': { view: 'funeral-2026', label: '2026 · 10:00', era: 2026 },
+    '2026-15:40': { view: 'shop-2026-liang', label: '2026 · 15:40', era: 2026 },
+    '1980-13:47': { view: 'shop-1980-noon', label: '1980 · 13:47', era: 1980 },
+    '1980-19:47': { view: 'street-1980-night', label: '1980 · 19:47', era: 1980 },
+    '1980-22:50': { view: 'tower-2250', label: '1980 · 22:50', era: 1980 },
+    '1980-23:34': { view: 'tower-2334', label: '1980 · 23:34', era: 1980 },
+    '2026-22:40': { view: 'apartment-oldzhou', label: '2026 · 22:40', era: 2026 },
+    '2026-23:20': { view: 'apartment-empty', label: '2026 · 23:20', era: 2026 },
+    '2026-23:34': { view: 'towertop-2026', label: '2026 · 23:34', era: 2026, top: true },
+    '1937-21:15': { view: 'workshop-1937', label: '1937 · 21:15', era: 1937 },
+    '1997-20:45': { view: 'photo-shop-1997', label: '1997 · 20:45', era: 1997 },
+    '1997-22:10': { view: 'archive-1997', label: '1997 · 22:10', era: 1997 }
+  };
+
+  /* ===== 结局 ===== */
+  const ENDINGS = {
+    tingbai: {
+      title: '停 摆', tag: '结局 · 壹', img: 'assets/ending_tingbai.jpg',
+      paras: [
+        '扳手咬住第八轮的轴帽时，我听见自己的心跳比秒针还响。',
+        '八、十三、三十四。三齿锁归位的瞬间，分针在 23:33 上死死停住。没有浸油木楔垫底，钟锤还是砸了下去——可锤头只带出半声闷响，第十三声硬生生断在了喉咙里。',
+        '钟是停了。可那份浮在半空的借命契并没有散——「梁思粤」三个字只淡去了一半，剩下半个「粤」字，在纸灰里暗得像一块没烧透的炭。',
+        '第二天清晨，我在 1980 年的钟铺里醒来，身上还带着机油味。梁思粤推门进来取钟，笑着说了声谢谢。可我看见她颈侧那道淡青的印子还在，只是不再往上爬了。',
+        '后来每年九月三十的夜里，柜台上的座钟总会在 23:33 停上一分钟。账没有销，只是被这一锤冻住了——下一次钟声响起的时候，还是得有人去还。'
+      ]
+    },
+    huanshi: {
+      title: '还 时', tag: '结局 · 贰', img: 'assets/ending_huanshi.jpg',
+      paras: [
+        '我松开了扳手。怀表在掌心里烫得像一块烧红的炭，钟室四壁的浮灰突然全数浮了起来。',
+        '我转动怀表，把指针往回拨——不，是往最开始拨，拨过 1997 的红灯，拨过 1980 的大火，拨回 1937 年那个落着细雨的黄昏。',
+        '我找到年轻的沈鹤年，把怀表放在他面前，告诉了他后来发生的一切：告诉他在三十年后会有一个徒弟替他修好那只钟，告诉他契书上写下的名字会有一个苍老的声音来还。',
+        '老师傅沉默了很久，拿起刻刀，在母钟的机括背面，一刀一刀刮掉了那个写着“十三”的暗槽。',
+        '钟还是那座钟，时间还是继续往前走。只是从那以后，临江钟楼再也没有在深夜多敲过一下。',
+        '而我再也没能回到 1980 年 9 月 30 日的钟表铺。在那个新的时序里，从来没有一家叫“梦回”的钟表店。'
+      ]
+    },
+    daichang: {
+      title: '代 偿', tag: '结局 · 叁', img: 'assets/ending_daichang.jpg',
+      paras: [
+        '2026 年的雨夜里，塔顶风大得站不稳人。报时人没有脸，他把那枚停摆的怀表递到我面前，像在等一个签收的人。',
+        '真借命契在我手里展开，纸上的名字不是沈鹤年，不是梁思粤，而是这四十年来被钟声一次次借走寿数、又一次次被送回来的人。',
+        '我握住钟锤的拉索，对她说：「思粤姨，这账到我这儿为止吧。」',
+        '第十三声还是响了。只是这一回，钟锤落在我自己的影子上面。',
+        '我的葬礼没有改变——灵堂里那口棺材、那些白菊、那张照片，原来从来不是一场误会，而是替她把这笔账结清所必需的代价。',
+        '只是合上眼之前，我听见 1980 年的钟表铺门铃响了，有人在柜台后面轻声喊我的名字，喊了很久，很久。'
+      ]
+    },
+    yazhong: {
+      title: '哑 钟', tag: '真结局 · 终', img: 'assets/ending_yazhong.jpg', warm: false,
+      paras: [
+        '浸透了桐油的枣木楔，稳稳当当塞进了钟锤落下的那一道缝隙里。',
+        '我深吸一口气，落锁，退第八轮。三齿锁咬合的瞬间，钟锤用尽全身的力气砸了下去——',
+        '咚。',
+        '锤头结结实实撞在大钟内壁，青铜的震波震得我虎口发麻，可四周死一般寂静。没有第十三声。连一丝回音都没有。',
+        '铜钟的肚子里像被塞进了一整片深海。那份浮在半空的朱红契约剧烈地抖动起来，「收账」两个字一笔一笔地被震裂——它听见了钟声，却只收到一场空。',
+        '「空账……是空账！」黑暗中，那个一直替我报时的声音第一次失去了平静，发出一声近乎不甘的尖啸，随即碎成漫天纸灰。',
+        '怀表停了。不是坏掉的那种停，而是终于不用再赶路的停。',
+        '我再睁眼时，是 1980 年 9 月 30 日的下午。阳光从橱窗照进来，柜台上的座钟滴答作响，梁思粤正隔着玻璃门冲我晃了晃手里的取货票。',
+        '而在怀表内侧，多了一行极细的新刻痕：「二〇二六年九月三十日，无事发生。」'
+      ]
+    }
+  };
+
+  /* ===== 全局状态与存档 ===== */
+  const SAVE_KEY = 'hubo_v4_save';
+  const META_KEY = 'hubo_v4_meta';
+  const MEMO_KEY = 'hubo_v4_memo';
+
+  function defaultState() {
+    return {
+      scene: 'shop-1980-day',
+      era: 1980,
+      timeText: '1980年9月30日 · 14:05',
+      year: 1980, h: 14, m: 5,
+      hasWatch: false,
+      anchors: ['1980-14:05'],
+      clues: [], docs: [],
+      items: {},
+      flags: {},
+      seenTalk: {},
+      lastClue: null
+    };
+  }
+
+  let S = defaultState();
+  let meta = { endings: [] };
+  try { const m = JSON.parse(localStorage.getItem(META_KEY) || 'null'); if (m && Array.isArray(m.endings)) meta = m; } catch (e) {}
+
+  let mode = 'title'; // title | prologue | game | ending
+  let dlgQueue = [], dlgCb = null;
+  let currentClueSel = null, clueTab = 'clue';
+  let modalKind = '', modalTimer = null;
+  let lastPuzzleFn = null;
+  const PUZZLE_REOPEN = {
+    lathe: () => openLatheModal(),
+    linkClocks: () => openLinkClocksModal(),
+    darkroom: () => openDarkroomModal(),
+    tape: () => openTapeModal(),
+    telegraph: () => renderTelegraphHTML(''),
+    digitWheels: () => openModal(renderDigitWheels(), 'digitWheels'),
+    sealHammer: () => renderSealHammerModal(''),
+    finalPrep: () => openFinalPostLockModal()
+  };
+  let transitioning = false;
+
+  function saveGame() {
+    if (mode !== 'game') return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !VIEWS[obj.scene]) return null;
+      const base = defaultState();
+      return Object.assign(base, obj, { flags: Object.assign({}, obj.flags || {}), items: Object.assign({}, obj.items || {}) });
+    } catch (e) { return null; }
+  }
+  function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+  function availableYears() {
+    const ys = new Set([1980, 2026]);
+    if (S.clues.includes('photo') || S.flags.safeOpened || S.flags.fakeOpened) ys.add(1937);
+    if (S.clues.includes('shopnote1997') || S.flags.visited1997) ys.add(1997);
+    S.anchors.forEach(k => { if (ANCHORS[k]) ys.add(ANCHORS[k].era); });
+    return Array.from(ys).sort((a, b) => a - b);
+  }
+
+  /* ===== 音效（Web Audio 合成，离线可用） ===== */
+  let audioCtx = null;
+  function ac() {
+    if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const c = ac(); if (!c) return;
+    const t0 = c.currentTime + (delay || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function bellStrike(big, delay) {
+    const base = big ? 146 : 220;
+    [1, 2.01, 2.74, 4.12].forEach((m, i) => tone(base * m, big ? 3.2 - i*0.5 : 1.5 - i*0.2, 'sine', (big ? 0.16 : 0.1) / (i + 1), (delay || 0)));
+  }
+  function playChimes(n, big, gap) {
+    for (let i = 0; i < n; i++) bellStrike(big, i * (gap || 0.62));
+  }
+  function noiseBurst(dur, vol, freq) {
+    const c = ac(); if (!c) return;
+    const len = Math.floor(c.sampleRate * dur);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = c.createBufferSource(); src.buffer = buf;
+    const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 1200;
+    const g = c.createGain(); g.gain.value = vol || 0.12;
+    src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+  }
+  function clickSnd() { tone(880, 0.05, 'triangle', 0.07); tone(1320, 0.04, 'sine', 0.04, 0.03); }
+  function errSnd() { tone(110, 0.24, 'sawtooth', 0.08); tone(92, 0.3, 'triangle', 0.1, 0.08); }
+  function okSnd() { tone(440, 0.16, 'triangle', 0.09); tone(660, 0.22, 'triangle', 0.09, 0.12); tone(880, 0.4, 'sine', 0.08, 0.24); }
+
+  /* ===== SVG 绘图工具（精确角度 / 精确齿数） ===== */
+  function jsClockSVG(hour, minute, opts) {
+    opts = opts || {};
+    const s = opts.size || 240;
+    const c = s / 2, r = s * 0.46;
+    const mirror = !!opts.mirror;
+    let hA = ((hour % 12) * 30 + minute * 0.5);
+    let mA = (minute * 6);
+    if (mirror) { hA = (360 - hA) % 360; mA = (360 - mA) % 360; }
+    const rad = (deg) => (deg - 90) * Math.PI / 180;
+    const hLen = r * 0.48, mLen = r * 0.70;
+    const hx = c + hLen * Math.cos(rad(hA)), hy = c + hLen * Math.sin(rad(hA));
+    const mx = c + mLen * Math.cos(rad(mA)), my = c + mLen * Math.sin(rad(mA));
+    const romans = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+    let ticks = '';
+    for (let i = 0; i < 60; i++) {
+      const a = rad(i * 6), r1 = i % 5 === 0 ? r * 0.80 : r * 0.87, r2 = r * 0.93;
+      ticks += `<line x1="${(c+r1*Math.cos(a)).toFixed(1)}" y1="${(c+r1*Math.sin(a)).toFixed(1)}" x2="${(c+r2*Math.cos(a)).toFixed(1)}" y2="${(c+r2*Math.sin(a)).toFixed(1)}" stroke="${i%5===0?'#4c3414':'#8a6d3b'}" stroke-width="${i%5===0?3:1.4}"/>`;
+    }
+    let nums = '';
+    for (let i = 0; i < 12; i++) {
+      const a = rad(i * 30), nr = r * 0.64;
+      const txt = opts.roman ? romans[i] : String(i === 0 ? 12 : i);
+      nums += `<text x="${(c+nr*Math.cos(a)).toFixed(1)}" y="${(c+nr*Math.sin(a)+5).toFixed(1)}" text-anchor="middle" font-size="${opts.roman?13:16}" font-family="serif" font-weight="bold" fill="#3a2710">${txt}</text>`;
+    }
+    return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="wf${Math.round(c*100)}${Math.round(hA)}" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#fbf3dc"/><stop offset="0.85" stop-color="#e8d5ab"/><stop offset="1" stop-color="#c9ab70"/></radialGradient></defs>
+      <circle cx="${c}" cy="${c}" r="${r*1.05}" fill="#6b4b23" stroke="#d4af62" stroke-width="4"/>
+      <circle cx="${c}" cy="${c}" r="${r}" fill="url(#wf${Math.round(c*100)}${Math.round(hA)})" stroke="#5c3f19" stroke-width="2"/>
+      ${ticks}${nums}
+      <line x1="${c}" y1="${c}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#23170a" stroke-width="7" stroke-linecap="round"/>
+      <line x1="${c}" y1="${c}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#23170a" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="${c}" cy="${c}" r="5.5" fill="#b88a3c" stroke="#2c1c08" stroke-width="2"/>
+    </svg>`;
+  }
+
+  // 精确齿数齿轮：第 1 齿正对正上方，红 1 标记第 1 齿，方便顺时针数
+  function jsGearSVG(teeth, size, opts) {
+    opts = opts || {};
+    const s = size || 260;
+    const c = s / 2;
+    const rIn = c * 0.59, rOut = c * 0.69;
+    let pts = [];
+    for (let i = 0; i < teeth; i++) {
+      const a0 = (i / teeth) * Math.PI * 2 - Math.PI / 2;
+      const step = (Math.PI * 2) / teeth;
+      const a1 = a0 + step * 0.18, a2 = a0 + step * 0.42, a3 = a0 + step * 0.58, a4 = a0 + step * 0.82;
+      const P = (r, a) => `${(c + r * Math.cos(a)).toFixed(2)},${(c + r * Math.sin(a)).toFixed(2)}`;
+      pts.push(`${P(rIn,a0)} ${P(rOut,a1)} ${P(rOut,a3)} ${P(rIn,a4)}`);
+    }
+    const id = 'g' + teeth + Math.floor(Math.random()*99999);
+    return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="${id}" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#e2bd74"/><stop offset="0.6" stop-color="#b8893d"/><stop offset="1" stop-color="#7c561f"/></radialGradient></defs>
+      <polygon points="${pts.join(' ')}" fill="url(#${id})" stroke="#3b260b" stroke-width="2"/>
+      <circle cx="${c}" cy="${c}" r="${rIn*0.72}" fill="none" stroke="#5b3c14" stroke-width="4"/>
+      <circle cx="${c}" cy="${c}" r="${rIn*0.25}" fill="#2a1a08" stroke="#d4ab52" stroke-width="4"/>
+      <circle cx="${c}" cy="${(c - rOut - 7).toFixed(1)}" r="5" fill="#b91c1c"/>
+      <text x="${c}" y="${(c - rOut - 17).toFixed(1)}" text-anchor="middle" font-size="14" fill="#ff7b6b" font-family="sans-serif" font-weight="bold">1</text>
+    </svg>`;
+  }
+
+  /* ===== 提示条 / 线索 / 物品 ===== */
+  let toastT = null;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  function addClue(id) {
+    if (!CLUES[id]) return;
+    const isDoc = CLUES[id].cat === 'doc';
+    const arr = isDoc ? S.docs : S.clues;
+    if (!arr.includes(id)) {
+      arr.push(id);
+      if (isDoc) toast('文献已抄录入册 · ' + CLUES[id].title);
+      else toast('已记入线索本 · ' + CLUES[id].title);
+    }
+    S.lastClue = id;
+    updateHUD();
+    saveGame();
+  }
+  function addItem(id, qty) {
+    qty = qty || 1;
+    S.items[id] = (S.items[id] || 0) + qty;
+    toast('获得物件：' + ITEMS[id].name + (qty > 1 ? ' ×' + qty : ''));
+    tone(520, 0.15, 'triangle', 0.1); tone(780, 0.25, 'sine', 0.08, 0.08);
+    updateHUD(); saveGame();
+  }
+  function hasItem(id) { return (S.items[id] || 0) > 0; }
+  function takeItem(id, qty) {
+    qty = qty || 1;
+    if (!hasItem(id)) return false;
+    S.items[id] -= qty;
+    if (S.items[id] <= 0) delete S.items[id];
+    updateHUD(); saveGame();
+    return true;
+  }
+
+  /* ===== 弹窗 / 对话 ===== */
+  function stopModalTimers() {
+    if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
+    window.__drHoldStop && window.__drHoldStop();
+    if (window.__drCleanup) { window.__drCleanup(); window.__drCleanup = null; }
+    window.__morseTickStop && window.__morseTickStop();
+  }
+  function openModal(html, kind) {
+    stopModalTimers();
+    modalKind = kind || '';
+    if (kind !== 'viewdoc' && kind !== 'items') lastPuzzleFn = PUZZLE_REOPEN[kind] || null;
+    $('#modalBody').innerHTML = html;
+    $('#overlay').classList.add('show');
+    app.classList.add('modal-open');
+    $('#modal').scrollTop = 0;
+  }
+  function closeModal() {
+    stopModalTimers();
+    modalKind = '';
+    lastPuzzleFn = null;
+    $('#overlay').classList.remove('show');
+    $('#modalBody').innerHTML = '';
+    app.classList.remove('modal-open');
+    saveGame();
+  }
+
+  function playDialogue(lines, cb) {
+    dlgQueue = lines.slice(); dlgCb = cb || null;
+    app.classList.add('dlg-on');
+    $('#dialogue').classList.add('show');
+    stepDialogue();
+  }
+  function stepDialogue() {
+    if (!dlgQueue.length) {
+      $('#dialogue').classList.remove('show');
+      app.classList.remove('dlg-on');
+      const cb = dlgCb; dlgCb = null;
+      if (cb) cb();
+      return;
+    }
+    const it = dlgQueue.shift();
+    const port = $('#dlgPortrait');
+    if (it.who) {
+      $('#dialogue').classList.remove('narrator');
+      $('#dlgName').textContent = it.who;
+      if (it.img) { port.src = A + it.img; port.style.display = ''; } else { port.style.display = 'none'; }
+    } else {
+      $('#dialogue').classList.add('narrator');
+      $('#dlgName').textContent = '旁白';
+      port.style.display = 'none';
+    }
+    $('#dlgText').textContent = it.text || '';
+    clickSnd();
+  }
+
+  function viewDoc(id, customCaption, extraButtonsHTML) {
+    const c = CLUES[id];
+    if (!c) return;
+    addClue(id);
+    const body = c.img
+      ? `<img class="doc-img" src="${A + c.img}" alt="${esc(c.title)}">`
+      : `<div class="tape-transcript" style="max-width:820px;margin:0 auto;min-height:240px">${esc(c.text)}</div>`;
+    const retBtn = lastPuzzleFn ? `<div class="btn-row center" style="margin-top:18px"><button class="btn primary" data-act="backToPuzzleBtn">← 返回刚才的机关（已输入进度保留）</button></div>` : '';
+    openModal(`<h2 class="modal-title">${esc(customCaption || c.title)}</h2>${body}
+      <div class="caption">${esc(c.sub)}</div>
+      ${extraButtonsHTML || ''}${retBtn}`, 'viewdoc');
+  }
+
+  function runTransition(yearText, subText, cb) {
+    transitioning = true;
+    $('#transYear').textContent = yearText;
+    $('#transSub').textContent = subText || '临 江';
+    $('#transition').classList.add('show');
+    noiseBurst(0.7, 0.14, 500);
+    bellStrike(true, 0.15);
+    setTimeout(() => {
+      if (cb) cb();
+    }, 850);
+    setTimeout(() => {
+      $('#transition').classList.remove('show');
+      transitioning = false;
+    }, 1650);
+  }
+
+
+  /* ===== 场景定义（共 18 个场景视图，13 个怀表锚点 + 同刻互通室内） ===== */
+  const VIEWS = {
+    'shop-1980-day': {
+      era: 1980, hy: 14, hm: 5, bg: 'bg-shop1980', weather: 'dust',
+      loc: '梦回钟表铺 · 门脸', date: '1980年9月30日', sub: '未正后五分 · 下午 14:05', subForWatch: '14:05',
+      chars: [{ id: 'liang26', name: '梁思粤', img: 'char_liang26.png', x: 64, h: 92, bottom: -7 }],
+      hots: () => [
+        { action: 'mainClock', type: 'baked', label: '座钟', u: 54.2, v: 55, uw: 6.4, vh: 11, tagPos: 'top' },
+        { action: 'viewTicket', type: 'baked', label: '维修单', u: 37.8, v: 75.2, uw: 14.5, vh: 10.5 },
+        { action: 'viewLocknote', type: 'baked', label: '底座字条', u: 46.5, v: 70.2, uw: 6, vh: 4.8 },
+        { action: 'viewCal1980', type: 'baked', label: '店墙台历', u: 30.2, v: 28.5, uw: 5, vh: 13.5 },
+        { action: 'viewAlmanac', type: 'baked', label: '干支牌', u: 26, v: 23.5, uw: 3.9, vh: 12.4 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '座钟放在柜台上，黄铜摆轮一动不动。底座缝里塞着一张字条，旁边压着梁思粤写来的维修单。' },
+        { who: '梁思粤', img: 'char_liang26.png', text: '周师傅，这钟是家里老人留下的。它停了好多年，可昨天晚上，它忽然自己响了三下。' },
+        { who: '梁思粤', img: 'char_liang26.png', text: '今晚之前能修好吗？我……我总怕赶不上什么。对了，你要出去的话，别信门外的电铃和脚步声。铜钟的声音，才是真的。' },
+        { text: '她没有再解释，留下一句「钟摆后面有东西」，撑着伞走进了雨里。柜台玻璃下压着一本黄历干支表。' }
+      ]
+    },
+
+    'shop-1980-noon': {
+      era: 1980, hy: 13, hm: 47, bg: 'bg-shop-noon', weather: 'dust',
+      loc: '梦回钟表铺 · 未时异刻', date: '1980年9月30日', sub: '未正前十三分 · 13:47', subForWatch: '13:47',
+      chars: [],
+      hots: () => [
+        { action: 'linkClocks', type: 'baked', label: '五联挂钟', u: 43, v: 11, uw: 18, vh: 32 },
+        { action: 'linkCabinet', type: 'baked', label: '壁橱', u: 65, v: 55, uw: 28, vh: 28 },
+        { action: 'viewHoursBoard', type: 'baked', label: '时辰牌', u: 26, v: 23.5, uw: 3.9, vh: 14.5 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '推开钟表铺的门，风铃没有响。柜台是空的——那只座钟还没有被送进来。墙上的日历仍是九月三十，钟点却早了两个时辰。' },
+        { text: '东墙五只一模一样的木壳挂钟排成一行，指针停在五个不同的位置。墙上的小铁牌写着「五钟同轴」。' }
+      ]
+    },
+
+    'funeral-2026': {
+      era: 2026, hy: 10, hm: 0, bg: 'bg-funeral', weather: 'rain',
+      loc: '宁安市殡仪馆 · 安宁厅', date: '2026年9月30日', sub: '巳时 · 上午 10:00', subForWatch: '10:00',
+      chars: [{ id: 'liang72', name: '梁思粤', img: 'char_liang72.png', x: 67, h: 92, bottom: -7 }],
+      hots: () => [
+        { action: 'viewHoursBoard', type: 'baked', label: '时辰牌', u: 7.3, v: 13, uw: 8.8, vh: 31 },
+        { action: 'viewGuestbook', type: 'baked', label: '吊唁簿', u: 0, v: 66.8, uw: 10.2, vh: 8, tagDx: 60 },
+        { action: 'viewObituary', type: 'baked', label: '讣告', u: 10.4, v: 60.2, uw: 11.6, vh: 8.8 },
+        { action: 'mirrorBox', type: 'baked', label: '长命镜', u: 29.8, v: 57, uw: 7.4, vh: 17.5, tagDx: -72 },
+        { action: 'mirrorPlaque', type: 'baked', label: '镜座牌', u: 28.8, v: 74.5, uw: 6.2, vh: 4.7, tagDx: 34 },
+        { action: 'funeralCoffer', type: 'baked', label: '供桌铜匣', u: 48.2, v: 77.8, uw: 10.8, vh: 12, tagPos: 'top' }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '雨打在殡仪馆的玻璃雨棚上。供桌正中供着的遗像，是我二十八岁的脸。' },
+        { text: '左侧礼簿案上的吊唁簿翻开着，旁边压着一叠讣告；供桌相框旁搁着一面蒙了薄纱的长命铜镜，镜座前立着一块小铜牌，右边放着贴红封的铜匣。' }
+      ]
+    },
+
+    'shop-2026-liang': {
+      era: 2026, hy: 15, hm: 40, bg: 'bg-oldliang', weather: 'rain',
+      loc: '思粤钟表行 · 旧货间', date: '2026年9月30日', sub: '申正前二十分 · 15:40', subForWatch: '15:40',
+      chars: [{ id: 'liang72', name: '梁思粤', img: 'char_liang72.png', x: 64, h: 90, bottom: -6 }],
+      hots: () => [
+        { action: 'shopPlates', type: 'baked', label: '旧钟铭牌', u: 16.4, v: 51, uw: 10.2, vh: 15.8 },
+        { action: 'safeBox', type: 'baked', label: '保险柜', u: 0.5, v: 57.5, uw: 13.8, vh: 13.8 },
+        { action: 'strangeClock', type: 'baked', label: '铜挂钟', u: 20.5, v: 33, uw: 4.5, vh: 12 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '这是思粤在 2026 年开的老钟表行，离殡仪馆只隔两条街。货架上摆满停产的旧钟，空气里有樟脑和机油的味道。' },
+        { text: '柜台左端摆着一只老式黑铁保险柜。最里面的墙角，一只民国款式的铜挂钟正自己微微发颤。' }
+      ]
+    },
+
+    'street-1980-night': {
+      era: 1980, hy: 19, hm: 47, bg: 'bg-street1980', weather: 'rain',
+      loc: '临江老街 · 钟楼方向', date: '1980年9月30日', sub: '戌初后四十七分 · 19:47', subForWatch: '19:47',
+      chars: [],
+      hots: () => [
+        { action: 'enterPostoffice', type: 'area', label: '邮电局', x: 11, y: 30, w: 18, h: 38 },
+        { action: 'lookTowerStreet', type: 'area', label: '远眺钟楼', x: 37, y: 5, w: 15, h: 36 },
+        { action: 'paperShop', type: 'area', label: '纸扎铺', x: 57, y: 38, w: 17, h: 31 }
+      ],
+      exits: [
+        { label: '沿湿石板路 · 去钟楼塔下 →', view: 'towergate-1980' }
+      ],
+      narrFirst: [
+        { text: '雨夜的 1980 年。路灯是昏黄的钨丝灯，路面漂着纸钱灰。左侧是临江邮电局的门脸，门半掩着，里面透出电报机的指示灯。' },
+        { text: '正前方雨雾里耸立着钟楼的黑影。右侧纸扎铺的白灯笼在风里打转，门口扎纸人的老师傅低着头，像已经睡着了。' }
+      ]
+    },
+
+    'postoffice-1980': {
+      era: 1980, hy: 19, hm: 47, bg: 'bg-postoffice', weather: '',
+      loc: '临江邮电局 · 电报室', date: '1980年9月30日', sub: '戌初后四十七分 · 19:47', subForWatch: '19:47',
+      chars: [],
+      hots: () => [
+        { action: 'viewMorseTable', type: 'area', label: '电码表', x: 0.5, y: 14, w: 5, h: 24, tagLeft: 95 },
+        { action: 'morseTelegraph', type: 'area', label: '电报机', x: 26, y: 45, w: 21, h: 19 },
+        { action: 'postArchiveCabinet', type: 'area', label: '档案柜', x: 62, y: 47, w: 18, h: 20 },
+        { action: 'locker04', type: 'area', label: '04寄存柜', x: 90, y: 52, w: 9, h: 26, tagLeft: -35 }
+      ],
+      exits: [
+        { label: '回到雨夜街面 →', view: 'street-1980-night' }
+      ],
+      narrFirst: [
+        { text: '电报室里一个人也没有，只有一台老式绿色电传电报机还在发热的机壳旁嗒嗒作响。墙上钉着数字电码表，门后一排铁皮寄存柜上挂着小小的号码牌。' }
+      ]
+    },
+
+    'towergate-1980': {
+      era: 1980, hy: 19, hm: 47, bg: 'bg-towergate', weather: 'dust',
+      loc: '临江钟楼 · 塔下铁门', date: '1980年9月30日', sub: '戌初后四十七分 · 19:47', subForWatch: '19:47',
+      chars: [],
+      hots: () => [
+        { action: 'viewDoorRules', type: 'area', label: '门禁牌', x: 6, y: 20, w: 4.8, h: 20, tagLeft: 2 },
+        { action: 'viewHoursBoard', type: 'area', label: '则例牌', x: 16.8, y: 20, w: 5.2, h: 20, tagLeft: 4 },
+        { action: 'gateLock', type: 'area', label: '铁门锁', x: 48.3, y: 47.5, w: 2.8, h: 11, tagLeft: 10 },
+        { action: 'gateDesk', type: 'area', label: '值班桌', x: 77, y: 60, w: 18, h: 16 }
+      ],
+      exits: () => {
+        const ex = [{ label: '退回钟楼街面 →', view: 'street-1980-night' }];
+        if (S.flags.gate1980Open) ex.push({ label: '沿铁门内的旋梯登楼 · 上钟室 ↑', custom: 'climbTower1980' });
+        return ex;
+      },
+      narrFirst: [
+        { text: '钟楼的铁栅栏大门锁得死死的，黑铁栏杆里是一道盘旋而上的水泥楼梯。门左钉着两块木牌，右边值班桌上摊着一本翻开的签到簿。' }
+      ]
+    },
+
+    'tower-2250': {
+      era: 1980, hy: 22, hm: 50, bg: 'bg-tower2250', weather: 'dust',
+      loc: '钟楼顶层机括室', date: '1980年9月30日', sub: '亥正三刻过五分 · 22:50', subForWatch: '22:50',
+      chars: [{ id: 'liang26', name: '梁思粤', img: 'char_liang26.png', x: 70, h: 88, bottom: -6 }],
+      hots: () => [
+        { action: 'viewNote', type: 'baked', label: '手抄页', u: 46.5, v: 84.5, uw: 23.5, vh: 12, tagPos: 'top' },
+        { action: 'viewBlueprint', type: 'baked', label: '机括总图', u: 16.8, v: 50.5, uw: 7.4, vh: 16 },
+        { action: 'gearBox', type: 'baked', label: '齿轮暗格', u: 7.6, v: 70.5, uw: 9.8, vh: 7.2 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '钟室里没有点灯，只有机括间渗进来的月光。头顶的钢索还在轻轻晃动，七下铜音的余震似乎还留在横梁里。' },
+        { text: '配电盘下方的检修盖板松着，露出两只并排的传动轮。盖板内壁上用粉笔写着「左母 · 右子」。' }
+      ]
+    },
+
+    'tower-2334': {
+      era: 1980, hy: 23, hm: 34, bg: 'bg-tower2334', weather: 'dust',
+      loc: '钟楼顶层 · 钟锤之下', date: '1980年9月30日', sub: '子正前廿六分 · 23:34', subForWatch: '23:34',
+      chars: [{ id: 'liang26', name: '梁思粤', img: 'char_liang26.png', x: 67, h: 86, bottom: -6 }],
+      hots: () => [
+        { action: 'finalBell', type: 'area', label: '三齿锁钟背', x: 26, y: 18, w: 24, h: 48, round: true }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '距离子正只差二十六分钟。钟室上方那只巨大的钟锤悬在半空，像一柄随时会落下的刀。' },
+        { text: '我听见自己的呼吸声在齿轮间回荡。二十三分钟后，或者更早——只要有人去动那只钟，第十三声就会响。' }
+      ]
+    },
+
+    'apartment-oldzhou': {
+      era: 2026, hy: 22, hm: 40, bg: 'bg-apartment', weather: 'rain',
+      loc: '老居民楼 · 老周的房间', date: '2026年9月28日', sub: '差二十分十一点 · 22:40', subForWatch: '22:40',
+      chars: [{ id: 'oldzhou', name: '老周', img: 'char_zhou74.png', x: 67, h: 90, bottom: -7 }],
+      hots: () => [
+        { action: 'deskBox', type: 'baked', label: '书桌铁盒', u: 27.4, v: 62.5, uw: 11.8, vh: 8.2 },
+        { action: 'tapeMachine', type: 'baked', label: '录音机', u: 39.5, v: 60.8, uw: 10.2, vh: 7.2 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '雨打在旧铝合金窗框上。屋里亮着一盏台灯，桌边坐着一个头发花白的老人——他抬起头时，我浑身的血一下子凉了。' },
+        { text: '那是我的眉眼。老了四十六岁，长满了皱纹和老年斑，可那分明是我自己。' }
+      ]
+    },
+
+    'apartment-empty': {
+      era: 2026, hy: 23, hm: 20, bg: 'bg-apt-empty', weather: 'rain',
+      loc: '老居民楼 · 空屋', date: '2026年9月28日', sub: '差四十分零点 · 23:20', subForWatch: '23:20',
+      chars: [],
+      hots: () => [
+        { action: 'tapeMachine', type: 'baked', label: '录音机', u: 39.5, v: 60.8, uw: 10.2, vh: 7.2 },
+        { action: 'wallClock', type: 'baked', label: '挂钟', u: 68.5, v: 0.5, uw: 8.5, vh: 28.5 },
+        { action: 'viewNewspaper', type: 'baked', label: '旧报纸', u: 5, v: 60, uw: 14, vh: 10 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '门没有锁。台灯不知什么时候灭了，窗帘缝里透进楼下送葬车队的白色车灯。' },
+        { text: '屋里已经没有人了。墙上挂着一只老式圆钟，指针死死停在某个位置，后盖却被人用四颗十字螺丝拧上了。' }
+      ]
+    },
+
+    'workshop-1937': {
+      era: 1937, hy: 21, hm: 15, bg: 'bg-workshop1937', weather: 'dust',
+      loc: '沈记造钟坊 · 机修车间', date: '1937年9月30日', sub: '亥初一刻 · 21:15', subForWatch: '21:15',
+      chars: [{ id: 'shen', name: '沈鹤年', img: 'char_shen.png', x: 72, h: 88, bottom: -8 }],
+      hots: () => [
+        { action: 'viewBlueprint', type: 'baked', label: '机括图纸', u: 2, v: 8, uw: 38, vh: 44, tagDx: -130 },
+        { action: 'lathe', type: 'baked', label: '齿轮车床', u: 34, v: 36, uw: 29, vh: 27.5 },
+        { action: 'fakeBox', type: 'baked', label: '桌上铜匣', u: 22, v: 64.6, uw: 8.2, vh: 8.8 },
+        { action: 'tele1937', type: 'baked', label: '电报纸堆', u: 48, v: 64, uw: 14.5, vh: 8.6 },
+        { action: 'viewCal1937', type: 'baked', label: '日历牌', u: 44.3, v: 17.2, uw: 6.8, vh: 16.2 },
+        { action: 'paintCabinet', type: 'baked', label: '封死的木柜', u: 65.4, v: 29, uw: 6.8, vh: 44, tagPos: 'insideTop' }
+      ],
+      exits: [
+        { label: '车间的暗门石阶 · 下地下封契室 ↓', view: 'vault-1937' }
+      ],
+      narrFirst: [
+        { text: '这不是机括室，而是一间真正的机械作坊。空气里全是切削油和桐油的气味。墙上挂着母钟机括图，中间那台笨重的木铁车床还没有停稳。' },
+        { text: '穿对襟短褂的老师傅站在窗边看着我，目光先落在我手里的怀表上，再落到我的脸。他的目光像刀子一样停住了。' }
+      ]
+    },
+
+    'vault-1937': {
+      era: 1937, hy: 21, hm: 15, bg: 'bg-vault', weather: 'dust',
+      loc: '沈记造钟坊 · 地下封契室', date: '1937年9月30日', sub: '亥初一刻 · 21:15', subForWatch: '21:15',
+      chars: [],
+      hots: () => [
+        { action: 'viewVaultPoem', type: 'area', label: '石壁刻偈', x: 6, y: 28, w: 16, h: 38 },
+        { action: 'trueBronzeBox', type: 'area', label: '封契青铜匣', x: 39, y: 40.5, w: 19, h: 19, tagLeft: 10 },
+        { action: 'vaultTablet', type: 'area', label: '侧墙残碑', x: 76, y: 33, w: 18, h: 32 }
+      ],
+      exits: [
+        { label: '沿石阶回到楼上工坊 →', view: 'workshop-1937' }
+      ],
+      narrFirst: [
+        { text: '石阶往下十几级，潮气重得能拧出水来。供桌上摆着一只蒙尘的青铜古匣，匣盖压着四枚并列的地支铜字轮。' },
+        { text: '左边砖墙上刻着一首四言偈诗。空气里隐隐有一股陈年香烛烧焦后的味道。' }
+      ]
+    },
+
+    'photo-shop-1997': {
+      era: 1997, hy: 20, hm: 45, bg: 'bg-photoshop', weather: 'dust',
+      loc: '思粤照相馆 · 前店', date: '1997年9月30日', sub: '戌正三刻 · 20:45', subForWatch: '20:45',
+      chars: [{ id: 'liang43', name: '梁思粤', img: 'char_liang43.png', x: 58, h: 84, bottom: -5 }],
+      hots: () => [
+        { action: 'viewWindowSample', type: 'baked', label: '橱窗小样', u: 1, v: 27, uw: 24, vh: 42 },
+        { action: 'viewPhotoReceipt', type: 'baked', label: '拍摄存根', u: 77.2, v: 68.8, uw: 8.8, vh: 4.8 },
+        { action: 'answeringMachine', type: 'baked', label: '答录机', u: 70.6, v: 60.3, uw: 8.6, vh: 8.3, tagDx: -28 },
+        { action: 'shopLicense', type: 'baked', label: '执照', u: 89.6, v: 15, uw: 6.2, vh: 9, tagPos: 'insideBottom' },
+        { action: 'darkroomDoor', type: 'baked', label: '暗房门', u: 68, v: 18, uw: 16.5, vh: 42, tagPos: 'top' }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '招牌上的霓虹灯管缺了一笔，「思粤照相馆」四个字在玻璃橱窗上投下暗红的光。柜台后站着四十三岁的梁思粤——比 1980 年老了十七岁，又比 2026 年年轻了二十九岁。' },
+        { text: '柜台右侧那扇挂着深红布帘的木门紧闭着，门把手上挂着一把三位字轮的密码锁。' }
+      ]
+    },
+
+    'darkroom-1997': {
+      era: 1997, hy: 20, hm: 45, bg: 'bg-darkroom', weather: 'dust',
+      loc: '思粤照相馆 · 红灯暗房', date: '1997年9月30日', sub: '戌正三刻 · 20:45', subForWatch: '20:45',
+      chars: [{ id: 'zhou45', name: '周梦回', img: 'char_zhou45.png', x: 62, h: 78, bottom: -4 }],
+      hots: () => {
+        const h = [
+          { action: 'viewDarkRules', type: 'baked', label: '显影守则', u: 19.8, v: 30, uw: 7, vh: 26.5 },
+          { action: 'viewFilmNote', type: 'baked', label: '底片铅盒', u: 28.8, v: 71.6, uw: 6.4, vh: 6.2 },
+          { action: 'darkroomBench', type: 'baked', label: '显影工作台', u: 28, v: 52, uw: 26, vh: 18 }
+        ];
+        if (S.flags.photoDeveloped) h.push({ action: 'viewDeveloped', type: 'img', img: 'prop_developed.jpg', x: 31, y: 8, w: 9 });
+        return h;
+      },
+      exits: [
+        { label: '掀开红门帘 · 回照相馆前店 →', view: 'photo-shop-1997' }
+      ],
+      narrFirst: [
+        { text: '暗房里只有一盏暗红色的安全灯。显影盘里漂着一张相纸，放大机投下昏黄的光柱，空气里全是显影液酸涩的味道。' },
+        { text: '一个四十五岁左右的男人正背对着我整理晾片绳。他听见脚步转过身——我又一次看见了我自己。' }
+      ]
+    },
+
+    'archive-1997': {
+      era: 1997, hy: 22, hm: 10, bg: 'bg-archive', weather: 'dust',
+      loc: '钟楼地下 · 档案馆', date: '1997年9月30日', sub: '亥正后十分 · 22:10', subForWatch: '22:10',
+      chars: [],
+      hots: () => [
+        { action: 'archiveFiles', type: 'baked', label: '卷宗铁架', u: 1, v: 22, uw: 28, vh: 50 },
+        { action: 'leadBox', type: 'baked', label: '铁柜铅盒', u: 58.5, v: 80.5, uw: 10.5, vh: 11, tagPos: 'top' },
+        { action: 'viewJiazi', type: 'baked', label: '甲子序表', u: 47.3, v: 44.8, uw: 5.4, vh: 13.2 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '照片背面那行字应验了——亥正后十分，地下档案馆尽头那只蒙灰的旧挂钟突然敲响了三下，接着指针停在十点十分。' },
+        { text: '铁架上密密麻麻塞满了牛皮纸卷宗。右侧绿铁皮柜前的地上搁着一只黑沉沉的铅盒，盒面有两个铜字轮。墙上贴着一张六十甲子序表。' }
+      ]
+    },
+
+    'tower-ext-2026': {
+      era: 2026, hy: 23, hm: 34, bg: 'bg-towerext2026', weather: 'rain',
+      loc: '临江钟楼 · 塔下广场', date: '2026年9月30日', sub: '子正前廿六分 · 23:34', subForWatch: '23:34',
+      chars: [],
+      hots: [
+        { action: 'towerExtDoor', type: 'baked', label: '塔底铁门', u: 37.6, v: 57.5, uw: 5.2, vh: 14 },
+        { action: 'towerExtClock', type: 'baked', label: '门房挂钟', u: 17.1, v: 42, uw: 4.1, vh: 16 }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '怀表指针落下时，耳边是一声沉闷的落锁声。我落在 2026 年钟楼的塔下广场上，雨水顺着台阶往下淌。' },
+        { text: '塔底那道铁栅栏门从里面锁死了。头顶极高处，大钟的钢架发出不堪重负的吱呀声。' }
+      ]
+    },
+
+    'towertop-2026': {
+      era: 2026, hy: 23, hm: 34, bg: 'bg-towertop', weather: 'rain',
+      loc: '2026 钟楼塔顶 · 雨夜', date: '2026年9月30日', sub: '子正前廿六分 · 23:34', subForWatch: '23:34',
+      chars: [
+        { id: 'reporter', name: '报时人', img: 'char_reporter.png', x: 30, h: 94, bottom: -8 },
+        { id: 'liang72', name: '梁思粤', img: 'char_liang72.png', x: 64, h: 86, bottom: -6 }
+      ],
+      hots: () => [
+        { action: 'topBell', type: 'area', label: '大钟铜锤', x: 42, y: 8, w: 27, h: 46, round: true }
+      ],
+      exits: [],
+      narrFirst: [
+        { text: '黄铜钥匙转过半圈，铁门开了。塔顶的风裹着雨点抽在脸上，像一把把碎冰。' },
+        { text: '没有脸的报时人就站在钟锤旁边，双手捧着那枚停摆的怀表。梁思粤也在，她坐在钟架下，连嘴唇都是灰白的。' }
+      ]
+    }
+  };
+
+  /* ===== 场景构建与切换 ===== */
+  function updateHUD() {
+    const v = VIEWS[S.scene] || VIEWS['shop-1980-day'];
+    $('#locLine').textContent = v.loc;
+    $('#dateLine').textContent = v.date;
+    $('#clockSub').textContent = v.sub;
+    app.dataset.era = String(v.era);
+    $('#watchBtn').classList.toggle('hidden', !S.hasWatch);
+    $('#watchBtn').classList.toggle('fogged', !!S.flags.watchFog);
+    $('#clueCount').textContent = S.clues.length + S.docs.length;
+    const itemNum = Object.values(S.items).reduce((a, b) => a + b, 0);
+    $('#itemCount').textContent = itemNum;
+  }
+
+  function layoutBakedEl(el) {
+    const world = document.getElementById('world');
+    if (!world) return;
+    const W = world.clientWidth, H = world.clientHeight;
+    if (!W || !H) return;
+    const imgR = 16 / 9;
+    const worldR = W / H;
+    let bw, bh, bx, by;
+    if (worldR > imgR) { bw = W; bh = W / imgR; bx = 0; by = (H - bh) / 2; }
+    else { bh = H; bw = H * imgR; bx = (W - bw) / 2; by = 0; }
+    el.style.left = ((bx + Number(el.dataset.u) / 100 * bw) / W * 100) + '%';
+    el.style.top = ((by + Number(el.dataset.v) / 100 * bh) / H * 100) + '%';
+    el.style.width = (Number(el.dataset.uw) / 100 * bw / W * 100) + '%';
+    el.style.height = (Number(el.dataset.vh) / 100 * bh / H * 100) + '%';
+    const tag = el.querySelector('.baked-tag');
+    if (tag) {
+      const m = el._tagMode || '';
+      tag.style.marginLeft = (el._tagDx || 0) + 'px';
+      tag.style.top = (m === 'top' || m === 'insideTop') ? (m === 'top' ? 'auto' : '6px') : '100%';
+      tag.style.bottom = (m === 'top' || m === 'insideBottom') ? (m === 'top' ? '100%' : '4px') : 'auto';
+      tag.style.marginTop = m ? '0' : '5px';
+      tag.style.marginBottom = m === 'top' ? '5px' : '0';
+    }
+  }
+  function layoutAllBaked() {
+    document.querySelectorAll('#hotspots [data-u]').forEach(layoutBakedEl);
+  }
+  window.addEventListener('resize', layoutAllBaked);
+
+  function buildScene() {
+    const v = VIEWS[S.scene];
+    if (!v) return;
+    $('#bg').className = v.bg;
+    $('#weather').className = v.weather || '';
+    const ch = $('#chars');
+    ch.innerHTML = '';
+    (v.chars || []).forEach(c => {
+      const im = document.createElement('img');
+      im.className = 'char';
+      im.src = A + c.img;
+      im.alt = c.name;
+      im.style.left = c.x + '%';
+      im.style.height = c.h + '%';
+      im.style.bottom = c.bottom + '%';
+      ch.appendChild(im);
+    });
+    const hs = $('#hotspots');
+    hs.innerHTML = '';
+    (v.decor || []).forEach(d => {
+      const dim = document.createElement('img');
+      dim.className = 'decor-img';
+      dim.src = A + d.img;
+      dim.alt = '';
+      dim.style.left = d.x + '%';
+      if (d.b != null) { dim.style.bottom = (100 - d.b) + '%'; } else { dim.style.top = d.y + '%'; }
+      dim.style.width = d.w + '%';
+      hs.appendChild(dim);
+    });
+    (typeof v.hots === 'function' ? v.hots() : v.hots).forEach(h => {
+      let el;
+      if (h.type === 'baked') {
+        el = document.createElement('div');
+        el.className = 'hot-baked';
+        el.dataset.u = h.u; el.dataset.v = h.v; el.dataset.uw = h.uw; el.dataset.vh = h.vh;
+        el._tagDx = h.tagDx || 0; el._tagMode = h.tagPos || '';
+        if (h.label) {
+          const bt = document.createElement('span');
+          bt.className = 'baked-tag';
+          bt.textContent = h.label;
+          el.appendChild(bt);
+        }
+        layoutBakedEl(el);
+        el.classList.add('hot-area');
+        el.dataset.action = h.action;
+        hs.appendChild(el);
+        return;
+      }
+      if (h.type === 'prop') {
+        el = document.createElement('div');
+        el.className = 'hot-prop-wrap';
+        el.style.left = h.x + '%';
+        el.style.width = h.w + '%';
+        if (h.b != null) { el.style.bottom = (100 - h.b) + '%'; } else { el.style.top = h.y + '%'; }
+        const pim = document.createElement('img');
+        pim.className = 'hot-prop';
+        pim.src = A + h.img;
+        pim.alt = h.label || h.action;
+        pim.draggable = false;
+        if (h.rot) pim.style.transform = `rotate(${h.rot}deg)`;
+        el.appendChild(pim);
+        if (h.label) {
+          const tag = document.createElement('span');
+          tag.className = 'hot-tag prop-tag';
+          tag.style.marginLeft = ((h.tagDx != null ? h.tagDx : 0)) + 'px';
+          tag.textContent = h.label;
+          el.appendChild(tag);
+        }
+      } else if (h.type === 'img') {
+        el = document.createElement('img');
+        el.src = A + h.img;
+        el.alt = h.action;
+        el.style.left = h.x + '%';
+        if (h.b != null) { el.style.bottom = (100 - h.b) + '%'; } else { el.style.top = h.y + '%'; }
+        el.style.width = h.w + '%';
+        if (h.rot) el.style.transform = `rotate(${h.rot}deg)`;
+      } else {
+        el = document.createElement('div');
+        el.style.left = h.x + '%';
+        el.style.top = h.y + '%';
+        el.style.width = h.w + '%';
+        el.style.height = h.h + '%';
+        if (h.round) el.classList.add('round');
+        if (h.label) el.innerHTML = `<span class="hot-tag" style="left:${h.tagLeft != null ? h.tagLeft : 6}px">${esc(h.label)}</span>`;
+      }
+      el.classList.add(h.type === 'img' ? 'hot-img' : 'hot-area');
+      el.dataset.action = h.action;
+      hs.appendChild(el);
+    });
+    layoutAllBaked();
+    (v.chars || []).forEach(c => {
+      const tagY = Math.max(9, 100 + c.bottom - c.h - 3.5);
+      const chip = document.createElement('button');
+      chip.className = 'npc-chip';
+      chip.dataset.char = c.id;
+      chip.style.left = (c.x + 1.5) + '%';
+      chip.style.top = tagY + '%';
+      chip.textContent = c.name + ' · 交谈';
+      hs.appendChild(chip);
+    });
+    renderExits();
+    // 手机端把视野对准 focus 或中央
+    const st = $('#stage');
+    if (window.innerWidth <= 820) {
+      const maxScroll = Math.max(0, st.scrollWidth - st.clientWidth);
+      st.scrollLeft = maxScroll * (v.focus != null ? v.focus : 0.42);
+    } else {
+      st.scrollLeft = 0;
+    }
+    updateHUD();
+  }
+
+  function renderExits() {
+    const v = VIEWS[S.scene];
+    let ex = v.exits || [];
+    if (typeof ex === 'function') ex = ex();
+    const bar = $('#exitBar');
+    if (!ex.length) { bar.innerHTML = ''; return; }
+    bar.innerHTML = '<span class="exit-label">此地出路</span>' + ex.map((e, i) =>
+      `<button class="exit-btn" data-exit="${i}">${esc(e.label)}</button>`).join('');
+  }
+
+  function localSwitch(viewKey) {
+    if (!VIEWS[viewKey]) return;
+    if ($('#overlay').classList.contains('show')) closeModal();
+    noiseBurst(0.28, 0.08, 800);
+    S.scene = viewKey;
+    S.era = VIEWS[viewKey].era;
+    S.year = VIEWS[viewKey].era;
+    S.h = VIEWS[viewKey].hy; S.m = VIEWS[viewKey].hm;
+    if (S.era === 1997) S.flags.visited1997 = true;
+    buildScene();
+    saveGame();
+    announceView(false);
+  }
+
+  function addAnchor(key) {
+    if (!S.anchors.includes(key)) {
+      S.anchors.push(key);
+      toast('怀表震了一下 · 记下新时刻');
+      updateHUD();
+    }
+  }
+
+  function transitionTo(viewKey, opts) {
+    opts = opts || {};
+    if (!VIEWS[viewKey] || transitioning) return;
+    if ($('#overlay').classList.contains('show')) closeModal();
+    const v = VIEWS[viewKey];
+    runTransition(String(v.era), opts.sub || v.loc, () => {
+      S.scene = viewKey;
+      S.era = v.era;
+      S.year = v.era;
+      if (opts.hh != null) { S.h = opts.hh; S.m = opts.mm; } else { S.h = v.hy; S.m = v.hm; }
+      if (S.era === 1997) S.flags.visited1997 = true;
+      $('#hud').classList.remove('hidden');
+      buildScene();
+      saveGame();
+    });
+    setTimeout(() => { announceView(false); }, 1750);
+  }
+
+  function announceView(firstForce) {
+    const v = VIEWS[S.scene];
+    if (!v) return;
+    const flagKey = 'narr_' + S.scene;
+    if (v.narrFirst && (!S.flags[flagKey] || firstForce)) {
+      S.flags[flagKey] = true;
+      saveGame();
+      playDialogue(v.narrFirst, sceneEnterAfter());
+    }
+  }
+  function sceneEnterAfter() {
+    if (S.scene === 'funeral-2026' && !S.flags.metFuneralLiang) {
+      S.flags.metFuneralLiang = true;
+      return () => { S.hasWatch = true; updateHUD(); saveGame(); talkTo('liang72'); };
+    }
+    if (S.scene === 'tower-2334' && !S.flags.entered2334Once) {
+      S.flags.entered2334Once = true;
+      return () => playDialogue([
+        { text: '钟摆在我身后停住了。怀表表面蒙上一层白雾，雾散开后，表针像是被一只无形的手往后拨了一格。' },
+        { who: '梁思粤', img: 'char_liang26.png', text: '周梦回？你怎么……你刚才明明还在楼下。你听，钟摆停了，可外面报时人的脚步已经到了三楼。' },
+        { who: '梁思粤', img: 'char_liang26.png', text: '别去碰钟锤——除非你已经找齐了工具和那张契。' }
+      ]);
+    }
+    return null;
+  }
+
+  function climbTower1980() {
+    playDialogue([
+      { text: '铁门在我身后发出沉重的摩擦声。旋梯很窄，我扶着冰凉的铁栏杆一圈一圈往上走。' },
+      { text: '走到第三十七级台阶时，头顶的机括室里忽然传出了铜钟声。' }
+    ], () => {
+      playChimes(7, true, 0.55);
+      addAnchor('1980-22:50');
+      transitionTo('tower-2250', { sub: '亥正三刻过五分 · 七声异响铜钟 · 22:50', hh: 22, mm: 50 });
+    });
+  }
+
+  /* ===== 人物对话 ===== */
+  function talkTo(charId) {
+    switch (charId) {
+      case 'liang26':
+        if (S.scene === 'shop-1980-day') {
+          playDialogue([
+            { who: '梁思粤', img: 'char_liang26.png', text: '这只钟是我母亲留下的，她说当年是沈记造钟坊出的货。最近它总停在奇怪的时刻。' },
+            { who: '梁思粤', img: 'char_liang26.png', text: '师傅，底座挂锁钥匙找不到了……维修单下面好像压着我先前写给你的纸条，还有一张老黄历干支表。你凑合着看看。' }
+          ]);
+        } else if (S.scene === 'tower-2250') {
+          playDialogue(S.flags.gearBoxOpened ? [
+            { who: '梁思粤', img: 'char_liang26.png', text: '扳手拿到了？那就好……我脖子上这道印子，下午好像更深了一点。' },
+            { who: '梁思粤', img: 'char_liang26.png', text: '我记起来了，小时候家里也有一只沈记的钟。它从没响过第十三下，因为每次都是别人替我听了那一声。' }
+          ] : [
+            { who: '梁思粤', img: 'char_liang26.png', text: '22:50 了……亥正三刻过五分。我刚才在楼下听见七下钟声，以为这回逃不掉了。' },
+            { who: '梁思粤', img: 'char_liang26.png', text: '检修盖板里的齿轮轮齿数得清吗？别凭眼睛估，一个一个数。修表匠最不能信的，就是一眼看上去的差不多。' }
+          ]);
+        } else {
+          playDialogue([
+            { who: '梁思粤', img: 'char_liang26.png', text: '别在这里停太久。钟室里每一秒都像一个喘气的人，你听不出来吗？' },
+            { who: '梁思粤', img: 'char_liang26.png', text: '去 23:34 吧……那时候钟锤才肯让人靠近。'
+            }
+          ]);
+        }
+        break;
+
+      case 'liang72':
+        if (S.scene === 'funeral-2026') {
+          S.hasWatch = true;
+          addClue('rulesWatch');
+          if (S.flags.gaveWatch) {
+            playDialogue([
+              { who: '梁思粤', img: 'char_liang72.png', text: '怀表在灵堂供桌上的长命镜附近会有反应——那镜座锁着的东西，能告诉你两个该去的时间。规则都在表盖内侧刻着。' }
+            ]);
+            return;
+          }
+          S.flags.gaveWatch = true;
+          playDialogue([
+            { who: '梁思粤', img: 'char_liang72.png', text: '……周梦回？真的是你。你一点都没变，二十八岁，跟照片上一样。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '今天是你的葬礼。讣告就在供桌上，你自己看吧……一九五二年生，二〇二六年九月二十八日没的。可是对你来说，一九八〇年不是才刚过完九月三十下午吗？' },
+            { text: '她从怀里掏出一只黄铜怀表，表盖内侧刻着细密的字。她的手抖得厉害，把怀表硬塞进我掌心里。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '拿着。这是沈鹤年那辈人留下的东西，它能渡你穿过「铜钟响的时刻」。规矩都刻在上面的铁则里。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '我只有一条求你：别去敲第十三下钟。想知道我干了什么，就去查旧钟表行、查 1980 年的老街，查我自己年轻时候说过的话。' }
+          ]);
+        } else if (S.scene === 'shop-2026-liang') {
+          addClue('oldliangNote');
+          playDialogue(S.flags.safeOpened ? [
+            { who: '梁思粤', img: 'char_liang72.png', text: '保险柜开了……那页手记你拿去吧。那是我四十三岁那年写的，写完之后我把照相馆搬到了街角。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '对了，刚才跟你说老周屋里挂钟自鸣的钟点，你记下了吧？去看看他房间里有什么。' }
+          ] : [
+            { who: '梁思粤', img: 'char_liang72.png', text: '这条街上还留着 1980 年的痕迹的，只有这一排老铺子了。老周那间钟表铺后来就是我接手的。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '旁边老居民楼那个姓周的老头，每晚不到十一点屋里就有动静。我记不全了，但有一次是差二十分十一点（十点四十），有一回是十一点二十。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '我保险柜里锁着一页 1997 年的手记，密码锁是四位年份。那几排旧钟的铭牌年份都在货架上挂着，找最老的那一只。' }
+          ]);
+        } else if (S.scene === 'towertop-2026') {
+          playDialogue(S.flags.hasContract ? [
+            { who: '梁思粤', img: 'char_liang72.png', text: '你真把 1937 年地下石室里的那张正契找出来了……周梦回，那年我不是要害你。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '我生在甲午年，落地就带了那场要命的病。1937 年沈鹤年封下的那张跨时旧契，在我出生那年把四十年的寿续到了我名下。可契上写着「第十三声收账」——她借寿，须押一个受命之人为质。当年你在 1937 年碰过封契铜匣，你的八字就被押进了质栏，成了替我还债的人。' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '如果你手里还有木楔和桐油……去 1980 年的钟室。别在这儿替我敲那一声。'
+            }
+          ] : [
+            { who: '梁思粤', img: 'char_liang72.png', text: '别碰钟锤，周梦回！契书正本不在你手里，你就算敲了它，它也不知道该把账算到谁头上——最后算的还是我！' },
+            { who: '梁思粤', img: 'char_liang72.png', text: '1937 年……沈鹤年封契的地下石室。只有那里压着的真契，才改得了收账的名。'
+            }
+          ]);
+        }
+        break;
+
+      case 'oldzhou':
+        addClue('oldliangNote');
+        playDialogue([
+          { who: '老周', img: 'char_zhou74.png', text: '别喊。你一喊，楼下守灵的人就该听见了。' },
+          { text: '老人伸出枯瘦的手，抓住我的手腕。他的掌心冰凉，腕骨上有一道很深的陈旧勒痕。' },
+          { who: '老周', img: 'char_zhou74.png', text: '我就是你。74 岁的你，2026 年 9 月 28 日这一晚的你。' },
+          { who: '老周', img: 'char_zhou74.png', text: '一九三七年那趟，你碰开了工坊那只封契铜匣，后来她的借命契上，质押的八字就成了你的。借来的寿数在她身上，收账的债却赖在我身上赖了四十六年。今晚 23:20，收账的人就会来。' },
+          { who: '老周', img: 'char_zhou74.png', text: '书桌铁盒里给你留了钥匙和一张老照片。铁盒密码……就是你维修单角上，用铅笔写下的那个钟点。' },
+          { who: '老周', img: 'char_zhou74.png', text: '至于桌上这台录音机——现在别碰。还不到时候。等钟响过第二回，空屋子里只剩磁带转的时候，你再去听它。'
+          }
+        ]);
+        break;
+
+      case 'shen':
+        addClue('shenWords');
+        if (hasItem('pin')) {
+          playDialogue([
+            { who: '沈鹤年', img: 'char_shen.png', text: '哟，配得准！主轴二十六，刀架八，四乘二十六正好一百零四。你小子是个干这行的料。' }
+          ], () => {
+            takeItem('pin');
+            S.flags.hasToken = true;
+            addItem('token');
+            playDialogue([
+              { who: '沈鹤年', img: 'char_shen.png', text: '这枚沈氏铜牌你收好。钟背的三齿锁认沈家的铜印，没它，你硬撬也撬不开。' },
+              { who: '沈鹤年', img: 'char_shen.png', text: '桌上那只铜匣，锁的是干支年份，你尽管去拿里面的纸看——不过我劝你一句，那匣里装的只是个抄给外人看的假契。' },
+              { who: '沈鹤年', img: 'char_shen.png', text: '真契压在楼下地下石室的青铜匣里。那边墙上有首偈诗，你自己去对。要是找不到桐油，就去左边工作台底下的油漆木柜里翻腾。'
+              }
+            ]);
+          });
+        } else {
+          playDialogue([
+            { who: '沈鹤年', img: 'char_shen.png', text: '我不知道你从哪一年来的。看你的衣裳，看那枚怀表，不像这世道的人。' },
+            { who: '沈鹤年', img: 'char_shen.png', text: '你说母钟多敲了一声第十三下？那就有人画了借命契。钟收账的时候，认契不认人。' },
+            { who: '沈鹤年', img: 'char_shen.png', text: '想让我信你，先把台钳边那台车床给我配好齿——铁牌写着配比，车一枚锁销出来。车好了拿来见我，我把沈家的铜牌给你。' },
+            { who: '沈鹤年', img: 'char_shen.png', text: '左前桌上那堆电报纸，是前些日子一个自称「八〇年来的人」拍给我的。电码底稿我还没看懂，你要用得着就抄一份。'
+            }
+          ]);
+        }
+        break;
+
+      case 'liang43':
+        addClue('answering');
+        playDialogue(S.flags.darkroomOpen ? [
+          { who: '梁思粤', img: 'char_liang43.png', text: '暗房密码你解开了？那串数字是周梦回自己定的，他说以后万一他忘了，总有一个人能凭直觉找出来。' },
+          { who: '梁思粤', img: 'char_liang43.png', text: '这十七年里，他去了一九八〇年，又去了一九三七年，唯独不愿意往前再走一步——他怕自己哪天真的停在二十八岁那年。' },
+          { who: '梁思粤', img: 'char_liang43.png', text: '今晚这张七号底片，你一定要亲手洗出来。那是唯一能救你的东西。' }
+        ] : [
+          { who: '梁思粤', img: 'char_liang43.png', text: '周梦回……不，你是年轻的那一个。1997 年了，你看我的头发，都白了一半了。' },
+          { who: '梁思粤', img: 'char_liang43.png', text: '今夜戌正三刻，照相馆后墙那只罗马挂钟没人碰，竟自己连敲了十三下。报纸上 1980 年那场钟楼失火，已经是十七年前的事了……可钟声还在照着从前的时刻绕圈子。' },
+          { who: '梁思粤', img: 'char_liang43.png', text: '暗房换密码锁了，是四十五岁的你——也就是将来的你自己设的。柜台答录机里有他的留言，橱窗小样和拍摄存根都在柜台上，你自己去对。' },
+          { who: '梁思粤', img: 'char_liang43.png', text: '要是想查更早的事，去地下档案馆。你要找的时候，就记住「丁丑年，亥正后十分」这七个字，那里的铜钟会醒。你可以拿那张显影照片去印证。' }
+        ]);
+        break;
+
+      case 'zhou45':
+        playDialogue([
+          { who: '周梦回', img: 'char_zhou45.png', text: '……原来你真的来了。思粤刚才打电话，说店里来了个穿八〇年工装、长得跟我年轻时一模一样的人，我还不信。' },
+          { who: '周梦回', img: 'char_zhou45.png', text: '今年是 1997 年，我四十五岁。从一九八〇年到今天，我在钟楼和这间照相馆之间来回跑了十七年。' },
+          { who: '周梦回', img: 'char_zhou45.png', text: '暗房守则挂在左边墙上，红灯底下。你手里那张七号底片是我用命保下来的——配方、水温、秒数，一步都不能错。' },
+          { who: '周梦回', img: 'char_zhou45.png', text: '洗出来自己看。看完你就知道该去地下档案馆找什么了。'
+          }
+        ]);
+        break;
+
+      case 'reporter':
+        playDialogue(S.flags.hasContract ? [
+          { who: '报时人', img: 'char_reporter.png', text: '……你身上有一张原契的气味。' },
+          { who: '报时人', img: 'char_reporter.png', text: '钟锤就在你头顶。拿你的真契来敲，这一声收账便能落在持契之人身上，她便不用听了——只是钟，总得收走一个人的寿。当然，你也可以回 1980 年去堵那口钟，让它一声也响不出来。'
+          }
+        ] : [
+          { who: '报时人', img: 'char_reporter.png', text: '子正前二十六分。你来晚了——又或者，来得刚刚好。' },
+          { who: '报时人', img: 'char_reporter.png', text: '怀表停摆的那一日，契约到期。你没有带正契上来，这口钟不认你的血。'
+          }
+        ]);
+        break;
+    }
+  }
+
+  /* ===== 场景热点动作 ===== */
+  const ACTIONS = {
+    mainClock() {
+      if (!S.flags.clockUnlocked) {
+        openDigitWheels({
+          kind: 'clockLock', title: '座钟底座挂锁',
+          desc: '黄铜小挂锁上并排刻着四个数字轮。旁边塞着一张从维修单本上撕下的字条。',
+          wheels: [0,1,2,3].map(() => ({ kind:'num', min:0, max:9 })),
+          extraHTML: `<div class="btn-row center" style="margin-top:4px"><button class="btn small" data-doc="locknote">翻看底座字条</button><button class="btn small" data-doc="ticket">翻看维修单</button></div>`,
+          submitText: '试开铜锁',
+          onSubmit(vals) {
+            const code = vals.join('');
+            if (code === '1954') {
+              S.flags.clockUnlocked = true; saveGame();
+              okSnd();
+              return { ok: true, title: '锁开了', text: '铜锁「嗒」地弹开。座钟的后盖松了，里面露出密密麻麻的黄铜齿轮，唯独最靠里的一枚第八轮，像是活的一样在轻轻发烫。', buttons: `<button class="btn primary" data-act="openClockBack">掀开后盖 · 触碰第八齿轮</button>` };
+            }
+            errSnd();
+            return { ok: false, msg: '锁芯纹丝不动，数字轮转回半格又卡住。' };
+          }
+        });
+      } else {
+        openClockBackModal();
+      }
+    },
+    openClockBack() { openClockBackModal(); },
+    viewTicket() { viewDoc('ticket'); },
+    viewLocknote() { viewDoc('locknote'); },
+    viewCal1980() { openModal(`<h2 class="modal-title">店墙台历</h2><img class="doc-img" src="${A}prop_calendar.jpg" alt=""><div class="caption">一九八〇年九月三十日 · 星期二 · 农历庚申年</div>`); addClue('almanac'); },
+    viewAlmanac() { viewDoc('almanac'); },
+    viewHoursBoard() { viewDoc('hours'); },
+    linkClocks() { openLinkClocksModal(); },
+    linkCabinet() {
+      if (!S.flags.linkSolved) {
+        playDialogue([{ text: '壁橱被铜锁从里面扣死了，锁舌连着墙上那五只挂钟的摆线。五只钟的指针不摆到一处，这扇门就不开。' }]);
+        return;
+      }
+      if (!S.flags.linkLootTaken) {
+        S.flags.linkLootTaken = true;
+        addItem('screwdriver');
+        saveGame();
+      }
+      viewDoc('postalNotice');
+    },
+    viewObituary() { viewDoc('obituary'); },
+    mirrorPlaque() { viewDoc('mirrorPlaque'); },
+    mirrorBox() { openMirrorModal(); },
+    viewGuestbook() { viewDoc('guestbook'); },
+    shopPlates() { viewDoc('shopCloth'); },
+    safeBox() { openSafeModal(); },
+    strangeClock() {
+      const first = !S.flags.chimePullLiang;
+      S.flags.chimePullLiang = true;
+      saveGame();
+      bellStrike(true, 0); bellStrike(true, 0.7); bellStrike(true, 1.4);
+      const target = '1980-13:47';
+      if (first) {
+        openChimePullOffer(target, '民国铜挂钟 · 共鸣牵引', [
+          '墙角的铜挂钟没有上发条，钟摆却在空气里自己荡着。你站到它面前时，它忽然不紧不慢地连敲了三下——一下，两下，三下，每一声都震得货架上的玻璃跟着嗡鸣。',
+          '第三声还没落，你口袋里的怀表突然像活了一样烫手！隔着布面，你听见表针「咔咔咔」地疯狂倒转，怎么捂都捂不住。铜挂钟的指针和你怀表的指针，竟隔着四十六年慢慢指向了同一个偏刻。'
+        ], '它不是普通的响动——它正在把你的怀表往某个 1980 年的时刻上拽。');
+      } else {
+        openChimePullOffer(target, '民国铜挂钟 · 再次自鸣', [
+          '铜挂钟认出了你怀表里那道属于它的铜声。它又开始不紧不慢地敲那三下，钟摆朝着某个看不见的时刻拼命摆荡。怀表随之轻轻震动，等着被这声铜响牵走。'
+        ], '跟着它走，会被牵到 1980 年的 13:47（怀表里已记过这个时刻的锚点）。');
+      }
+    },
+    funeralCoffer() {
+      if (S.flags.cofferBanishDone) {
+        openModal(`<h2 class="modal-title">供桌下的旧铜匣</h2>
+          <p>铜匣盖斜敞着，里面那半截焦黑的齿轮还在暗红的纸灰里躺着。你手腕刚往前一探，口袋里的怀表就猛地往下一沉，像坠了块铅。</p>
+          <p class="muted">它不想再让你碰第二次。</p>`, 'info');
+        return;
+      }
+      openModal(`<h2 class="modal-title">供桌铜匣</h2>
+        <p>供桌底下、白烛照不到的阴影里，摆着一只一掌长的扁铜匣。匣面没有刻花，只贴着一小条褪色的红纸，纸上写着一个被墨涂掉了的名字。</p>
+        <p>匣盖没上锁，只是虚虚掩着，缝隙里渗出一股混着香烛味的焦糊气。你伸手过去时，远处墙上的挂钟秒针忽然「嗒」地一跳。</p>
+        <div class="btn-row center" style="margin-top:14px">
+          <button class="btn primary" data-act="cofferOpenBtn">掀开铜匣盖</button>
+          <button class="btn ghost" data-act="closeModalBtn">收手 · 不碰灵前的东西</button>
+        </div>`, 'info');
+    },
+    towerExtClock() {
+      const has19 = S.anchors.includes('1980-19:47');
+      const target = !has19 ? '1980-19:47' : '1980-22:50';
+      bellStrike(true, 0); bellStrike(true, 0.8);
+      openChimePullOffer(target, '门房旧挂钟 · 雨夜自鸣', [
+        '广场边废弃门房的玻璃橱窗后面，挂着一口铁皮壳旧挂钟。你经过窗下时，它忽然隔着玻璃「当、当」敲了两声——声音又闷又急，不像正常报时。',
+        '你低头看掌心：怀表玻璃底下的指针已经在自己往回转了，像被门房那口钟隔着四十六年拽住了一根看不见的线。'
+      ], '钟声牵引的落点：1980 年 ' + (target === '1980-19:47' ? '19:47（雨夜老街方向）' : '22:50（钟楼顶层机括室）') + '，牵引后怀表会自动记下这个锚点。');
+    },
+    enterPostoffice() { localSwitch('postoffice-1980'); },
+    lookTowerStreet() {
+      playDialogue([
+        { text: '雨雾深处，钟楼的尖顶刺破云脚。从这个角度看过去，钟面上的大针停在差十三分八点的位置——可四周安静得可怕，连报时的电铃都没响。' },
+        { text: '沿着湿漉漉的老街往左前方走到头，就是钟楼的塔下铁门。邮电局的灯光在左侧亮着。' }
+      ]);
+    },
+    paperShop() {
+      openModal(`<h2 class="modal-title">纸扎铺</h2>
+        <p>白灯笼底下，纸人脸上涂着两团圆得发假的胭脂。老师傅像是睡熟了，手里的浆糊碗早就干透了。</p>
+        <p>你随手掀开一沓往生冥钞。冥钞上印的纪年竟是「丁丑年制」，纸人胸口贴着的黄纸上写着一行小楷：</p>
+        <p style="text-align:center;color:#e6c98d">「民国廿六年丁丑 · 封契追荐 · 甲子又丁丑」</p>
+        <div class="caption">丁丑……好像在哪张干支表里也见过这个组合。</div>`, 'info');
+    },
+    viewMorseTable() { viewDoc('morseTable'); },
+    morseTelegraph() { openTelegraphModal(); },
+    postArchiveCabinet() {
+      if (!S.flags.archiveCabinetOpen) {
+        if (!S.flags.archiveKeyGot) {
+          openModal(`<h2 class="modal-title">电报室档案柜</h2><p>绿漆铁皮柜上用白漆写着「1935–1980 收电底稿存档」。柜门焊着一道老式碰锁，没有插孔，只有锁舌旁一小块电磁铁——像是用电报机电流吸开的。</p><p class="muted">隔壁那台电报机桌面上有一排发报电键。也许能从电报机那边想想办法。</p>`, 'info');
+          return;
+        }
+        S.flags.archiveCabinetOpen = true;
+        addItem('prybar');
+        viewDoc('gateBook');
+        saveGame();
+        return;
+      }
+      viewDoc('gateBook');
+    },
+    locker04() {
+      if (S.flags.locker04Open) { viewDoc('lockerLetter'); return; }
+      if (hasItem('lockerKey')) {
+        takeItem('lockerKey');
+        S.flags.locker04Open = true;
+        saveGame();
+        viewDoc('lockerLetter');
+      } else {
+        playDialogue([{ text: '04 号寄存柜挂着一把小铜锁，锁牌刻着「凭牌取件 · 邮电」。需要这枚柜子的钥匙牌才能打开。' }]);
+      }
+    },
+    viewDoorRules() { viewDoc('doorRules'); },
+    gateLock() { openGateLockModal(); },
+    gateDesk() {
+      openModal(`<h2 class="modal-title">塔下值班桌</h2>
+        <p>签到簿最后几页被雨水泡烂了。最近的几行字迹潦草：</p>
+        <p class="muted" style="font-size:17px;line-height:2.1;padding:10px 16px;border-left:2px solid #b88c44;background:rgba(201,161,90,.06)">「九月廿八　雨　巡楼至亥初，未见异常。」<br>「九月廿九　雨　大钟自校时罢，钟室加封。」<br>「九月三十　阴　沈记旧档已移交邮电局寄存。」</p>`, 'info');
+    },
+    viewNote() { viewDoc('note'); },
+    viewBlueprint() { viewDoc('blueprint'); },
+    gearBox() { openGearBoxModal(); },
+    finalBell() { openFinalBellModal(); },
+    deskBox() {
+      if (S.flags.deskBoxOpened) {
+        viewDoc('photo');
+        return;
+      }
+      openDigitWheels({
+        kind: 'deskBox', title: '书桌铁盒',
+        desc: '铁盒边角被磨得发亮，正面嵌着四个数字小转轮，没有别的花纹。老周坐在旁边，别过头去看窗外，不肯再说话。',
+        wheels: [0,1,2,3].map(() => ({ kind:'num', min:0, max:9 })),
+        submitText: '打开铁盒',
+        onSubmit(vals) {
+          if (vals.join('') === '2347') {
+            S.flags.deskBoxOpened = true;
+            addItem('towerKey');
+            saveGame();
+            okSnd();
+            viewDoc('photo', '铁盒里取出的东西', `<p class="muted" style="margin-top:12px">除了一张旧照片，铁盒里还有一把缠着红布条的黄铜钥匙。</p>`);
+            return { ok: true, handled: true };
+          }
+          errSnd();
+          return { ok: false, msg: '铁盒的卡扣没有弹起来。' };
+        }
+      });
+    },
+    tapeMachine() {
+      if (S.scene === 'apartment-oldzhou') {
+        playDialogue([
+          { who: '老周', img: 'char_zhou74.png', text: '别碰它。磁带里有我现在不敢听的话。等钟响过第二回，这屋里只剩磁带转的时候，你再来。' }
+        ]);
+        return;
+      }
+      openTapeModal();
+    },
+    wallClock() {
+      if (S.flags.wallClockOpen) {
+        openModal(`<h2 class="modal-title">卸下后盖的大挂钟</h2><img class="doc-img" src="${A}prop_clock_open.jpg" alt="" style="max-height:44vh"><p class="muted">四颗十字螺丝已经被你拧了下来，钟面指针停在十一点二十分的位置。</p>`, 'info');
+        return;
+      }
+      if (!hasItem('screwdriver')) {
+        openModal(`<h2 class="modal-title">墙上的老式挂钟</h2><div style="width:210px;margin:0 auto 12px">${jsClockSVG(23, 20, { size: 220 })}</div><p class="muted">圆木壳挂钟，指针停在十一点二十分——23:20。你凑近看，后盖是用四颗十字螺丝拧死的。没有十字起子，徒手拧不开。</p>`, 'info');
+        return;
+      }
+      openModal(`<h2 class="modal-title">墙上的老式挂钟</h2><div style="width:210px;margin:0 auto 12px">${jsClockSVG(23, 20, { size: 220 })}</div><p class="muted">你用小十字起对准后盖上的四颗螺丝，一圈一圈地拧了下来。</p><div class="btn-row center"><button class="btn primary" data-act="openWallClockDo">取下挂钟后盖</button></div>`, 'info');
+    },
+    openWallClockDo() {
+      S.flags.wallClockOpen = true;
+      addItem('lockerKey');
+      saveGame();
+      openModal(`<h2 class="modal-title">挂钟后盖里藏着的东西</h2><div style="display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0"><img src="${A}item_lockerkey.svg" style="width:120px;height:120px"><img src="${A}prop_clock_open.jpg" style="max-height:38vh"></div><p>后盖内侧的凹槽里，贴着一块用胶布缠住的铁牌——「邮电 · 04」寄存柜的钥匙牌！</p><div class="btn-row"><button class="btn" data-act="closeModalBtn">收进怀里</button></div>`, 'info');
+    },
+    viewNewspaper() { viewDoc('newspaper'); },
+    lathe() { openLatheModal(); },
+    fakeBox() { openFakeBoxModal(); },
+    tele1937() { openTele1937View(); },
+    viewCal1937() { viewDoc('cal1937'); },
+    paintCabinet() {
+      if (S.flags.paintCabinetOpen) {
+        openModal(`<h2 class="modal-title">撬开的油漆柜</h2><p>柜门敞开着，铁钉散落在木屑里。桐油壶已经被你拿走了。</p>`, 'info');
+        return;
+      }
+      if (hasItem('prybar')) {
+        S.flags.paintCabinetOpen = true;
+        addItem('oil');
+        saveGame();
+        okSnd();
+        openModal(`<h2 class="modal-title">撬开的油漆柜</h2><p>你用起钉钳卡住锈铁钉，猛地一压。老钉子发出刺耳的呻吟，一颗接一颗地跳了出来。</p><p>柜子里码着几罐漆，最里面靠墙立着一把沉甸甸的铁皮桐油壶——拿起来晃了晃，里面还剩大半壶。</p><div class="btn-row"><button class="btn primary" data-act="closeModalBtn">收好桐油壶</button></div>`, 'info');
+      } else {
+        openModal(`<h2 class="modal-title">封死的木柜</h2><p>木柜门上交叉钉着六枚拇指粗的方铁钉，锈得发黑，牢牢把门铆死。</p><p class="muted">徒手根本拔不动这些锈钉。要是有把开钉的起钉钳就好了……1980 年的邮电局档案柜附近，或许有这类五金工具。</p>`, 'info');
+      }
+    },
+    viewVaultPoem() { viewDoc('vaultPoem'); },
+    trueBronzeBox() { openVaultBoxModal(); },
+    vaultTablet() {
+      playDialogue([
+        { text: '右侧残碑上的字被香火熏黑了一半，勉强能认出几句：' },
+        { text: '「借寿者，以第十三声为引，以血脉至亲或受命之人为质。钟收账时，若闻其声而不得其名，则契崩。」' },
+        { text: '碑脚另有一行阴刻小字，笔画深峻：「契跨时而不朽。甲午之寿，可借于丁丑之契；借者享其年，质者偿其账。非生辰相合、亲手触匣者，不能承其质。」' },
+        { text: '碑脚刻着一枚小小的私印：沈鹤年。'
+        }
+      ]);
+    },
+    viewWindowSample() { viewDoc('windowSample'); },
+    viewPhotoReceipt() { viewDoc('photoReceipt'); },
+    answeringMachine() {
+      viewDoc('answering', '答录机磁带留言');
+      tone(660, 0.12, 'square', 0.04); noiseBurst(0.4, 0.04, 1800);
+    },
+    shopLicense() {
+      openModal(`<h2 class="modal-title">营业执照</h2><p>烫金的镜框里裱着一张 1989 年换发的个体工商户执照：</p><p style="text-align:center;color:#f0d89f;font-size:20px;letter-spacing:.15em">字号：思粤照相馆<br>经营者：梁思粤</p><p class="muted">镜框玻璃后面塞着一张小纸条：「一九九七，九月的最后一天。别让我等过今晚。」</p>`, 'info');
+    },
+    darkroomDoor() { openDarkroomDoorModal(); },
+    viewDarkRules() { viewDoc('darkRules'); },
+    viewFilmNote() { viewDoc('filmNote'); },
+    darkroomBench() { openDarkroomModal(); },
+    viewDeveloped() { viewDoc('developed'); },
+    archiveFiles() { openArchiveFilesModal(); },
+    leadBox() { openLeadBoxModal(); },
+    viewJiazi() { viewDoc('jiazi'); },
+    towerExtDoor() {
+      if (hasItem('towerKey')) {
+        transitionTo('towertop-2026');
+      } else if (!S.flags.doorBanishDone) {
+        openModal(`<h2 class="modal-title">塔底铁栅栏门</h2>
+          <p>铁栅栏门上挂着一把足有巴掌大的黄铜锁。你推了两下，纹丝不动。里面楼道深不见底，隐约有人在非常缓慢地往上走——一步，一步，不快，不慢。</p>
+          <p class="muted">你停下手之后，那个脚步声……也跟着停了。它好像知道门外站着谁。</p>
+          <div class="btn-row center" style="margin-top:14px">
+            <button class="btn primary" data-act="doorForceShove">壮着胆子再用力推一次铁门</button>
+            <button class="btn ghost" data-act="closeModalBtn">收回手 · 慢慢退开</button>
+          </div>`, 'info');
+      } else {
+        playDialogue([{ text: '铁栅栏门上的黄铜锁还在原处。门后那点抓挠铁皮的动静，你不想再听见第二次——没有钥匙，绝不能硬推这扇门。' }]);
+      }
+    },
+    topBell() {
+      playDialogue([
+        { text: '铜钟的钟锤距离钟壁只有一掌宽。你伸手碰到拉索时，整口钟忽然像活物一样轻轻震了一下。' }
+      ], () => {
+        openModal(`<h2 class="modal-title">2026 · 塔顶钟锤</h2>
+          <p>报时人把停摆的怀表托在掌心，像是在等你做个了断。梁思粤坐在钟架下，闭上了眼睛。</p>
+          <div class="tower-choices">
+            ${S.flags.hasContract ? `<button class="btn primary" data-act="chooseDaichang">展开借命契正本 · 替她听第十三声</button>` : `<p class="muted" style="text-align:center">你没有带着借命契的正本，钟锤的机关不肯咬合。（1937 年地下封契室里的真借命契，才是这口钟认的文书。）</p>`}
+            <button class="btn" data-act="chooseBack1980">握住怀表 · 回 1980 年堵钟（前往 23:34）</button>
+          </div>`, 'final2026');
+      });
+    },
+    chooseDaichang() { closeModal(); playEnding('daichang'); },
+    chooseBack1980() {
+      closeModal();
+      addAnchor('1980-23:34');
+      S.flags.via2026 = true;
+      transitionTo('tower-2334');
+    }
+  };
+
+  // 1937 收电底稿与电码表对照视图
+  function openTele1937View() {
+    addClue('morseTable');
+    openModal(`<h2 class="modal-title">1937 年的电报纸</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px">
+        <div><img class="doc-img" src="${A}doc_telegram1937.svg" style="width:100%;margin:0"><div class="caption">民国廿六年收电底稿（发报局：一九八〇年临江邮局）</div></div>
+        <div><img class="doc-img" src="${A}doc_morse_table.svg" style="width:100%;margin:0"><div class="caption">邮电数字电码符号表</div></div>
+      </div>
+      <div class="btn-row"><button class="btn" data-act="closeModalBtn">收起电报纸</button></div>`, 'viewdoc');
+    if (!S.clues.includes('telegram1937')) S.clues.push('telegram1937');
+    CLUES.telegram1937 = { title: '1937 收电底稿与电码表', sub: '点划符号可对照数字电码表翻译', img: 'doc_telegram1937.svg' };
+    saveGame();
+  }
+  ACTIONS.open1937Tele = openTele1937View;
+  ACTIONS.telegramDoc = openTele1937View;
+
+  /* ===== 通用字轮 / 数字锁组件 ===== */
+  let dwState = null;
+  function wheelLabel(w, val) {
+    if (w.kind === 'list') return w.options[val % w.options.length];
+    return String(val);
+  }
+  function openDigitWheels(cfg) {
+    const init = cfg.init || cfg.wheels.map(w => w.kind === 'list' ? 0 : (w.min || 0));
+    dwState = { cfg, vals: init.slice(), msg: '' };
+    openModal(renderDigitWheels(), 'digitWheels');
+  }
+  function renderDigitWheels() {
+    const cfg = dwState.cfg;
+    const cols = cfg.wheels.map((w, i) => {
+      const maxV = w.kind === 'list' ? w.options.length - 1 : w.max;
+      const label = w.label ? `<div class="label" style="text-align:center;margin-bottom:6px">${esc(w.label)}</div>` : '';
+      return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        ${label}
+        <button class="btn small" data-act="dwPlus" data-idx="${i}" aria-label="加">▲</button>
+        <div class="code-digit" style="min-width:58px;padding:0 10px">${esc(wheelLabel(w, dwState.vals[i]))}</div>
+        <button class="btn small" data-act="dwMinus" data-idx="${i}" aria-label="减">▼</button>
+      </div>`;
+    }).join('');
+    return `<h2 class="modal-title">${esc(cfg.title)}</h2>
+      <p class="muted">${cfg.desc || ''}</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 8px">${cols}</div>
+      ${cfg.extraHTML || ''}
+      <div class="lock-msg ${dwState.err ? 'err-text' : ''}" id="dwMsg">${esc(dwState.msg || '')}</div>
+      <div class="btn-row center">
+        ${cfg.extraBottomHTML || ''}
+        <button class="btn ghost" data-act="closeModalBtn">先合上</button>
+        <button class="btn primary" data-act="dwSubmit">${esc(cfg.submitText || '试开锁')}</button>
+      </div>`;
+  }
+
+  /* 座钟后盖与第八轮 */
+  function openClockBackModal() {
+    openModal(`<h2 class="modal-title">座钟后盖</h2>
+      <div class="clock-grid">
+        <img class="doc-img" src="${A}prop_clock_open.jpg" alt="">
+        <div class="clock-copy">
+          <p>后盖掀开，机芯的黄铜轮系在灯下泛着冷光。里面是一张字条和一枚齿轮的阴影。</p>
+          <p class="muted">底座夹层里那张字条，可以随时点开对照。</p>
+          <div class="btn-row center" style="margin-top:20px">
+            <button class="btn" data-doc="locknote">看底座字条</button>
+            <button class="btn" data-doc="note">看机芯残页</button>
+            <button class="btn primary" data-act="touchGear8">触碰第八齿轮</button>
+          </div>
+        </div>
+      </div>`, 'clockBack');
+  }
+
+  /* 灵堂长命镜（真实 08:25，镜中显示 03:35） */
+  function openMirrorModal() {
+    if (S.flags.mirrorOpened) {
+      viewDoc('tradeBook', '镜座夹层里的物件', `<div class="btn-row center"><button class="btn" data-doc="xiaoqinNote">翻看小秦的便条</button><button class="btn primary" data-act="closeModalBtn">合上</button></div>`);
+      return;
+    }
+    openDigitWheels({
+      kind: 'mirror', title: '长命铜镜 · 镜座字轮',
+      desc: '灵堂的白炽灯下，镜面上蒙着一层水汽。供桌正上方的挂钟被白布罩住了，只有这面镜子里，映出它指针的位置。镜座侧面有四个数字轮。',
+      wheels: [0,1,2,3].map(() => ({ kind:'num', min:0, max:9 })),
+      extraHTML: `<div style="display:flex;justify-content:center;margin:8px 0">${jsClockSVG(3, 35, { size: 220 })}</div>
+        <div class="caption">长命镜中映出的指针位置（按镜中指针读数） · 镜座底部压着一块小铜牌</div>
+        <div class="btn-row center" style="margin-top:0"><button class="btn small" data-doc="mirrorPlaque">读镜座铜牌铭文</button><button class="btn small" data-doc="hours">看时辰则例</button></div>`,
+      submitText: '拨动镜座机关',
+      onSubmit(vals) {
+        if (vals.join('') === '0825') {
+          S.flags.mirrorOpened = true;
+          saveGame();
+          okSnd();
+          addClue('tradeBook');
+          addClue('xiaoqinNote');
+          return { ok: true, title: '镜座夹层弹开了', text: '你把镜片往里一推，底座「咔」地一声翻开，从暗槽里滚出一本巴掌大的以旧换新簿，簿子页缝里还夹着一张年轻姑娘写的便条。', buttons: `<button class="btn primary" data-doc="tradeBook">翻看以旧换新簿</button><button class="btn" data-doc="xiaoqinNote">看那张便条</button>` };
+        }
+        errSnd();
+        return { ok: false, msg: '镜座里的齿轮空转了两下，没有弹出暗槽。' };
+      }
+    });
+  }
+
+  /* 1997? 老梁保险柜（2026 钟表行） */
+  function openSafeModal() {
+    if (S.flags.safeOpened) {
+      viewDoc('shopnote1997', '保险柜里的手记');
+      return;
+    }
+    openDigitWheels({
+      kind: 'safe', title: '绿漆保险柜',
+      desc: '柜门上铸着「临江制锁厂」的标记，中央四个数字拨盘磨得发亮。柜门内侧贴着一张发黄的提示签：「最老的一座钟，年份即钥匙」。',
+      wheels: [0,1,2,3].map(() => ({ kind:'num', min:0, max:9 })),
+      extraHTML: `<div class="btn-row center" style="margin-top:4px"><button class="btn small" data-doc="shopCloth">看四块旧钟铭牌</button><button class="btn small" data-doc="almanac">查干支纪年表</button></div>`,
+      submitText: '转动保险柜把手',
+      onSubmit(vals) {
+        if (vals.join('') === '1937') {
+          S.flags.safeOpened = true;
+          saveGame();
+          okSnd();
+          viewDoc('shopnote1997', '保险柜弹开 · 梁思粤的手记');
+          return { ok: true, handled: true };
+        }
+        errSnd();
+        return { ok: false, msg: '保险柜把手压不下去。铭牌上的年份，得先换算成公历数字。' };
+      }
+    });
+  }
+
+  /* 1980 无人店联动挂钟阵 */
+  function openLinkClocksModal() {
+    if (!S.flags.linkVals) S.flags.linkVals = [50, 35, 25, 15, 35];
+    const v = S.flags.linkVals;
+    const solved = S.flags.linkSolved;
+    const labels = ['甲', '乙', '丙', '丁', '戊'];
+    const cells = v.map((m, i) => `<div class="link-cell">${jsClockSVG(0, m, { size: 118 })}<div class="sub">挂钟${labels[i]} · 分针 ${pad(m)} 分</div></div>`).join('');
+    const knobNames = ['第一纽 · 联甲乙', '第二纽 · 联乙丙', '第三纽 · 联丙丁', '第四纽 · 联丁戊'];
+    const knobs = solved ? '' : `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px">` +
+      knobNames.map((nm, k) => `<div style="border:1px solid rgba(201,161,90,.28);border-radius:6px;padding:10px;text-align:center;background:rgba(0,0,0,.18)">
+        <div class="label" style="margin-bottom:8px">${nm}</div>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="btn small" data-act="lcTurn" data-k="${k}" data-d="-5">−5 分</button>
+          <button class="btn small" data-act="lcTurn" data-k="${k}" data-d="5">+5 分</button>
+        </div>
+      </div>`).join('') + `</div>`;
+    openModal(`<h2 class="modal-title">五联挂钟阵</h2>
+      <p class="muted">墙上木牌刻着：「五钟同轴，星分四纽。一纽联甲乙，二纽联乙丙，三纽联丙丁，四纽联丁戊。每转一齿，所联两钟分针各进退五分，过六十归零。唯五针同归十二（分位皆 00），壁橱自开。」</p>
+      <div class="link-row">${cells}</div>
+      ${knobs || `<p class="ok-text" style="text-align:center;font-size:18px">五针齐归十二！咔——壁橱铜锁弹开了。</p>`}
+      <div class="btn-row center">
+        <button class="btn small" data-doc="hours">查看时辰更点则例</button>
+        ${solved ? `<button class="btn primary" data-act="lcLoot">打开壁橱取物</button>` : `<button class="btn ghost" data-act="closeModalBtn">先退开</button>`}
+      </div>`, 'linkClocks');
+  }
+
+  /* 邮电局莫尔斯电报机 */
+  function openTelegraphModal() {
+    if (!S.flags.morseSlots) S.flags.morseSlots = [[], [], [], []];
+    if (!S.flags.morseCur) S.flags.morseCur = 0;
+    renderTelegraphHTML('');
+  }
+  function renderTelegraphHTML(msg, isErr) {
+    const slots = S.flags.morseSlots;
+    const groups = slots.map((g, i) => {
+      const disp = g.length ? g.map(s => s === '.' ? '·' : '—').join(' ') : '（空）';
+      const curIdx = S.flags.morseCur || 0;
+      return `<div class="morse-group" style="${i===curIdx?'border-color:#e2bd74;box-shadow:0 0 16px rgba(226,189,116,.22)':''}" id="tgGroup${i}"><small>第 ${i+1} 组电码</small><span id="tgSpan${i}">${esc(disp)}</span></div>`;
+    }).join('');
+    openModal(`<h2 class="modal-title">电传电报机</h2>
+      <p class="muted">绿色铁壳电报机上并排着一只点划电键和一个电磁卷纸器。机壳侧面刻着：「四组数字 · 每组五划」。墙上挂着数字电码表；左边桌角压着一封从 1937 年寄来的旧电报纸抄件。</p>
+      <div class="morse-groups">${groups}</div>
+      <div style="display:flex;justify-content:center;margin-bottom:6px"><span class="muted">依次敲四组数字点划（每组满 5 划自动跳到下一组，也可手动切组），敲完点「拍发电文」</span></div>
+      <div class="morse-keypad">
+        <button class="btn morse-btn primary" data-act="morseSym" data-s=".">· 点</button>
+        <button class="btn morse-btn primary" data-act="morseSym" data-s="-">— 划</button>
+      </div>
+      <div class="morse-keypad">
+        <button class="btn" data-act="morseNext">下一组（空格）</button>
+        <button class="btn" data-act="morseBack">退掉末尾一组</button>
+        <button class="btn" data-act="morseClear">清空重敲</button>
+      </div>
+      <div class="lock-msg ${isErr?'err-text':'ok-text'}">${esc(msg)}</div>
+      <div class="btn-row center">
+        <button class="btn small" data-doc="morseTable">看电码符号表</button>
+        <button class="btn small" data-act="tele1937Btn">看 1937 年电报纸</button>
+        <button class="btn primary" data-act="morseSend">拍发电文</button>
+      </div>`, 'telegraph');
+  }
+  function tgUpdateGroupsOnly() {
+    const slots = S.flags.morseSlots;
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById('tgSpan' + i);
+      if (el) {
+        const g = slots[i];
+        el.textContent = g.length ? g.map(s => s === '.' ? '·' : '—').join(' ') : '（空）';
+      }
+    }
+  }
+
+  /* 1980 塔下铁门 */
+  function openGateLockModal() {
+    if (S.flags.gate1980Open) {
+      openModal(`<h2 class="modal-title">塔下铁门已开</h2><p>四位的铜挂锁挂在敞开的铁门上，锁梁已经弹开。门内的盘旋楼梯黑漆漆地通向高处。</p><div class="btn-row center"><button class="btn ghost" data-act="closeModalBtn">再想想</button><button class="btn primary" data-act="climbTowerBtn">沿旋梯上钟室</button></div>`, 'info');
+      return;
+    }
+    openDigitWheels({
+      kind: 'gate', title: '塔下铁门 · 四位铜锁',
+      desc: '铁门上锁着一块厚重的四位数字轮挂锁，铜壳被雨浸得发绿。门左木牌写着门禁的规矩。',
+      wheels: [0,1,2,3].map(() => ({ kind:'num', min:0, max:9 })),
+      extraHTML: `<div class="btn-row center" style="margin-top:2px"><button class="btn small" data-doc="doorRules">读门禁牌规矩</button><button class="btn small" data-doc="hours">查五更钟点</button></div>`,
+      submitText: '拨锁开门',
+      onSubmit(vals) {
+        if (vals.join('') === '1903') {
+          S.flags.gate1980Open = true;
+          saveGame();
+          okSnd();
+          return { ok: true, title: '大挂锁弹开了', text: '铁门内响起一声发涩的铰链声，栅栏门缓缓退开一条缝。楼梯深处有潮湿的冷风灌出来。', buttons: `<button class="btn primary" data-act="climbTowerBtn">沿旋梯上钟室</button>` };
+        }
+        errSnd();
+        return { ok: false, msg: '锁舌卡着没有动。首更与末更的钟点，你得按门禁牌上的法子配。' };
+      }
+    });
+  }
+
+  /* 钟室齿轮暗格（数齿 13 / 8） */
+  function openGearBoxModal() {
+    if (S.flags.gearBoxOpened) {
+      openModal(`<h2 class="modal-title">检修暗格</h2><p>左母轮十三齿，右子轮八齿——暗格已经打开了，里面的拆轮扳手你也收起来了。护板后方的轮轴构造和墙上总图一一对应。</p><div class="btn-row center"><button class="btn" data-doc="blueprint">看机括图</button><button class="btn" data-doc="note">看沈鹤年残页</button><button class="btn primary" data-act="closeModalBtn">合上</button></div>`, 'info');
+      return;
+    }
+    openDigitWheels({
+      kind: 'gearBox', title: '齿轮暗格 · 双轮字锁',
+      desc: '检修盖板内侧露出一大一小两只黄铜齿轮，下面各嵌着一个一到十三的数字拨盘。左边铭牌刻着「母」，右边刻着「子」。',
+      wheels: [{ kind:'num', min:1, max:13, label:'母 · 左轮' }, { kind:'num', min:1, max:13, label:'子 · 右轮' }],
+      init: [1, 1],
+      extraHTML: `<div style="display:flex;gap:28px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin:10px 0">
+          <div style="text-align:center">${jsGearSVG(13, 215)}<div class="caption" style="margin:2px 0">左盘旁铸的大铜轮</div></div>
+          <div style="text-align:center">${jsGearSVG(8, 180)}<div class="caption" style="margin:2px 0">右盘旁铸的小铜轮</div></div>
+        </div>
+        <div class="caption">铜轮上方刻着同一句话：「勿以大小估数。自红点旁「1」字起，顺时针逐齿数至末齿，所数之数入盘。」</div>
+        <div class="btn-row center" style="margin-top:0"><button class="btn small" data-doc="blueprint">看机括总图</button><button class="btn small" data-doc="note">看手抄残页</button></div>`,
+      submitText: '咬合齿轮暗格',
+      onSubmit(vals) {
+        if (vals[0] === 13 && vals[1] === 8) {
+          S.flags.gearBoxOpened = true;
+          addItem('wrench');
+          saveGame();
+          okSnd();
+          return { ok: true, title: '暗格打开了', text: '你拨好左右两枚字轮，轻轻一按。咔的一声，检修盖板弹起，里面躺着一把沉甸甸的拆轮扳手，扳手柄上刻着沈记的标记。', buttons: `<button class="btn primary" data-act="closeModalBtn">收好扳手</button>` };
+        }
+        errSnd();
+        return { ok: false, msg: '齿轮咬错了一格，发出干涩的刮擦声。再数一遍两只轮上的齿数。' };
+      }
+    });
+  }
+
+  /* 1937 车床配齿 */
+  function openLatheModal() {
+    const opts = [8, 12, 13, 16, 26];
+    if (!S.flags.lathePick) S.flags.lathePick = [8, 8];
+    const cur = S.flags.lathePick;
+    const picker = (side, label) => `<div class="mesh-pick">
+      <div class="label">${label}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:230px">
+        ${opts.map(v => `<button class="btn small ${cur[side==='a'?0:1]===v?'primary':''}" data-act="ltPick" data-side="${side}" data-val="${v}">${v}齿</button>`).join('')}
+      </div>
+    </div>`;
+    openModal(`<h2 class="modal-title">齿轮车床 · 配齿箱</h2>
+      <p class="muted">车床挡板上钉着一块铁牌：主轴（主动轮）与刀架轴（从动轮）外啮合，配比定数写在铁牌上。配齿箱里有两轴的备用齿轮架，你可以自由挑选齿数装上试车。</p>
+      <div class="gear-mesh-wrap">
+        <div id="latheGearA" class="gear-svg-box" style="width:150px;height:150px">${jsGearSVG(cur[0], 150)}</div>
+        <div class="label" style="font-size:20px;color:#e2bd74">⇄ 啮合 ⇄</div>
+        <div id="latheGearB" class="gear-svg-box" style="width:150px;height:150px">${jsGearSVG(cur[1], 150)}</div>
+      </div>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+        ${picker('a', `主轴轮（当前 ${cur[0]} 齿）`)}
+        ${picker('b', `刀架轮（当前 ${cur[1]} 齿）`)}
+      </div>
+      <div class="lock-msg" id="latheMsg">${S.flags.latheDone ? '铜销已经车好，刀架上还留着细铜屑。' : '点「开动车床试转」看看主轴转四圈时刀架轴转几圈。'}</div>
+      <div class="btn-row center">
+        <button class="btn small" data-doc="gearRules">读车床配齿铁牌</button>
+        <button class="btn primary" data-act="latheTest">开动车床试转</button>
+        <button class="btn ghost" data-act="closeModalBtn">离开车床</button>
+      </div>`, 'lathe');
+  }
+
+  /* 1937 假铜匣（干支 丁丑） */
+  function openFakeBoxModal() {
+    if (S.flags.fakeOpened) { viewDoc('falseContract'); return; }
+    openDigitWheels({
+      kind: 'fakeBox', title: '桌上铜匣 · 干支双轮',
+      desc: '黄铜方匣上只有两个并排的字轮：左轮刻天干，右刻地支。匣盖上刻着「干支为钥」。',
+      wheels: [
+        { kind:'list', options: Array.from('甲乙丙丁戊己庚辛壬癸'), label:'天干' },
+        { kind:'list', options: Array.from('子丑寅卯辰巳午未申酉戌亥'), label:'地支' }
+      ],
+      init: [0, 0],
+      extraHTML: `<div class="btn-row center" style="margin-top:2px"><button class="btn small" data-doc="cal1937">看墙上日历牌</button><button class="btn small" data-doc="almanac">查干支纪年表</button></div>`,
+      submitText: '试开铜匣',
+      onSubmit(vals) {
+        const gz = '甲乙丙丁戊己庚辛壬癸'[vals[0]] + '子丑寅卯辰巳午未申酉戌亥'[vals[1]];
+        if (gz === '丁丑') {
+          S.flags.fakeOpened = true;
+          saveGame();
+          okSnd();
+          viewDoc('falseContract');
+          return { ok: true, handled: true };
+        }
+        errSnd();
+        return { ok: false, msg: '干支不合，铜匣盖的暗榫卡住了。今年是哪一年？又是哪个干支年？' };
+      }
+    });
+  }
+
+  /* 1937 地下封契室青铜匣（地支四字轮 子寅未酉） */
+  function openVaultBoxModal() {
+    if (S.flags.hasContract) {
+      viewDoc('contract');
+      return;
+    }
+    openDigitWheels({
+      kind: 'vaultBox', title: '封契青铜匣 · 四地支字轮',
+      desc: '青铜匣的锁扣上并排铸着四个地支铜字轮，每个字轮只能在十二地支里转动。石壁上的偈诗在潮湿的火光里显得格外清楚。',
+      wheels: [0,1,2,3].map(() => ({ kind:'list', options: Array.from('子丑寅卯辰巳午未申酉戌亥') })),
+      init: [0, 0, 0, 0],
+      extraHTML: `<div class="btn-row center" style="margin-top:2px">
+        <button class="btn small" data-doc="vaultPoem">读石壁刻偈</button>
+        <button class="btn small" data-doc="hours">查时辰别称与生肖更次</button>
+      </div>`,
+      submitText: '开启封契古匣',
+      onSubmit(vals) {
+        const B = '子丑寅卯辰巳午未申酉戌亥';
+        const code = vals.map(i => B[i]).join('');
+        if (code === '子寅未酉') {
+          S.flags.hasContract = true;
+          S.flags.vaultOpened = true;
+          saveGame();
+          okSnd();
+          bellStrike(false, 0);
+          viewDoc('contract', '青铜匣开启 · 借命契正本', `<p class="ok-text" style="text-align:center">朱红色的「借命契」原卷已收进你的怀里。无论在 1980 年的钟背，还是 2026 年的塔顶，它都能发挥作用了。</p><div class="btn-row"><button class="btn primary" data-act="closeModalBtn">收起正契</button></div>`);
+          return { ok: true, handled: true };
+        }
+        errSnd();
+        return { ok: false, msg: '古匣纹丝不动。四句偈诗各有指向，回去查查时辰的别称、更次与生肖。' };
+      }
+    });
+  }
+
+  /* 1997 暗房门（631）与显影 */
+  function openDarkroomDoorModal() {
+    if (S.flags.darkroomOpen) {
+      openModal(`<h2 class="modal-title">暗房门（已解锁）</h2><p>三位数字字轮停在原处，门缝里透出暗红的安全灯光。门内摆着显影台和放大机。</p><div class="btn-row center"><button class="btn primary" data-act="enterDarkroomBtn">推门进暗房</button></div>`, 'info');
+      return;
+    }
+    openDigitWheels({
+      kind: 'darkDoor', title: '暗房门 · 三位密码锁',
+      desc: '深红布帘后的木门上挂着一把三位数字轮密码锁。门边的墙上贴着一张便签：「答录机里有我留给你的规矩。」',
+      wheels: [0,1,2].map(() => ({ kind:'num', min:0, max:9 })),
+      extraHTML: `<div class="btn-row center" style="margin-top:2px">
+        <button class="btn small" data-doc="answering">重听答录机留言</button>
+        <button class="btn small" data-doc="photoReceipt">看拍摄存根</button>
+        <button class="btn small" data-doc="windowSample">看橱窗小样</button>
+      </div>`,
+      submitText: '拨开暗房门锁',
+      onSubmit(vals) {
+        if (vals.join('') === '631') {
+          S.flags.darkroomOpen = true;
+          saveGame();
+          okSnd();
+          return { ok: true, title: '暗房门开了', text: '最后一位数字落定时，锁舌「嗒」地缩了回去。一股酸涩的药水味从门缝里涌了出来。', buttons: `<button class="btn primary" data-act="enterDarkroomBtn">推门进暗房</button>` };
+        }
+        errSnd();
+        return { ok: false, msg: '密码锁纹丝不动。三位数各有出处，再核对一遍留言和柜台上的东西。' };
+      }
+    });
+  }
+
+  function openDarkroomModal() {
+    if (S.flags.photoDeveloped) {
+      viewDoc('developed', '晾绳上的七号照片');
+      return;
+    }
+    const dr = (S.flags.drState && typeof S.flags.drState.temp === 'number')
+      ? { temp: S.flags.drState.temp, sec: S.flags.drState.sec || 0, holding: false }
+      : { temp: 12, sec: 0, holding: false };
+    openModal(`<h2 class="modal-title">显影工作台</h2>
+      <p class="muted">显影盘里盛着棕色的显影液。台上温度计显示当前药液温度，墙上的守则写着安全显影的水温和显影时长。新相纸可以无限次换用。</p>
+      <div class="dr-wrap">
+        <div class="dr-tray" id="drTray">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#cfc2a5,#a89776)" id="drPaperBg"></div>
+          <img id="drPhoto" src="${A}prop_developed.jpg" alt="" style="opacity:0.02;filter:blur(14px) brightness(1.6)">
+          <div id="drStamp" style="position:absolute;right:10px;top:8px;background:rgba(30,10,5,.7);color:#ffd9c2;font-family:var(--serif);font-size:12px;padding:3px 8px;border-radius:3px">显影液未入 · 药温 <span id="drTempTag">12</span>°C</div>
+        </div>
+        <div class="dr-controls">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <span class="label" style="margin:0">药液温度</span>
+            <span class="dr-timer" id="drTempNum" style="font-size:30px">12°C</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:16px">
+            <button class="btn" style="flex:1;padding:9px 8px;font-size:13px" data-act="drTemp" data-d="4">热水瓶一注 +4°</button>
+            <button class="btn" style="flex:1;padding:9px 8px;font-size:13px" data-act="drTemp" data-d="-2">冰块一枚 −2°</button>
+          </div>
+          <div style="border:1px solid rgba(201,161,90,.25);background:rgba(0,0,0,.28);border-radius:6px;padding:12px">
+            <div class="dr-timer" id="drTimer">0.0 秒</div>
+            <div style="position:relative;height:14px;background:#241a10;border-radius:7px;margin:10px 0 6px;overflow:hidden">
+              <div style="position:absolute;left:68.5%;width:8.6%;top:0;bottom:0;background:rgba(110,180,100,.55)" title="守则定影区间"></div>
+              <div id="drBarFill" style="position:relative;height:100%;width:0%;background:linear-gradient(90deg,#b88c44,#e8cb85);opacity:.85"></div>
+            </div>
+            <div class="caption" style="margin:4px 0 10px;font-size:12px">绿色刻度为守则安全区间 · 按住下方按钮摇动显影盘，松手即停表</div>
+            <button class="btn dr-btn-big" id="drHoldBtn">按住 · 摇动显影盘</button>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn primary" style="flex:1.2;padding:10px 8px" data-act="drFix">捞出定影</button>
+              <button class="btn ghost" style="flex:1;padding:10px 8px" data-act="drReset">换新相纸重来</button>
+            </div>
+            <div class="lock-msg" id="drMsg" style="font-size:13px;margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row center" style="margin-top:14px">
+        <button class="btn small" data-doc="darkRules">读暗房显影守则</button>
+        <button class="btn small" data-doc="filmNote">看底片铅盒标签</button>
+        <button class="btn ghost" data-act="closeModalBtn">先离开暗房台</button>
+      </div>`, 'darkroom');
+
+    const updateDR = () => {
+      S.flags.drState = { temp: dr.temp, sec: dr.sec };
+      if (modalKind !== 'darkroom' || S.flags.photoDeveloped) return;
+      const p = Math.max(0, Math.min(1, (dr.sec - 50) / 190));
+      const img = $('#drPhoto');
+      if (img) {
+        img.style.opacity = (0.02 + p * 0.98).toFixed(3);
+        img.style.filter = `blur(${((1 - p) * 12).toFixed(1)}px) brightness(${(1.8 - p * 0.8).toFixed(2)}) contrast(${(0.5 + p * 0.5).toFixed(2)})`;
+      }
+      const tm = $('#drTimer'); if (tm) tm.textContent = dr.sec.toFixed(1) + ' 秒';
+      const bar = $('#drBarFill'); if (bar) bar.style.width = Math.min(100, (dr.sec / 350) * 100).toFixed(2) + '%';
+      const tt = $('#drTempTag'); if (tt) tt.textContent = dr.temp;
+      const tn = $('#drTempNum'); if (tn) { tn.textContent = dr.temp + '°C'; tn.style.color = (dr.temp >= 18 && dr.temp <= 20) ? '#9fd18b' : '#f3d89e'; }
+    };
+    window.__drState = dr;
+    window.__drUpdate = updateDR;
+    window.__drHoldStop = () => { dr.holding = false; };
+    updateDR();
+    modalTimer = setInterval(() => {
+      if (!dr.holding || S.flags.photoDeveloped) return;
+      dr.sec += 0.9; // 50ms * 18倍速 = 0.9 模拟秒
+      updateDR();
+    }, 50);
+
+    setTimeout(() => {
+      const hb = document.getElementById('drHoldBtn');
+      if (!hb) return;
+      const start = (e) => { if (e && e.cancelable) e.preventDefault(); dr.holding = true; noiseBurst(0.12, 0.04, 700); };
+      const end = () => { dr.holding = false; };
+      hb.addEventListener('pointerdown', start);
+      hb.addEventListener('mousedown', start);
+      window.addEventListener('pointerup', end, { once: false });
+      window.addEventListener('mouseup', end, { once: false });
+      hb.addEventListener('touchstart', start, { passive: false });
+      hb.addEventListener('touchend', end);
+      hb.addEventListener('touchcancel', end);
+      window.__drCleanup = () => {
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('mouseup', end);
+      };
+    }, 20);
+  }
+
+  /* 1997 档案馆铅盒（干支 丙子） */
+  function openLeadBoxModal() {
+    if (S.flags.leadBoxOpen) {
+      viewDoc('silentBook');
+      return;
+    }
+    openDigitWheels({
+      kind: 'leadBox', title: '铁柜前的黑铅盒',
+      desc: '铅盒比看上去沉得多，盒面刻着两个字：「甲子序内」。锁扣是上下两枚铜字轮：上刻天干，下刻地支。盒底刻着一行小字：「六十甲子，丁丑之前一位。」',
+      wheels: [
+        { kind:'list', options: Array.from('甲乙丙丁戊己庚辛壬癸'), label:'天干' },
+        { kind:'list', options: Array.from('子丑寅卯辰巳午未申酉戌亥'), label:'地支' }
+      ],
+      init: [0, 0],
+      extraHTML: `<div class="btn-row center" style="margin-top:2px"><button class="btn small" data-doc="jiazi">查六十甲子序表</button></div>`,
+      submitText: '掀开铅盒',
+      onSubmit(vals) {
+        const gz = '甲乙丙丁戊己庚辛壬癸'[vals[0]] + '子丑寅卯辰巳午未申酉戌亥'[vals[1]];
+        if (gz === '丙子') {
+          S.flags.leadBoxOpen = true;
+          addItem('wedgeDry', 3);
+          saveGame();
+          okSnd();
+          viewDoc('silentBook', '铅盒开启 · 《无声钟考》残卷', `<p class="muted" style="text-align:center;margin-top:10px">残卷下面整整齐齐压着三根干透的老枣木楔（已放入物件栏，共三根）。要浸透桐油才能用。</p>`);
+          return { ok: true, handled: true };
+        }
+        errSnd();
+        return { ok: false, msg: '铅盒锁扣冷冷地卡住。查一查六十甲子的顺序，丁丑的前一位是哪一位干支。' };
+      }
+    });
+  }
+
+  /* 档案馆卷宗架 */
+  function openArchiveFilesModal() {
+    const tabs = ['一九三七 · 封契卷', '一九八〇 · 火灾卷', '二〇二六 · 未发生之卷'];
+    window.__archTab = window.__archTab || 0;
+    const bodies = [
+      `<p>牛皮纸卷宗封面印着「沈记造钟坊 · 封契呈报 · 民国廿六年」。</p>
+       <p class="muted" style="line-height:2.1;padding:10px 14px;background:rgba(0,0,0,.2);border-left:2px solid #b88c44">「九月三十亥初，封契室青铜匣加封。立契人沈鹤年押印。契书正本不入钟楼母钟之腹，另封地下石室。匣门以四支偈诗为锁；然钟背三齿之锁，非沈氏铜牌与拆轮之器不可开。」<br>「附记：是夜有外来男子自称自未来至此，与沈师傅在机修车间密谈至亥初一刻，随后离去。」</p>`,
+      `<p>《临江日报》1980 年 10 月 1 日剪报与火场勘查单订在一起：</p>
+       <img class="doc-img" src="${A}prop_newspaper.jpg" style="max-height:40vh" alt="">
+       <p class="muted">勘查单备注：钟楼失火当夜大钟停摆于 23 时 47 分；而起火前最后一次报时，目击门房称「刚敲满十二下没多久，紧接着又听见一声怪响」。</p>`,
+      `<p>这是一册封皮崭新、却落满灰尘的牛皮纸卷宗。封面上用红笔写着「2026 年 · 未发生之卷」。你解开细麻绳，里面的纸页竟然真的是写好了的。</p>
+       <p class="ok-text" style="font-size:15px">（这一卷的抄文已经自动收入你的线索本，方便日后反复查看。）</p>
+       <div class="tape-transcript" style="min-height:180px">${esc(CLUES.archive2026.text)}</div>`
+    ];
+    if (window.__archTab === 2) addClue('archive2026');
+    openModal(`<h2 class="modal-title">档案馆卷宗铁架</h2>
+      <div class="archive-tabs">${tabs.map((t, i) => `<button class="archive-tab ${window.__archTab===i?'active':''}" data-act="archTab" data-tab="${i}">${t}</button>`).join('')}</div>
+      <div>${bodies[window.__archTab]}</div>
+      <div class="btn-row"><button class="btn" data-act="closeModalBtn">放回卷宗</button></div>`, 'archive');
+  }
+
+  /* 磁带机：变速 + 正倒转 */
+  function openTapeModal() {
+    S.flags.tapeDir = S.flags.tapeDir || 'rev';
+    S.flags.tapeSpeed = S.flags.tapeSpeed || 'fast';
+    openModal(`<h2 class="modal-title">老式双卡收录机</h2>
+      <p class="muted">磁带盒侧面贴着一张褪色标签：「给我，和他。」磁带里有好几层叠录的声音，得把方向和速度拨对才能听清。刚打开时，磁带机停在「倒转 · 快速」的挡位上。</p>
+      <div class="tape-box">
+        <div class="tape-reels" id="tapeReels">
+          <div class="reel"><div class="spoke"></div></div>
+          <div style="text-align:center;font-family:var(--serif);color:#bfa47a;font-size:13px;letter-spacing:.2em" id="tapeStatus">待机</div>
+          <div class="reel"><div class="spoke"></div></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="tape-modes">
+        <div><div class="label">走带方向</div><div class="seg">
+          <button data-act="tapeSet" data-k="dir" data-v="fwd" class="${S.flags.tapeDir==='fwd'?'active':''}">正转</button>
+          <button data-act="tapeSet" data-k="dir" data-v="rev" class="${S.flags.tapeDir==='rev'?'active':''}">倒转</button>
+        </div></div>
+        <div><div class="label">走带速度</div><div class="seg">
+          <button data-act="tapeSet" data-k="speed" data-v="slow" class="${S.flags.tapeSpeed==='slow'?'active':''}">慢速</button>
+          <button data-act="tapeSet" data-k="speed" data-v="norm" class="${S.flags.tapeSpeed==='norm'?'active':''}">常速</button>
+          <button data-act="tapeSet" data-k="speed" data-v="fast" class="${S.flags.tapeSpeed==='fast'?'active':''}">快速</button>
+        </div></div>
+      </div>
+      <div class="label" style="margin-top:14px">扬声器传出的声音</div>
+      <div class="tape-transcript" id="tapeOut">（还没有按下播放键。选好方向和速度后，按下播放。）</div>
+      <div class="btn-row center" style="margin-top:14px">
+        <button class="btn primary" data-act="tapePlay">按下播放键</button>
+        <button class="btn ghost" data-act="closeModalBtn">关上录音机盖</button>
+      </div>`, 'tape');
+  }
+
+  function playTape() {
+    const dir = S.flags.tapeDir, spd = S.flags.tapeSpeed;
+    const key = dir + '_' + spd;
+    const out = $('#tapeOut');
+    if (!out) return;
+    const reels = $('#tapeReels');
+    reels.classList.add('tape-spin');
+    const spokes = reels.querySelectorAll('.spoke');
+    const dur = spd === 'fast' ? '0.4s' : (spd === 'slow' ? '2.6s' : '1.1s');
+    spokes.forEach(sp => { sp.style.animationDuration = dur; sp.style.animationDirection = dir === 'rev' ? 'reverse' : 'normal'; });
+    $('#tapeStatus').textContent = (dir === 'fwd' ? '正转' : '倒转') + ' · ' + ({ slow:'慢速', norm:'常速', fast:'快速' })[spd];
+    saveGame();
+
+    const snippets = {
+      fwd_norm: CLUES.tapeMain.text,
+      rev_slow: CLUES.tapeSub.text,
+      fwd_fast: '【快速正转 · 声音尖细得像老鼠叫，只有几个词听得出来】\n「……桐油……干枣木……不透则裂……先木……后锁……」',
+      fwd_slow: '【慢速正转 · 声音低沉浑浊，像隔着一口水缸】\n……嗡……「……铁盒……数字……维修……」……嗡……（磁带后面全是沉重的杂音）',
+      rev_norm: '【常速倒转】你听见一段倒放的人声，每个字都像被拉反了的橡皮筋。其间夹杂着九下遥远的钟声，然后是长久的静默。',
+      rev_fast: '【快速倒转】吱——！高速倒带发出刺耳的摩擦啸叫，磁带卷轴飞快地空转，除了金属摩擦声什么也听不清。'
+    };
+    if (key === 'fwd_norm') {
+      noiseBurst(0.5, 0.07, 1600);
+      [260, 310, 245, 285, 330, 240].forEach((f, i) => tone(f, 0.32, 'triangle', 0.035, i * 0.42));
+      addClue('tapeMain');
+      out.textContent = snippets[key];
+    } else if (key === 'rev_slow') {
+      tone(130, 1.2, 'sine', 0.06); tone(96, 1.0, 'triangle', 0.05, 0.5);
+      addClue('tapeSub');
+      out.textContent = snippets[key];
+    } else {
+      noiseBurst(0.9, key === 'rev_fast' ? 0.14 : 0.09, key === 'rev_fast' ? 3200 : 600);
+      if (key !== 'rev_fast') playChimes(key === 'rev_norm' ? 9 : 2, false, 0.3);
+      out.textContent = snippets[key];
+    }
+  }
+
+  /* 1980-23:34 三齿锁终局 */
+  function openFinalBellModal() {
+    if (S.flags.finalLockOpened) { openFinalPostLockModal(); return; }
+    const missW = !hasItem('wrench'), missT = !hasItem('token');
+    if (missW || missT) {
+      openModal(`<h2 class="modal-title">钟背的三齿锁</h2>
+        <img class="doc-img" src="${A}prop_lock.jpg" style="max-height:36vh" alt="">
+        <p>巨大的齿轮后面嵌着三排齿数不同的铜锁盘，锈迹死死咬住了轴套。你试着伸手去掰，纹丝不动。</p>
+        ${missW ? `<p class="err-text">· 缺【拆轮扳手】：护板的六角螺帽死死锈着，没有专用的窄口扳手根本卸不下来。（钟室齿轮暗格里也许放着趁手的工具。）</p>` : ''}
+        ${missT ? `<p class="err-text">· 缺【沈氏铜牌】：锁盘上方有一处刻着「沈」字的铜印凹槽，空着时锁盘不肯转半分。需要沈家真正的印信铜牌。</p>` : ''}
+        <div class="btn-row center" style="margin-top:16px">
+          <button class="btn" data-act="endingHuanshiBtn">放下扳手 · 拨回一切（不修了）</button>
+          <button class="btn primary" data-act="closeModalBtn">离开钟锤，再去寻找</button>
+        </div>`, 'finalNeed');
+      return;
+    }
+
+    openDigitWheels({
+      kind: 'finalLock', title: '1980 · 三齿锁终局',
+      desc: '用拆轮扳手卸下护板，把沈氏铜牌压进铜印凹槽。三排锁轮浮在机芯中央，依次刻着「锁轮」「钥齿」「收账分」。钟摆声在你头顶越来越急。',
+      wheels: [
+        { kind:'num', min:1, max:13, label:'锁轮（1–13）' },
+        { kind:'num', min:1, max:13, label:'钥齿（1–13）' },
+        { kind:'num', min:0, max:59, label:'收账分（0–59）' }
+      ],
+      init: [1, 1, 0],
+      extraHTML: `<div class="btn-row center" style="margin-top:2px">
+        <button class="btn small" data-doc="note">看沈鹤年残页</button>
+        ${S.flags.hasContract ? `<button class="btn small" data-doc="contract">展开借命契正本</button>` : `<span class="muted" style="align-self:center;font-size:12px">（未持有真契正本）</span>`}
+        <button class="btn small" data-doc="ticket">看维修单</button>
+      </div>`,
+      submitText: '推动三齿锁',
+      extraBottomHTML: `<button class="btn" data-act="endingHuanshiBtn">不修了 · 拨回最初</button>`,
+      onSubmit(vals) {
+        if (vals[0] === 8 && vals[1] === 13 && vals[2] === 34) {
+          S.flags.finalLockOpened = true;
+          saveGame();
+          okSnd();
+          bellStrike(true, 0);
+          openFinalPostLockModal();
+          return { ok: true, handled: true };
+        }
+        errSnd();
+        return { ok: false, msg: '三齿锁发出一声空转——推上去的数咬不住齿轮，又退了回来。' };
+      }
+    });
+  }
+
+  function openFinalPostLockModal() {
+    const seq = S.flags.sealSeq || [];
+    if (seq.includes('wedge') || hasItem('wedgeWet')) {
+      openSealHammerModal();
+      return;
+    }
+    openModal(`<h2 class="modal-title">三齿锁已开 · 钟锤缺垫底木楔</h2>
+      <p>三齿锁已经归位，第八轮退开了——锁保持开启，不用再输密码。可钟锤底下还空着：若没有浸过桐油的枣木楔垫住锤势，现在落锁，第十三声照样会敲响。</p>
+      <p class="muted">干木楔太脆，得先在物件栏里用桐油壶浸透一根（背包里需备有干木楔）。你也可以暂时离开钟锤去别处备料，或就此松手不做这笔买卖。</p>
+      <div class="btn-row center" style="margin-top:18px">
+        <button class="btn primary" data-act="goItemsBtn">打开物件栏 · 泡制浸油木楔</button>
+        ${S.docs.includes('silentBook') ? '<button class="btn small" data-doc="silentBook">重看《无声钟考》残页</button>' : ''}
+        <button class="btn" data-act="closeModalBtn">先回场景备料（锁保持开启）</button>
+        <button class="btn ghost small" data-act="sealDirectTingbaiBtn">仍不放木楔 · 任钟锤落下（停摆结局）</button>
+        <button class="btn ghost small" data-act="endingHuanshiBtn">不修了 · 拨回最初</button>
+      </div>`, 'finalPrep');
+  }
+
+  function openSealHammerModal() {
+    if (!S.flags.sealSeq) S.flags.sealSeq = [];
+    renderSealHammerModal('');
+  }
+  function renderSealHammerModal(msg, isErr) {
+    const seq = S.flags.sealSeq || (S.flags.sealSeq = []);
+    const doneTxt = seq.length ? (seq[0] === 'wedge' ? '已完成：浸油木楔已塞入钟锤下方' : '') : '尚未动手';
+    openModal(`<h2 class="modal-title">最后一道机关 · 封锤</h2>
+      <p>三齿锁已经归位，第八轮退开了。可是钟锤的拉索上缠着朱红的血丝——契约还没有完全松脱。只要木楔垫进钟锤底下，这一锤就发不出声音。</p>
+      <p class="muted">怀表残页《无声钟考》上写的顺序，你还记得吗？落锁与塞木楔，谁先谁后？</p>
+      <div class="label" style="text-align:center;margin-top:12px">${doneTxt} · 怀中备用浸油木楔 ${S.items.wedgeWet || 0} 根</div>
+      <div class="btn-row center" style="margin-top:14px">
+        <button class="btn" style="padding:18px 22px;font-size:17px" data-act="sealStep" data-step="wedge">将浸油木楔塞入钟锤下</button>
+        <button class="btn primary" style="padding:18px 22px;font-size:17px" data-act="sealStep" data-step="lock">落锁 · 退第八轮</button>
+      </div>
+      <div class="lock-msg ${isErr?'err-text':'ok-text'}" style="font-size:15px;line-height:1.8">${esc(msg)}</div>
+      <div class="btn-row center">
+        ${S.docs.includes('silentBook') ? `<button class="btn small" data-doc="silentBook">重看《无声钟考》残页</button>` : ''}
+        <button class="btn small" data-act="goItemsBtn">打开物件栏（合成木楔）</button>
+        <button class="btn ghost small" data-act="sealDirectTingbaiBtn">不塞木楔，直接落锁（停摆）</button>
+        <button class="btn ghost small" data-act="endingHuanshiBtn">不修了 · 拨回最初（还时）</button>
+      </div>`, 'sealHammer');
+  }
+
+  /* 物件栏与合成 */
+  function openItemsModal() {
+    const retFn = lastPuzzleFn;
+    const ids = Object.keys(ITEMS).filter(id => hasItem(id));
+    const cards = ids.length ? ids.map(id => {
+      const it = ITEMS[id];
+      const cnt = S.items[id];
+      let extra = '';
+      if (id === 'wedgeDry' && hasItem('oil')) extra = `<button class="btn small primary" style="margin-top:10px" data-act="craftWedgeBtn">以桐油浸透一根</button>`;
+      else if (id === 'wedgeDry' && !hasItem('oil')) extra = `<div class="muted" style="font-size:12px;margin-top:8px">若能找到桐油壶，就能浸油防裂。</div>`;
+      return `<div class="item-card">
+        <img src="${A + it.icon}" alt="">
+        <h4>${esc(it.name)}${cnt > 1 ? ' ×' + cnt : ''}</h4>
+        <p>${esc(it.desc)}</p>
+        ${extra}
+      </div>`;
+    }).join('') : '<p class="muted" style="grid-column:1/-1;text-align:center;padding:30px">口袋还是空的。多在各个年代的场景里翻找、打开机关，拿到的钥匙和工具都会放在这里。</p>';
+    openModal(`<h2 class="modal-title">随身物件 · 道具合成</h2>
+      <p class="muted">开锁、撬柜、修钟需要的工具会在你点击对应机关时自动使用。木材与桐油这类材料，可以在这里手动合成。</p>
+      <div class="item-grid">${cards}</div>
+      <div class="btn-row"><button class="btn primary" data-act="closeModalBtn">收好物件</button>${retFn ? '<button class="btn" data-act="backToPuzzleBtn">返回刚才的机关（去封锤）</button>' : ''}</div>`, 'items');
+    lastPuzzleFn = retFn;
+  }
+
+
+  /* ===== 怀表校时 ===== */
+  function updateWatchDial(msg) {
+    $('#watchSvgBox').innerHTML = jsClockSVG(S.h, S.m, { size: 260, roman: true });
+    $('#watchDigital').textContent = `${S.year} · ${pad(S.h)}:${pad(S.m)}`;
+    document.querySelectorAll('[data-wy]').forEach(b => b.classList.toggle('active', Number(b.dataset.wy) === S.year));
+    const whEl = document.getElementById('whVal'); if (whEl) whEl.textContent = pad(S.h);
+    const wmEl = document.getElementById('wmVal'); if (wmEl) wmEl.textContent = pad(S.m);
+    if (msg != null) $('#watchMsg').textContent = msg;
+  }
+
+  function openWatch() {
+    if (!S.hasWatch) {
+      playDialogue([{ text: '你身上没有能校时的东西。也许 2026 年灵堂里的那个人有办法。' }]);
+      return;
+    }
+    const years = availableYears();
+    if (!years.includes(S.year)) S.year = years[0];
+    const yearBtns = years.map(y => `<button data-wy="${y}" data-act="wy" class="${S.year===y?'active':''}">${y} 年</button>`).join('');
+    const chips = S.anchors.filter(k => ANCHORS[k]).map(k => `<button class="anchor-chip" data-act="waChip" data-key="${k}">${ANCHORS[k].label}</button>`).join('');
+
+    openModal(`<h2 class="modal-title">怀表 · 校时上弦 <span class="wind-tag">发条 · 已紧</span></h2>
+      <div class="watch-grid">
+        <div class="watch-face">
+          <div style="position:relative"><div id="watchSvgBox">${jsClockSVG(S.h, S.m, { size: 260, roman: true })}</div>${S.flags.watchFog ? `<div class="watch-fog-layer f${S.flags.fogWipe || 0}"></div>` : ''}</div>
+          <div class="watch-digital" id="watchDigital">${S.year} · ${pad(S.h)}:${pad(S.m)}</div>
+          <div class="watch-msg">怀表只渡铜钟之声</div>
+        </div>
+        <div class="watch-controls">
+          <div class="label">选择年份（干支与生肖都在线索文献里）</div>
+          <div class="seg" id="wySeg">${yearBtns}</div>
+          <div class="label" style="margin-top:14px">调整时针（小时）</div>
+          <div class="step-row" style="margin-top:0">
+            <button data-act="ws" data-t="h" data-d="-1">−1</button>
+            <button data-act="ws" data-t="h" data-d="1">+1</button>
+            <span class="val" id="whVal">${pad(S.h)}</span>
+            <span class="muted">时</span>
+          </div>
+          <div class="label" style="margin-top:12px">调整分针（分）</div>
+          <div class="step-row" style="margin-top:0">
+            <button data-act="ws" data-t="m" data-d="-15">−15</button>
+            <button data-act="ws" data-t="m" data-d="-5">−5</button>
+            <button data-act="ws" data-t="m" data-d="-1">−1</button>
+            <span class="val" id="wmVal">${pad(S.m)}</span>
+            <button data-act="ws" data-t="m" data-d="1">+1</button>
+            <button data-act="ws" data-t="m" data-d="5">+5</button>
+            <button data-act="ws" data-t="m" data-d="15">+15</button>
+          </div>
+          <button class="wind-btn" data-act="windGo">上 弦 · 拨 动 怀 表</button>
+          <div class="watch-msg" id="watchMsg"></div>
+          ${S.flags.watchFog ? `<div class="fog-box"><p class="muted" style="margin:0 0 10px;line-height:1.8">表蒙里侧凝着一层灰白的雾，怀表不敢渡你去 2026 年。用麂皮把里侧的雾擦净（已擦 ${S.flags.fogWipe || 0}/3）。</p><button class="btn small primary" data-act="wipeFogBtn">用随身麂皮擦拭表蒙（${S.flags.fogWipe || 0}/3）</button></div>` : ''}
+          <details style="margin-top:12px;border:1px solid rgba(201,161,90,.25);border-radius:5px;padding:10px 14px;background:rgba(0,0,0,.18)">
+            <summary style="cursor:pointer;font-family:var(--serif);font-size:14px;color:#e2bd74;letter-spacing:.15em">表盖内侧刻的《铜声铁则》（点我展开细读）</summary>
+            <p class="muted" style="margin-top:10px;line-height:2">一、怀表只渡「铜钟之声」。电铃、梆子、脚步声、汽笛、人声，一概不渡。<br>二、寻常整点的准时敲钟，人人听得，也不渡；唯有「错刻自鸣」「多敲漏敲」的异常铜钟，才是怀表的渡口。<br>三、拨错了时刻，怀表只会齿轮空转，不损机括，也无惩罚。线索须你自己去四个年代的文书、钟面、机括里找。</p>
+          </details>
+          <div class="anchor-box">
+            <div class="label" style="margin-bottom:8px">已记住的异常时刻（点击可对准表盘）</div>
+            <div class="anchor-list">${chips}</div>
+          </div>
+        </div>
+      </div>`, 'watch');
+  }
+
+  function triggerClockShockFX() {
+    try { noiseBurst(0.6, 0.22, 900); } catch (e) {}
+    const appEl = document.getElementById('app');
+    if (appEl) {
+      appEl.classList.remove('shock-shake');
+      void appEl.offsetWidth;
+      appEl.classList.add('shock-shake');
+      setTimeout(() => appEl.classList.remove('shock-shake'), 1050);
+    }
+    const flash = document.createElement('div');
+    flash.className = 'shock-flash';
+    document.body.appendChild(flash);
+    setTimeout(() => { if (flash.parentNode) flash.parentNode.removeChild(flash); }, 1250);
+    playChimes(5, true, 0.22);
+  }
+
+  // 方案一：钟声牵引（铜钟共鸣把玩家牵到对应 1980 时刻，自动记入锚点）
+  function performChimePull(anchorKey) {
+    const a = ANCHORS[anchorKey];
+    if (!a) return;
+    closeModal();
+    const hm = anchorKey.split('-')[1].split(':');
+    S.year = a.era; S.h = Number(hm[0]); S.m = Number(hm[1]);
+    addAnchor(anchorKey);
+    saveGame();
+    okSnd();
+    playChimes(3, true, 0.5);
+    transitionTo(a.view, { hh: S.h, mm: S.m, sub: a.label + ' · 铜钟牵引' });
+  }
+
+  function openChimePullOffer(anchorKey, clockTitle, lines, targetDesc) {
+    openModal(`<h2 class="modal-title">${esc(clockTitle)}</h2>
+      <img class="doc-img" src="${A}prop_watch.jpg" style="max-height:28vh" alt="">
+      ${lines.map(x => `<p>${esc(x)}</p>`).join('')}
+      ${targetDesc ? `<p class="muted">${esc(targetDesc)}</p>` : ''}
+      <div class="btn-row center" style="margin-top:16px">
+        <button class="btn primary" data-act="chimePullGo" data-key="${anchorKey}">松开手 · 由怀表被钟声牵走</button>
+        <button class="btn ghost" data-act="closeModalBtn">按住怀表 · 不跟它走</button>
+      </div>
+      <div class="caption">铜钟自鸣时，怀表便认那口钟的时刻——钟声响起的地方，就是渡口。</div>`, 'info');
+  }
+
+  // 方案二：剧情禁忌节点强制遣返 + 怀表蒙雾（蒙雾期间不能去 2026，亲手擦拭 3 次解除）
+  function banishTo1980(sourceFlag, causeText, bonusClueId) {
+    if (sourceFlag) S.flags[sourceFlag] = true;
+    closeModal();
+    triggerClockShockFX();
+    S.year = 1980; S.h = 14; S.m = 5;
+    S.flags.watchFog = true;
+    S.flags.fogWipe = 0;
+    S.flags.fogCause = causeText;
+    if (bonusClueId) addClue(bonusClueId);
+    runTransition('1980', '临江 · 被乱钟甩回四十六年前', () => {
+      S.scene = 'shop-1980-day';
+      S.era = 1980;
+      S.h = 14; S.m = 5;
+      $('#hud').classList.remove('hidden');
+      buildScene();
+      updateHUD();
+      saveGame();
+      setTimeout(() => {
+        if (mode !== 'game' || !S.flags.watchFog) return;
+        openModal(`<h2 class="modal-title">乱钟骤响 · 强行遣返</h2>
+          <p style="color:#e8b0a0">${esc(causeText)}</p>
+          <p>周围所有挂钟在同一瞬间发了疯——十点、十一点、十二点……乱七八糟的铜声像无数只手攥住你的脚踝往下一拖。掌心里的怀表烫得吓人，表针疯狂倒转，随后眼前猛地一黑。</p>
+          <p>再睁眼时，鼻子里闻到的不再是香烛与冷雨，而是 <b>1980 年钟表铺</b>熟悉的机油味。你被硬生生甩回了四十六年前。</p>
+          <p class="muted">摊开手掌：怀表还在，可表蒙里侧凝上了一层灰白的雾，怎么晃都散不开——怀表把通往 <b>2026</b> 的刻度藏起来了。它不敢再去那边。</p>
+          <p class="muted">好在表蒙外的雾气还伤不到你自己拨表的手：擦干净表蒙（打开右上角「怀表」，用麂皮擦几下）就能恢复。在被甩回来之前，你手心里似乎还死死攥着什么。</p>
+          <div class="btn-row center">
+            ${bonusClueId ? `<button class="btn" data-doc="${bonusClueId}">摊开手心 · 看那张残页</button>` : ''}
+            <button class="btn primary" data-act="openWatchBtn">打开怀表 · 擦拭表蒙</button>
+          </div>`, 'banishResult');
+      }, 900);
+    });
+  }
+
+  function tryWind() {
+    if (S.flags.watchFog && S.year === 2026) {
+      errSnd();
+      $('#watchMsg').textContent = '表蒙上的灰雾猛地一沉，像被一只冰凉的手按住——2026 的刻度拨不动。先点下方「用随身麂皮擦拭表蒙」把雾擦净。';
+      const wf = $('.watch-face');
+      if (wf) { wf.classList.remove('shake'); void wf.offsetWidth; wf.classList.add('shake'); }
+      return;
+    }
+    const key = `${S.year}-${pad(S.h)}:${pad(S.m)}`;
+    const a = ANCHORS[key];
+    if (!a) {
+      errSnd();
+      $('#watchMsg').textContent = '齿轮空转，四下里没有铜声回响。秒针颤了颤，又弹回了原位。';
+      const wf = $('.watch-face');
+      if (wf) { wf.classList.remove('shake'); void wf.offsetWidth; wf.classList.add('shake'); }
+      return;
+    }
+    addAnchor(key);
+    closeModal();
+    okSnd();
+    playChimes(3, true, 0.45);
+    const targetView = a.top ? (hasItem('towerKey') ? 'towertop-2026' : 'tower-ext-2026') : a.view;
+    transitionTo(targetView, { hh: S.h, mm: S.m, sub: a.label });
+  }
+
+  /* ===== 线索本（线索 / 文献 / 我的备忘） ===== */
+  function openClueBook(tab) {
+    if (tab) clueTab = tab;
+    const tabs = [
+      ['clue', `线索手记 (${S.clues.length})`],
+      ['doc', `文献资料 (${S.docs.length})`],
+      ['memo', '我的备忘']
+    ];
+    let inner = '';
+    if (clueTab === 'memo') {
+      let memoVal = '';
+      try { memoVal = localStorage.getItem(MEMO_KEY) || ''; } catch (e) {}
+      inner = `<p class="muted">记下你自己推出来的密码、时刻和推算过程。内容会自动保存在这台设备上，即使关掉网页再打开也不会丢。</p>
+        <textarea class="memo-area" id="memoArea" placeholder="例如：甲午 = ？……&#10;亥初一刻 = 21:00 + 15分 = 21:15……">${esc(memoVal)}</textarea>`;
+    } else {
+      const list = (clueTab === 'clue' ? S.clues : S.docs).filter(id => CLUES[id]);
+      if (!list.includes(currentClueSel)) currentClueSel = list.length ? (S.lastClue && list.includes(S.lastClue) ? S.lastClue : list[list.length - 1]) : null;
+      const listHtml = list.length ? list.map(id => {
+        const c = CLUES[id];
+        return `<div class="clue-item ${currentClueSel===id?'active':''}" data-act="clueSel" data-id="${id}"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div>`;
+      }).join('') : `<div class="muted" style="padding:16px 4px">${clueTab === 'clue' ? '还没有记下任何线索。去场景里点那些发黄的字条、照片和铭牌看看。' : '还没有抄录文献。看到墙上挂着的时辰牌、守则木牌，点一下就会自动抄录到这里。'}</div>`;
+      let preview = '<div class="clue-empty">选择左侧一项查看</div>';
+      if (currentClueSel && CLUES[currentClueSel]) {
+        const c = CLUES[currentClueSel];
+        preview = c.img
+          ? `<img src="${A + c.img}" alt="${esc(c.title)}"><p class="caption">${esc(c.sub)}</p><button class="btn small" data-act="clueZoom" data-id="${currentClueSel}">全屏放大细读原图</button>`
+          : `<div class="clue-text">${esc(c.text)}</div>`;
+      }
+      inner = `<div class="clue-layout"><div class="clue-list">${listHtml}</div><div class="clue-preview">${preview}</div></div>`;
+    }
+    openModal(`<h2 class="modal-title">随身线索本</h2>
+      <div class="clue-tabs">${tabs.map(([k, t]) => `<button class="clue-tab ${clueTab===k?'active':''}" data-act="clueTab" data-tab="${k}">${t}</button>`).join('')}</div>
+      ${inner}`, 'cluebook');
+  }
+
+  /* ===== 结局与标题流转 ===== */
+  function updateTitleProgress() {
+    const n = (meta.endings || []).filter(k => ENDINGS[k]).length;
+    $('#titleProgress').textContent = `已见结局 ${n} / 4`;
+    const hasSave = !!loadSaved();
+    $('#continueBtn').classList.toggle('hidden', !hasSave);
+    $('#startBtn').textContent = hasSave ? '重 新 开 始' : '开 始 校 时';
+  }
+
+  function playEnding(id) {
+    const e = ENDINGS[id];
+    if (!e) return;
+    stopModalTimers();
+    lastPuzzleFn = null;
+    S.flags.sealSeq = [];
+    saveGame();
+    $('#overlay').classList.remove('show');
+    $('#modalBody').innerHTML = '';
+    app.classList.remove('modal-open');
+    $('#dialogue').classList.remove('show');
+    app.classList.remove('dlg-on');
+    mode = 'ending';
+    if (!meta.endings.includes(id)) meta.endings.push(id);
+    try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (err) {}
+    saveGame();
+
+    $('#endingBg').style.backgroundImage = `url("${e.img}")`;
+    $('#endingBg').style.filter = e.warm ? 'sepia(.28) saturate(1.2) brightness(1.15)' : 'none';
+    $('#endingTag').textContent = e.tag;
+    $('#endingTitle').textContent = e.title;
+    $('#endingText').innerHTML = e.paras.map(p => `<p>${esc(p)}</p>`).join('');
+    const order = ['tingbai', 'huanshi', 'daichang', 'yazhong'];
+    $('#endingProgress').innerHTML = order.map(k => `<span class="ending-pill ${meta.endings.includes(k)?'seen':''}">${ENDINGS[k].title} ${meta.endings.includes(k)?'· 已见':'· 未见'}</span>`).join('');
+    $('#ending').classList.add('show');
+    $('#hud').classList.add('hidden');
+    $('#exitBar').innerHTML = '';
+    if (id === 'yazhong') { tone(392, 1.2, 'sine', 0.06); tone(523, 1.5, 'sine', 0.06, 0.25); tone(659, 2, 'sine', 0.06, 0.5); }
+  }
+
+  function goToTitle() {
+    stopModalTimers();
+    closeModal();
+    mode = 'title';
+    dlgQueue = []; dlgCb = null;
+    $('#dialogue').classList.remove('show');
+    app.classList.remove('dlg-on');
+    $('#ending').classList.remove('show');
+    $('#prologue').classList.remove('show');
+    $('#transition').classList.remove('show');
+    $('#hud').classList.add('hidden');
+    $('#exitBar').innerHTML = '';
+    $('#titleScreen').style.display = '';
+    updateTitleProgress();
+  }
+
+  function startGameFresh(skipPro) {
+    clearSave();
+    S = defaultState();
+    closeModal();
+    $('#ending').classList.remove('show');
+    $('#titleScreen').style.display = 'none';
+    $('#hud').classList.add('hidden');
+    if (skipPro) {
+      enterGameView(false);
+    } else {
+      startPrologue();
+    }
+  }
+
+  const PRO_STEPS = [
+    { step: '序 · 一九三七年九月三十日', title: '封契于楼', bg: 'assets/scene_17_workshop1937.jpg', portrait: 'assets/char_shen.png',
+      text: '民国廿六年，雨落进临江钟楼的齿轮缝里。有人拿一张写着甲午年的未来生辰来求寿，沈鹤年嘴上拒了，最终仍在地下石室写下一张借命契——以四十年的阳寿续给这个尚未出生的人，又拿一个生辰相合的后生来作「质」。契成之夜，母钟第一次多敲了第十三下。' },
+    { step: '序 · 一九八〇年九月三十日', title: '停在 23:47 的火', bg: 'assets/scene_07_tower2334.jpg', portrait: 'assets/char_liang26.png',
+      text: '四十三年后，临江钟楼失了火。报纸说大钟停在十一点四十七分，起火前刚敲过十二下。同年同月同日，二十八岁的钟表维修工周梦回收到客户梁思粤送来的一座老座钟。' },
+    { step: '序 · 二〇二六年九月三十日', title: '你的葬礼', bg: 'assets/scene_03_funeral2026.jpg', portrait: 'assets/char_liang72.png',
+      text: '他修钟时碰了第八枚齿轮。再睁眼，是四十六年后的殡仪馆——遗像上是他自己，讣告写他活了七十四岁。守灵的老人仍是梁思粤，她把一只发烫的怀表塞进了他手里。' },
+    { step: '玩法铁则 · 无提示校时', title: '怀表只渡铜声', bg: 'assets/prop_watch.jpg', portrait: 'assets/char_reporter.png',
+      text: '怀表只认得「异常的铜钟声」。想穿行，就得自己在 1937、1980、1997、2026 四个年代的文书、时辰牌、钟面与录音里，找出那一年、那一分。游戏内没有任何提示；线索本可放大原图、备忘本可随手推算。' },
+    { step: '第一章 · 回到 1980', title: '一只不该停的座钟', bg: 'assets/scene_01_shop1980.jpg', portrait: 'assets/char_liang26.png',
+      text: '现在，你回到了故事开始的地方：1980 年 9 月 30 日下午两点零五分，梦回钟表铺。柜台上那座没有上锁钥匙的老座钟，正在等你伸手。' }
+  ];
+  let proIdx = 0;
+  function startPrologue() {
+    mode = 'prologue';
+    proIdx = 0;
+    $('#prologue').classList.add('show');
+    renderProStep();
+  }
+  function renderProStep() {
+    const st = PRO_STEPS[proIdx];
+    $('#proStep').textContent = st.step;
+    $('#proTitle').textContent = st.title;
+    $('#proText').textContent = st.text;
+    $('#proBg').src = st.bg.indexOf('assets/') === 0 ? st.bg : A + st.bg;
+    $('#proPortrait').src = st.portrait;
+    $('#proPortrait').style.display = st.portrait ? 'block' : 'none';
+    $('#proNext').textContent = proIdx === PRO_STEPS.length - 1 ? '推 门 入 店' : '继 续';
+    clickSnd();
+  }
+  function enterGameView(resume) {
+    mode = 'game';
+    $('#prologue').classList.remove('show');
+    $('#titleScreen').style.display = 'none';
+    $('#hud').classList.remove('hidden');
+    if (!resume) {
+      S = defaultState();
+      S.flags.metFuneralLiang = false;
+    }
+    buildScene();
+    saveGame();
+    announceView(false);
+  }
+
+  /* ===== 帮助 ===== */
+  function openHelp() {
+    openModal(`<h2 class="modal-title">操作与规则说明</h2>
+      <div style="max-width:860px;margin:0 auto;line-height:2.05;font-family:var(--serif);font-size:16px;color:#e6d8c0">
+        <p><b style="color:#e2bd74">1. 点哪里：</b>场景里浮着淡黄色小标签的方框、以及画有界框的纸张照片都能点击；人物立绘本身也可以点击对话。</p>
+        <p><b style="color:#e2bd74">2. 同刻走动 vs 跨时校时：</b>同一时刻下的几个房间（例如邮电局 ↔ 雨夜街面 ↔ 塔下铁门，工坊 ↔ 地下封契室，照相馆 ↔ 暗房）通过场景底部的「此地出路」圆角按钮直接走过去，不用怀表。跨年代、跨时辰移动必须用右上角【怀表】。</p>
+        <p><b style="color:#e2bd74">3. 校时规则：</b>怀表只渡「异常铜钟声」（错刻自鸣、多敲漏敲的铜钟），不渡整点报时、电铃、梆子、脚步声。年份、时辰别称、更次、刻分都要靠场景里的文献换算。拨错不会有任何惩罚，只会齿轮空转。</p>
+        <p><b style="color:#e2bd74">4. 没有提示：</b>这版游戏没有任何答案提示，也不会把答案直接写在说明文字里。所有线索都是真实的图片或文档，请亲自看字、认钟面指针、数齿轮齿数、读偈诗和电码。</p>
+        <p><b style="color:#e2bd74">5. 工具与存档：</b>右上角【物件】可查看拿到的道具和合成材料（如干木楔浸桐油）；【线索】分「线索手记」「文献资料」「我的备忘」三栏，点「放大细读原图」可看清文档细节。进度自动存档，关掉网页重进可在标题页点【继续校时】。四个结局都可以在结局页点【继续探索】回头补收集。</p>
+        <p><b style="color:#e2bd74">6. 手机端：</b>场景比屏幕宽时左右滑动画面或用屏幕两侧的 ‹ › 按钮移动视野；弹窗内的密码轮、按住显影等操作都支持触屏。</p>
+      </div>
+      <div class="btn-row center"><button class="btn primary" data-act="closeModalBtn">明白了</button></div>`, 'help');
+  }
+
+  /* ===== 事件统一绑定 ===== */
+  function updateMorseUI() {
+    const slots = S.flags.morseSlots;
+    const cur = S.flags.morseCur || 0;
+    for (let i = 0; i < 4; i++) {
+      const box = document.getElementById('tgGroup' + i);
+      const sp = document.getElementById('tgSpan' + i);
+      if (box) box.style.borderColor = (i === cur) ? '#e2bd74' : 'rgba(201,161,90,.35)';
+      if (box) box.style.boxShadow = (i === cur) ? '0 0 16px rgba(226,189,116,.25)' : 'none';
+      if (sp) {
+        const g = slots[i];
+        sp.textContent = g.length ? g.map(s => s === '.' ? '·' : '—').join(' ') : '（空）';
+      }
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const hotEl = e.target.closest('[data-action]');
+    if (hotEl && mode === 'game' && !$('#dialogue').classList.contains('show') && !$('#overlay').classList.contains('show')) {
+      const fn = ACTIONS[hotEl.dataset.action];
+      if (fn) { clickSnd(); fn(); }
+      return;
+    }
+    const charEl = e.target.closest('[data-char]');
+    if (charEl && mode === 'game' && !$('#dialogue').classList.contains('show') && !$('#overlay').classList.contains('show')) {
+      talkTo(charEl.dataset.char);
+      return;
+    }
+    const exitEl = e.target.closest('[data-exit]');
+    if (exitEl && mode === 'game') {
+      const v = VIEWS[S.scene];
+      let ex = typeof v.exits === 'function' ? v.exits() : (v.exits || []);
+      const item = ex[Number(exitEl.dataset.exit)];
+      if (item) {
+        if (item.custom === 'climbTower1980') climbTower1980();
+        else if (item.view) localSwitch(item.view);
+      }
+      return;
+    }
+
+    const docEl = e.target.closest('[data-doc]');
+    if (docEl) {
+      const id = docEl.dataset.doc;
+      viewDoc(id);
+      return;
+    }
+
+    const actEl = e.target.closest('[data-act]');
+    if (!actEl) return;
+    const act = actEl.dataset.act;
+
+    switch (act) {
+      case 'closeModalBtn': closeModal(); break;
+      case 'backToPuzzleBtn': {
+        const f = lastPuzzleFn;
+        closeModal();
+        if (f) f();
+        break;
+      }
+      case 'dwPlus':
+      case 'dwMinus': {
+        if (!dwState) break;
+        const i = Number(actEl.dataset.idx);
+        const w = dwState.cfg.wheels[i];
+        const d = act === 'dwPlus' ? 1 : -1;
+        if (w.kind === 'list') {
+          const n = w.options.length;
+          dwState.vals[i] = (dwState.vals[i] + d + n) % n;
+        } else {
+          const span = w.max - w.min + 1;
+          dwState.vals[i] = w.min + ((dwState.vals[i] - w.min + d + span) % span);
+        }
+        clickSnd();
+        $('#modalBody').innerHTML = renderDigitWheels();
+        break;
+      }
+      case 'dwSubmit': {
+        if (!dwState) break;
+        const res = dwState.cfg.onSubmit(dwState.vals.slice());
+        if (!res || res.handled) break;
+        if (res.ok) {
+          openModal(`<h2 class="modal-title">${esc(res.title || '打开了')}</h2>
+            <p style="text-align:center;font-size:18px;line-height:2;max-width:820px;margin:18px auto">${esc(res.text || '')}</p>
+            <div class="btn-row center" style="margin-top:24px">${res.buttons || '<button class="btn primary" data-act="closeModalBtn">收好</button>'}</div>`, 'info');
+        } else {
+          const m = document.getElementById('dwMsg');
+          if (m) { m.textContent = res.msg || '不对。'; m.classList.add('err-text'); }
+          const md = $('#modal');
+          md.classList.remove('shake'); void md.offsetWidth; md.classList.add('shake');
+        }
+        break;
+      }
+      case 'touchGear8':
+        closeModal();
+        addAnchor('2026-10:00');
+        playChimes(3, true, 0.45);
+        transitionTo('funeral-2026');
+        break;
+      case 'lcTurn': {
+        const k = Number(actEl.dataset.k), d = Number(actEl.dataset.d);
+        const v = S.flags.linkVals;
+        v[k] = (v[k] + d + 60) % 60;
+        v[k + 1] = (v[k + 1] + d + 60) % 60;
+        clickSnd();
+        if (v.every(x => x === 0)) { S.flags.linkSolved = true; okSnd(); }
+        saveGame();
+        openLinkClocksModal();
+        break;
+      }
+      case 'lcLoot': closeModal(); ACTIONS.linkCabinet(); break;
+      case 'morseSym': {
+        if (S.flags.archiveKeyGot) { toast('电键已经被你用过了，档案柜锁已吸开'); break; }
+        const s = actEl.dataset.s;
+        const slots = S.flags.morseSlots;
+        const cur = S.flags.morseCur || 0;
+        if (slots[cur].length >= 5) { toast('这一组已经满五位了，换下一组或退掉末尾'); break; }
+        slots[cur].push(s);
+        tone(s === '.' ? 920 : 760, s === '.' ? 0.08 : 0.22, 'sine', 0.1);
+        if (slots[cur].length === 5 && cur < 3) S.flags.morseCur = cur + 1;
+        saveGame();
+        updateMorseUI();
+        break;
+      }
+      case 'morseNext':
+        S.flags.morseCur = Math.min(3, (S.flags.morseCur || 0) + 1);
+        saveGame(); clickSnd(); updateMorseUI();
+        break;
+      case 'morseBack': {
+        const slots = S.flags.morseSlots;
+        for (let i = 3; i >= 0; i--) {
+          if (slots[i].length) { slots[i].pop(); S.flags.morseCur = i; break; }
+        }
+        clickSnd(); saveGame(); updateMorseUI();
+        break;
+      }
+      case 'morseClear':
+        S.flags.morseSlots = [[], [], [], []];
+        S.flags.morseCur = 0;
+        saveGame();
+        renderTelegraphHTML('电键纸带已清空，可以重新录入。', false);
+        break;
+      case 'morseSend': {
+        const slots = S.flags.morseSlots;
+        const got = slots.map(g => g.join(''));
+        const target = ['-....', '...--', '--...', '-----'];
+        if (got.every((s, i) => s === target[i])) {
+          S.flags.archiveKeyGot = true;
+          S.flags.morseSolved = true;
+          saveGame();
+          okSnd();
+          noiseBurst(0.3, 0.1, 2200);
+          openModal(`<h2 class="modal-title">拍发成功</h2>
+            <p>你照着那封 1937 年收电底稿上的点划，一组一组把电码敲了进去。电传机嗒嗒地吐出一条窄纸带，上面印着：6 · 3 · 7 · 0（识别前缀）。</p>
+            <p>下一秒，房间另一头的绿漆档案柜突然传来一声沉闷的「咔——嗡！」，柜门被电磁铁吸开了！</p>
+            <div class="btn-row center"><button class="btn primary" data-act="openArchiveCabBtn">起身打开档案柜</button></div>`, 'info');
+        } else {
+          errSnd();
+          renderTelegraphHTML('电传机吐出一段无意义的乱码，档案柜方向静悄悄的。核对每组点划，必须是准确的四组数字。', true);
+        }
+        break;
+      }
+      case 'openArchiveCabBtn': closeModal(); ACTIONS.postArchiveCabinet(); break;
+      case 'tele1937Btn': openTele1937View(); break;
+      case 'climbTowerBtn': closeModal(); climbTower1980(); break;
+      case 'ltPick':
+        S.flags.lathePick[datasetSide(actEl)] = Number(actEl.dataset.val);
+        saveGame();
+        openLatheModal();
+        break;
+      case 'latheTest': {
+        const A = S.flags.lathePick[0], B = S.flags.lathePick[1];
+        const ga = document.getElementById('latheGearA'), gb = document.getElementById('latheGearB');
+        if (ga && ga.animate) {
+          ga.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(1440deg)' }], { duration: 2000, easing: 'ease-in-out' });
+          gb.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${-4 * A / B * 360}deg)` }], { duration: 2000, easing: 'ease-in-out' });
+        }
+        noiseBurst(0.8, 0.1, 400);
+        const turnsB = 4 * A / B;
+        const msgEl = document.getElementById('latheMsg');
+        if (msgEl) {
+          msgEl.textContent = `车床转起来了：主轴（${A}齿）转了 4 圈，刀架轴（${B}齿）实转 ${turnsB.toFixed(2)} 圈。`;
+          msgEl.className = 'lock-msg';
+        }
+        if (Math.abs(turnsB - 13) < 1e-9 && !S.flags.latheDone) {
+          setTimeout(() => {
+            S.flags.latheDone = true;
+            addItem('pin');
+            saveGame();
+            const m2 = document.getElementById('latheMsg');
+            if (m2) { m2.textContent = '配比严丝合缝：4 × 26 = 104，13 × 8 = 104！刀架稳稳车出了一枚铜销（已收入物件栏，拿去给沈鹤年吧）。'; m2.className = 'lock-msg ok-text'; }
+          }, 1900);
+        }
+        break;
+      }
+      case 'enterDarkroomBtn': closeModal(); localSwitch('darkroom-1997'); break;
+      case 'drTemp': {
+        const dr = window.__drState;
+        if (!dr) break;
+        dr.temp = Math.max(0, Math.min(40, dr.temp + Number(actEl.dataset.d)));
+        S.flags.drState = { temp: dr.temp, sec: dr.sec };
+        clickSnd();
+        if (window.__drUpdate) window.__drUpdate();
+        break;
+      }
+      case 'drReset': {
+        const dr = window.__drState;
+        if (!dr) break;
+        dr.holding = false; dr.sec = 0;
+        S.flags.drState = { temp: dr.temp, sec: 0 };
+        const msg = document.getElementById('drMsg'); if (msg) { msg.textContent = '换了一张新相纸浸入药盘，药水温度保持当前设定。'; msg.className = 'lock-msg'; }
+        if (window.__drUpdate) window.__drUpdate();
+        clickSnd();
+        break;
+      }
+      case 'drFix': {
+        const dr = window.__drState;
+        if (!dr || S.flags.photoDeveloped) break;
+        dr.holding = false;
+        const msg = document.getElementById('drMsg');
+        let reason = '';
+        if (dr.sec < 220) reason = '捞得太早（不足 220 秒）。相纸上只有一层灰蒙蒙的雾影，字迹根本没显出来。';
+        else if (dr.sec > 290) reason = '捞得太晚（超过 290 秒）。相纸在药液里氧化发黑，整张纸变成一团墨黑。';
+        else if (dr.temp < 18 || dr.temp > 20) reason = `药温不对（当前 ${dr.temp}°C）。显影反应失控，字迹边缘全部晕成了毛刺。`;
+        else if (dr.sec < 240) reason = '显影偏不足（未到 240 秒）。纸边背记的关键两行字发虚断开，读不成句。';
+        else if (dr.sec > 270) reason = '显影偏过度（超过 270 秒）。墨迹在药膜里洇开了，背记的字团在了一起。';
+
+        if (reason) {
+          errSnd();
+          dr.sec = 0;
+          if (msg) { msg.textContent = reason + ' 已为你换上一张新相纸，可调整温度后重新摇动显影。'; msg.className = 'lock-msg err-text'; }
+          if (window.__drUpdate) window.__drUpdate();
+        } else {
+          S.flags.photoDeveloped = true;
+          saveGame();
+          okSnd();
+          addClue('developed');
+          viewDoc('developed', '显影成功 · 七号底片上的秘密', `<p class="ok-text" style="text-align:center">影像清晰完整！这张照片已经夹上了暗房的晾片绳，纸边背记也已收入你的线索本（随时可以放大细读）。</p>`);
+          if (S.scene === 'darkroom-1997') buildScene();
+        }
+        break;
+      }
+      case 'archTab':
+        window.__archTab = Number(actEl.dataset.tab);
+        clickSnd();
+        openArchiveFilesModal();
+        break;
+      case 'tapeSet':
+        S.flags[actEl.dataset.k === 'dir' ? 'tapeDir' : 'tapeSpeed'] = actEl.dataset.v;
+        saveGame();
+        openTapeModal();
+        playTape();
+        break;
+      case 'tapePlay': playTape(); break;
+      case 'sealStep': {
+        const step = actEl.dataset.step;
+        const seq = S.flags.sealSeq || (S.flags.sealSeq = []);
+        if (step === 'wedge') {
+          if (seq.includes('wedge')) {
+            renderSealHammerModal('木楔已经稳稳垫在钟锤底下了。下一步落锁即可。', false);
+          } else if (!hasItem('wedgeWet')) {
+            errSnd();
+            renderSealHammerModal('你身上已经没有浸过桐油的木楔了（干木楔一震就裂，垫不住）。点下方「打开物件栏」，用干木楔蘸桐油泡一根再回来塞。', true);
+          } else {
+            takeItem('wedgeWet', 1);
+            seq.push('wedge');
+            S.flags.sealSeq = seq;
+            saveGame();
+            tone(180, 0.22, 'triangle', 0.15);
+            renderSealHammerModal('木楔已经稳稳垫进了钟锤与钟壁之间（已垫入 1 根，从你的物件中扣除）。下一步，落锁退轮。', false);
+          }
+        } else {
+          if (seq[0] === 'wedge') {
+            S.flags.sealSeq = [];
+            closeModal();
+            playChimes(13, true, 0.36);
+            setTimeout(() => playEnding('yazhong'), 1200);
+          } else {
+            errSnd();
+            noiseBurst(0.35, 0.18, 900);
+            const extra = hasItem('wedgeWet')
+              ? '你身上还带着浸油木楔——先点上方「将浸油木楔塞入钟锤下」，再落锁。'
+              : '你身上也没有浸好的木楔了。点下方「打开物件栏」用干木楔和桐油壶泡一根再来；若你决意不垫木楔，也可以点最下方的小按钮任锤头砸下。';
+            renderSealHammerModal(`咔——！你猛地推动三齿锁，可钟锤底下空无一物，锤头硬生生砸在退开的铜簧上！锁扣吃不住力，「铛」地一声又弹回了原位，震得你虎口发麻。${extra}`, true);
+          }
+        }
+        break;
+      }
+      case 'sealDirectTingbaiBtn': closeModal(); playEnding('tingbai'); break;
+      case 'goItemsBtn': openItemsModal(); break;
+      case 'craftWedgeBtn':
+        if (hasItem('wedgeDry') && hasItem('oil')) {
+          takeItem('wedgeDry', 1);
+          addItem('wedgeWet', 1);
+          openItemsModal();
+        }
+        break;
+      case 'endingHuanshiBtn': closeModal(); playEnding('huanshi'); break;
+      case 'wy':
+        S.year = Number(actEl.dataset.wy);
+        updateWatchDial('年份已拨到 ' + S.year + ' 年');
+        clickSnd();
+        break;
+      case 'ws': {
+        const d = Number(actEl.dataset.d);
+        if (actEl.dataset.t === 'h') S.h = (S.h + d + 24) % 24;
+        else {
+          const total = (((S.h * 60 + S.m + d) % 1440) + 1440) % 1440;
+          S.h = Math.floor(total / 60);
+          S.m = total % 60;
+        }
+        updateWatchDial();
+        const whSpan = document.getElementById('whVal');
+        if (whSpan) whSpan.textContent = pad(S.h);
+        clickSnd();
+        break;
+      }
+      case 'waChip': {
+        if (S.flags.watchFog && actEl.dataset.key.indexOf('2026-') === 0) {
+          errSnd();
+          updateWatchDial('表蒙凝着灰雾，2026 的锚点刻度像被冻住了——先擦干净表蒙吧。');
+          break;
+        }
+        const parts = actEl.dataset.key.split('-');
+        const hm = parts[1].split(':');
+        S.year = Number(parts[0]); S.h = Number(hm[0]); S.m = Number(hm[1]);
+        updateWatchDial('已对准所记时刻，可按「上弦」起行');
+        clickSnd();
+        break;
+      }
+      case 'windGo': tryWind(); break;
+      case 'chimePullGo': performChimePull(actEl.dataset.key); break;
+      case 'openWatchBtn': openWatch(); break;
+      case 'wipeFogBtn': {
+        S.flags.fogWipe = Math.min(3, (S.flags.fogWipe || 0) + 1);
+        clickSnd();
+        if (S.flags.fogWipe >= 3) {
+          S.flags.watchFog = false;
+          saveGame();
+          updateHUD();
+          openWatch();
+          okSnd();
+          bellStrike(false, 0);
+          const mEl = document.getElementById('watchMsg');
+          if (mEl) mEl.textContent = '雾气散尽，表蒙重新透亮起来——怀表重新认得 2026 的路了。';
+        } else {
+          saveGame();
+          updateHUD();
+          openWatch();
+        }
+        break;
+      }
+      case 'cofferOpenBtn': {
+        banishTo1980('cofferBanishDone', '铜匣盖刚掀开一条缝，里面没有骨灰——只有半截烧黑的齿轮和一团暗红得像朱砂的纸灰。灵堂里所有的挂钟在同一秒发了疯地乱敲，震得供桌上的白烛齐齐倾倒！你听见四十六年后的那口母钟也隔着雨夜跟着响了起来。', 'cofferScrap');
+        break;
+      }
+      case 'doorForceShove': {
+        banishTo1980('doorBanishDone', '你咬着牙又推了一把铁栅栏门——门锁纹丝不动，门后的抓挠声却猛地停了。下一秒，铁门上「咚」地贴上来一只湿漉漉的手掌印，钟楼高处的铜钟毫无缘由地狂响起来，钟身震落的铁锈像雨点一样砸在你头顶。', null);
+        break;
+      }
+      case 'clueTab': clueTab = actEl.dataset.tab; openClueBook(); break;
+      case 'clueSel': currentClueSel = actEl.dataset.id; openClueBook(); break;
+      case 'clueZoom': viewDoc(actEl.dataset.id); break;
+      default:
+        if (typeof ACTIONS[act] === 'function') ACTIONS[act]();
+        break;
+    }
+  });
+  function datasetSide(el) { return el.dataset.side === 'a' ? 0 : 1; }
+
+
+
+  /* ===== 顶层按钮与生命周期绑定 ===== */
+  $('#startBtn').addEventListener('click', () => {
+    ac();
+    if ($('#continueBtn') && !$('#continueBtn').classList.contains('hidden')) {
+      openModal(`<h2 class="modal-title">开始新的一局？</h2><p class="muted">你有一份自动存档。重新开始会清空当前探索进度（已解锁的结局记录和你的备忘本会保留）。</p><div class="btn-row center"><button class="btn primary" data-act="freshStartBtn">清空进度，从头开始</button><button class="btn" data-act="continueLoadBtn">读档继续</button></div>`, 'confirm');
+    } else {
+      startGameFresh(false);
+    }
+  });
+  $('#continueBtn').addEventListener('click', () => {
+    ac();
+    const s = loadSaved();
+    if (!s) { startGameFresh(false); return; }
+    S = s;
+    mode = 'game';
+    $('#titleScreen').style.display = 'none';
+    $('#hud').classList.remove('hidden');
+    buildScene();
+    playDialogue([{ text: `怀表的余温还在掌心。你回到了「${VIEWS[S.scene].loc}」。` }]);
+  });
+  $('#helpBtn').addEventListener('click', openHelp);
+  $('#posterBtn').addEventListener('click', () => {
+    openModal(`<h2 class="modal-title">回拨 · 第十三声</h2><img class="doc-img" src="${A}poster.jpg" alt=""><div class="caption">四时校时 · 中式恐怖非线性解谜</div><div class="btn-row center"><button class="btn" data-act="closeModalBtn">关闭</button></div>`, 'poster');
+  });
+  $('#proNext').addEventListener('click', () => {
+    if (proIdx < PRO_STEPS.length - 1) { proIdx++; renderProStep(); } else enterGameView(false);
+  });
+  $('#proSkip').addEventListener('click', () => enterGameView(false));
+  $('#watchBtn').addEventListener('click', () => { if (mode === 'game' && !$('#dialogue').classList.contains('show')) openWatch(); });
+  $('#clueBtn').addEventListener('click', () => { if (mode === 'game' && !$('#dialogue').classList.contains('show')) openClueBook(); });
+  $('#itemBtn').addEventListener('click', () => { if (mode === 'game' && !$('#dialogue').classList.contains('show')) openItemsModal(); });
+  $('#resetBtn').addEventListener('click', () => {
+    if (mode !== 'game') return;
+    openModal(`<h2 class="modal-title">重置进度</h2><p class="muted">确定要放弃当前进度，从 1980 年的钟表铺重新开始吗？已见过的结局图鉴会保留。</p><div class="btn-row center"><button class="btn" data-act="closeModalBtn">取消</button><button class="btn primary" data-act="resetNowBtn">确定重置</button></div>`, 'confirm');
+  });
+  $('#modalClose').addEventListener('click', () => {
+    if (modalKind === 'viewdoc' && lastPuzzleFn) {
+      const f = lastPuzzleFn;
+      closeModal();
+      f();
+    } else closeModal();
+  });
+  $('#dlgBox').addEventListener('click', stepDialogue);
+  $('#endingRestart').addEventListener('click', () => startGameFresh(false));
+  $('#endingContinue').addEventListener('click', () => {
+    $('#ending').classList.remove('show');
+    mode = 'game';
+    $('#hud').classList.remove('hidden');
+    buildScene();
+    saveGame();
+    playDialogue([{ text: '你从结局的岔口退了回来。怀表还在走——那些还没见过的结局，还在别的选择后面等你。' }]);
+  });
+  $('#endingTitleBtn').addEventListener('click', goToTitle);
+
+  $('#panLeft').addEventListener('click', () => $('#stage').scrollBy({ left: -$('#stage').clientWidth * 0.36, behavior: 'smooth' }));
+  $('#panRight').addEventListener('click', () => $('#stage').scrollBy({ left: $('#stage').clientWidth * 0.36, behavior: 'smooth' }));
+
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'memoArea') {
+      try { localStorage.setItem(MEMO_KEY, e.target.value); } catch (err) {}
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('#overlay').classList.contains('show')) closeModal();
+    if (mode !== 'game' || $('#overlay').classList.contains('show') || $('#dialogue').classList.contains('show')) return;
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+    if (e.key === 'w' || e.key === 'W') openWatch();
+    if (e.key === 'b' || e.key === 'B') openClueBook();
+    if (e.key === 'i' || e.key === 'I') openItemsModal();
+  });
+
+  // 追加顶层辅助动作到统一委托（放在另一个监听中处理新增的少量 act）
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const a = el.dataset.act;
+    if (a === 'freshStartBtn') { closeModal(); startGameFresh(true); }
+    else if (a === 'continueLoadBtn') { $('#continueBtn').click(); }
+    else if (a === 'resetNowBtn') { closeModal(); startGameFresh(true); }
+  });
+
+  updateTitleProgress();
+
+  // 自动化测试与自检接口（界面不可见）
+  window.__hubo = {
+    get S() { return S; },
+    set S(v) { S = v; },
+    get mode() { return mode; },
+    VIEWS, ANCHORS, CLUES, ITEMS, ACTIONS,
+    closeModal, transitionTo, localSwitch, openWatch, openModal, viewDoc, playEnding, buildScene, addItem, addClue, talkTo, doAction: (id) => ACTIONS[id] && ACTIONS[id]()
+  };
+})();
+</script>
+</body>
+</html>

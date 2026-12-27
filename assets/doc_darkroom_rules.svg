@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 880" width="960" height="880">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="880" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="880" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="832" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="812" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">暗 房 显 影 操 作 守 则</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">挂在红灯下方的木框</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="90" y="236" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">一、调药液温度：</text>
+<text x="90" y="282" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　标准水温为 18°C 至 20°C（含两端）。</text>
+<text x="90" y="328" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　热水瓶每倒一次升 4°C，冰块每加一块降 2°C。</text>
+<text x="90" y="374" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="90" y="420" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">二、显影计时（看操作台上的显影计秒表）：</text>
+<text x="90" y="466" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　按住「摇动显影盘」开始显影，纸面会逐渐显字。</text>
+<text x="90" y="512" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　秒表跳到 240 至 270 秒之间时，立即松手，</text>
+<text x="90" y="558" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　马上点「捞出定影」。</text>
+<text x="90" y="604" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="90" y="650" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">三、失手后果：</text>
+<text x="90" y="696" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　少于 220 秒捞出，字迹虚淡难辨；</text>
+<text x="90" y="742" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　超过 290 秒才捞，相纸全黑报废（可换新纸重来）。</text><text x="90" y="838" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="25" fill="#9a241a" text-anchor="start" font-weight="bold" letter-spacing="2" opacity="1">定影、水洗后，相片方可挂到晾绳上看清字迹。</text></svg>

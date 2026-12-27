@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#e5d5b2"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="620" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="620" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="572" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="552" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">钟 楼 夜 间 门 禁 木 牌</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">门房值更须知</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="96" y="250" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">铁门外挂锁，密码为四位数字。</text>
+<text x="96" y="300" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">取法：首更之钟点，接末更之钟点。</text>
+<text x="96" y="350" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">（各取二十四小时制钟点两位数。）</text>
+<text x="96" y="400" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="96" y="450" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">例：若首更为七时、末更为三时，</text>
+<text x="96" y="500" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　则门禁之数为「零七零三」。</text><text x="96" y="566" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="24" fill="#6a4b2c" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">更次对应时辰，查墙右《时辰更点则例》。</text></svg>

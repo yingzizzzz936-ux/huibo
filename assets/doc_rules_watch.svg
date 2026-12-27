@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#e9dcc0"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="640" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="640" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="592" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="572" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">铜 声 铁 则</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">回拨钟后盖内侧刻字</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="96" y="244" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">一、只渡铜钟。电铃、梆子、电话人声，</text>
+<text x="96" y="290" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　皆不能渡。</text>
+<text x="96" y="336" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">二、只渡异鸣。寻常整点报时，处处皆同，</text>
+<text x="96" y="382" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　并无回响；唯有错刻自鸣、多敲少敲之</text>
+<text x="96" y="428" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　铜钟时刻，方通彼岸。</text>
+<text x="96" y="474" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">三、拨对时刻上弦，铜钟必有回响；</text>
+<text x="96" y="520" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　拨错时刻，齿轮空转，不伤发条。</text><text x="860" y="590" font-family="'Kaiti SC','STKaiti','KaiTi','AR PL UKai CN',serif" font-size="25" fill="#7a3b28" text-anchor="end" font-weight="normal" letter-spacing="2" opacity="1">「省着用，勿信整点。」</text></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="840" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="840" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="792" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="772" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">钟 楼 夜 间 报 时 异 闻 簿</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">邮电局档案柜代存 · 庚申年卷</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="86" y="236" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">九月二十七日：亥正子时，外门锁钥交巡夜人。</text>
+<text x="86" y="285" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">九月二十八日：无异常。</text>
+<text x="86" y="334" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="86" y="383" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">九月三十日夜班记录（提前誊写之草稿）：</text>
+<text x="86" y="432" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">〔一〕钟室母钟，于「亥正三刻过五分」</text>
+<text x="86" y="481" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　　无锤自击，连响七声。非更次，非整点。</text>
+<text x="86" y="530" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　　据说只有站在钟室里的人才听得全。</text>
+<text x="86" y="579" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">〔二〕门外铁门挂锁每日更换，今日值房</text>
+<text x="86" y="628" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　　已将新码写于门房木牌。</text>
+<text x="86" y="677" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">〔三〕凡见此簿者，钟室之内，慎听第十三声。</text><text x="86" y="780" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="25" fill="#5c4327" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">（簿中夹着一把粗重的起钉钳。）</text></svg>

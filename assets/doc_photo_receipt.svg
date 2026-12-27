@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 780" width="960" height="780">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="780" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="780" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="732" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="712" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">思 粤 照 相 馆 · 拍 摄 存 根</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">一九九七年九月三十日 · 当日底片登记</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="92" y="240" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">本日共装片拍摄：六张（编号零一至零六）。</text>
+<text x="92" y="288" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">明细：</text>
+<text x="92" y="336" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　01 号：单人登记照　　02 号：母女照</text>
+<text x="92" y="384" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　03 号：学徒证件照　　04 号：全家福</text>
+<text x="92" y="432" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　05 号：双人合影（拍糊作废，底片仍占号）</text>
+<text x="92" y="480" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　06 号：晚间三人合影（橱窗陈列小样即此张）</text>
+<text x="92" y="528" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="92" y="576" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">柜面铅笔字：作废的也算拍过，底片袋里</text>
+<text x="92" y="624" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">一张不少，整整六张。</text><g transform="translate(790,656) rotate(-9)" opacity="0.84"><rect x="-46.0" y="-46.0" width="92" height="92" rx="6" fill="none" stroke="#b0281e" stroke-width="5"/><rect x="-40.0" y="-40.0" width="80" height="80" rx="3" fill="none" stroke="#b0281e" stroke-width="1.5"/><text x="21.16" y="-11.039999999999997" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28.52" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">思</text><text x="21.16" y="31.28" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28.52" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">粤</text><text x="-21.16" y="-11.039999999999997" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28.52" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">相</text><text x="-21.16" y="31.28" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28.52" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">馆</text></g></svg>

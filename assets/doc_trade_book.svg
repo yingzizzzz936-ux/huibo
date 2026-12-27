@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 780" width="960" height="780">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="780" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="780" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="732" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="712" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">思 粤 钟 表 行 · 以 旧 换 新 簿</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">二〇二六年九月三十日 · 账房流水</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="90" y="240" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">上午巳正：灵堂定丧仪，歇业半日。</text>
+<text x="90" y="288" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">午后未初：收旧钢壳手表三只，寻常货色。</text>
+<text x="90" y="336" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="90" y="384" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">〔未正三刻前补记〕</text>
+<text x="90" y="432" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">午后有客送民国老铜挂钟一口来修。</text>
+<text x="90" y="480" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">伙计尚未拆机，那钟挂在东壁上，</text>
+<text x="90" y="528" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">铜舌忽然自己响了。</text>
+<text x="90" y="576" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">响声落在「申正前二十分」，不多不少，</text>
+<text x="90" y="624" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">连敲三声，绝非整点报时。</text>
+<text x="90" y="672" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">来客吓得面无人色，钟也不要就走了。</text>
+<text x="90" y="720" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">钟如今还挂在店堂东壁。</text><g transform="translate(790,650) rotate(-9)" opacity="0.84"><rect x="-45.0" y="-45.0" width="90" height="90" rx="6" fill="none" stroke="#b0281e" stroke-width="5"/><rect x="-39.0" y="-39.0" width="78" height="78" rx="3" fill="none" stroke="#b0281e" stroke-width="1.5"/><text x="20.7" y="-10.8" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">思</text><text x="20.7" y="30.599999999999998" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">粤</text><text x="-20.7" y="-10.8" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">账</text><text x="-20.7" y="30.599999999999998" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27.9" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">房</text></g></svg>

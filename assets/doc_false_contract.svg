@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="760" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="760" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="712" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="692" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">借 命 契 · 抄 本</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">工坊桌上铜匣所藏</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="100" y="244" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">临江钟楼母钟，第十三声为收账。</text>
+<text x="100" y="294" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">第十三声不响，则借命之契不立。</text>
+<text x="100" y="344" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="100" y="394" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">……以下纸页被浓墨涂去……</text>
+<text x="100" y="444" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="100" y="494" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">〔纸角一行小楷批注〕</text>
+<text x="100" y="544" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">此系对外抄录之伪本，文字不足动钟锤。</text>
+<text x="100" y="594" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">真契正本已封入地下石室青铜匣。</text><g transform="translate(770,630) rotate(-9)" opacity="0.84"><rect x="-48.0" y="-48.0" width="96" height="96" rx="6" fill="none" stroke="#b0281e" stroke-width="5"/><rect x="-42.0" y="-42.0" width="84" height="84" rx="3" fill="none" stroke="#b0281e" stroke-width="1.5"/><text x="22.080000000000002" y="-11.52" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">沈</text><text x="22.080000000000002" y="32.64" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">记</text><text x="-22.080000000000002" y="-11.52" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">抄</text><text x="-22.080000000000002" y="32.64" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">本</text></g></svg>

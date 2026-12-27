@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 820" width="960" height="820">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#efe3c6"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="820" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="820" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="772" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="752" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">无 声 钟 考 · 残 页</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">夹在铅盒底部的手抄残卷</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="90" y="236" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">钟所以收账者，非因锤动，乃因闻声。</text>
+<text x="90" y="283" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">若锤动而无声，契知其时而听不见其音，</text>
+<text x="90" y="330" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">是谓「空账」，第十三声便收不成，契自崩解。</text>
+<text x="90" y="377" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="90" y="424" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">造无声之法：</text>
+<text x="90" y="471" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">一、取老枣木之楔，浸入桐油，务须浸透。</text>
+<text x="90" y="518" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　干木入钟，一震即裂。</text>
+<text x="90" y="565" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">二、落锁之序，生死所系：</text>
+<text x="90" y="612" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　先将浸油木楔塞入钟锤之下，</text>
+<text x="90" y="659" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　再行落锁、退第八轮。</text>
+<text x="90" y="706" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="27" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">　　若次序颠倒，木碎而契存！</text><g transform="translate(780,704) rotate(-9)" opacity="0.84"><rect x="-48.0" y="-48.0" width="96" height="96" rx="6" fill="none" stroke="#b0281e" stroke-width="5"/><rect x="-42.0" y="-42.0" width="84" height="84" rx="3" fill="none" stroke="#b0281e" stroke-width="1.5"/><text x="22.080000000000002" y="-11.52" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">鹤</text><text x="22.080000000000002" y="32.64" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">年</text><text x="-22.080000000000002" y="-11.52" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">秘</text><text x="-22.080000000000002" y="32.64" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="29.759999999999998" fill="#b0281e" text-anchor="middle" font-weight="bold" letter-spacing="0" opacity="1">录</text></g></svg>

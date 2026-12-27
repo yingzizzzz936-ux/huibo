@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe0bd"/><stop offset=".55" stop-color="#e3cfa3"/><stop offset="1" stop-color="#c9ad7a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="820" fill="url(#paper)"/>
+  <rect x="26" y="26" width="548" height="768" fill="none" stroke="#6d4a27" stroke-width="3"/>
+  <rect x="38" y="38" width="524" height="744" fill="none" stroke="#6d4a27" stroke-width="1" opacity=".6"/>
+  <g fill="#3b2614" font-family="Noto Serif SC, Songti SC, serif">
+    <text x="66" y="104" font-size="20" letter-spacing="4" fill="#6f4b28">沈氏止声契 · 民国廿六年</text>
+    <text x="534" y="126" text-anchor="end" font-size="52" font-weight="700" letter-spacing="10">借命契</text>
+    <path d="M66 152 H534" stroke="#7a5733" stroke-width="1.5"/>
+    <text x="66" y="208" font-size="22" letter-spacing="2">临江钟楼母钟，每夜校时。</text>
+    <text x="66" y="254" font-size="22" letter-spacing="2">第十三声为收账，不响则契不立。</text>
+    <text x="66" y="318" font-size="21" letter-spacing="2">欲止收账：</text>
+    <text x="92" y="370" font-size="26" letter-spacing="5" font-weight="700">锁轮归八</text>
+    <text x="92" y="420" font-size="26" letter-spacing="5" font-weight="700">钥齿归十三</text>
+    <text x="92" y="470" font-size="26" letter-spacing="5" font-weight="700">收账分归四十七</text>
+    <text x="66" y="544" font-size="22" letter-spacing="2">先退十三分，持沈氏铜牌，</text>
+    <text x="66" y="592" font-size="22" letter-spacing="2">拆第八轮，则声止。</text>
+    <text x="66" y="678" font-size="19" letter-spacing="2" fill="#6f4b28">此契只认钟声，不认人。</text>
+    <text x="66" y="718" font-size="19" letter-spacing="2" fill="#6f4b28">补鸣收账名：梁思粤。</text>
+    <text x="66" y="768" font-size="17" letter-spacing="2" fill="#6f4b28">立契人：沈鹤年</text>
+  </g>
+  <g transform="translate(482 682) rotate(-8)">
+    <rect x="-46" y="-46" width="92" height="92" fill="none" stroke="#8f2f24" stroke-width="5" opacity=".85"/>
+    <text x="0" y="-6" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="24" fill="#8f2f24" opacity=".9">沈氏</text>
+    <text x="0" y="28" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="24" fill="#8f2f24" opacity=".9">止声</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+<defs>
+  <radialGradient id="pg" cx="50%" cy="42%" r="75%">
+    <stop offset="0%" stop-color="#e9dac0"/>
+    <stop offset="82%" stop-color="#dccaa3"/>
+    <stop offset="100%" stop-color="#bda57a"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.07 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<rect width="960" height="660" fill="url(#pg)"/>
+<rect x="0" y="0" width="960" height="660" filter="url(#grain)" opacity="0.55"/>
+<rect x="24" y="24" width="912" height="612" fill="none" stroke="#5b4328" stroke-width="2.5"/>
+<rect x="34" y="34" width="892" height="592" fill="none" stroke="#8a6d45" stroke-width="1"/>
+<text x="480.0" y="100" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="48" fill="#2a1d12" text-anchor="middle" font-weight="bold" letter-spacing="8" opacity="1">底 片 铅 盒 · 标 签</text><text x="480.0" y="142" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="22" fill="#6c5437" text-anchor="middle" font-weight="normal" letter-spacing="3" opacity="1">牛皮纸封袋 · 铅封未拆</text><line x1="80" y1="166" x2="880" y2="166" stroke="#5b4328" stroke-width="2"/><line x1="80" y1="172" x2="880" y2="172" stroke="#8a6d45" stroke-width="1"/><text x="94" y="244" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">底片编号：SB-1937-07</text>
+<text x="94" y="294" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">内容：民国廿六年钟室母轮旧底片一卷</text>
+<text x="94" y="344" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1"></text>
+<text x="94" y="394" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">梁思粤铅笔批注：</text>
+<text x="94" y="444" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">此卷尾数为七，须按七号片章程显影，</text>
+<text x="94" y="494" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">药液温度看温度计，不可凭手感。</text>
+<text x="94" y="544" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="28" fill="#2c2015" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">洗坏了就再取一张新相纸，盒里还有。</text><text x="94" y="606" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="24" fill="#6a4b2c" text-anchor="start" font-weight="normal" letter-spacing="2" opacity="1">铅盒内另有一叠未曝光相纸，可反复取用。</text></svg>
